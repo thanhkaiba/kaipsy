@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import type { ExperimentProps } from '../pages/Lab';
+import { announce } from '../components/Announcer';
 import { makeDigits } from '../lib/experiments';
 
 type Phase = 'intro' | 'show' | 'input' | 'feedback' | 'result';
@@ -40,6 +41,7 @@ export function DigitSpan({ onDone }: ExperimentProps) {
   const submit = () => {
     if (phase !== 'input' || typed.length === 0) return;
     setPhase('feedback');
+    announce(correct ? `Đúng cả ${length} số.` : `Chưa khớp. Dãy số là ${seq.join(' ')}. Bạn bấm ${typed.join(' ')}.`);
   };
 
   const next = () => {
@@ -137,7 +139,7 @@ export function DigitSpan({ onDone }: ExperimentProps) {
 
   if (phase === 'feedback') {
     return (
-      <div className="stage lab-stage" aria-live="polite">
+      <div className="stage lab-stage">
         <p className="rule">{correct ? `Đúng cả ${length} số.` : 'Chưa khớp.'}</p>
         {!correct && (
           <p>

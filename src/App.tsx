@@ -1,6 +1,7 @@
-import { useEffect, useLayoutEffect } from 'react';
+import { useLayoutEffect } from 'react';
 import { parseRoute, useHash } from './lib/router';
 import { useProgress } from './lib/store';
+import { useResolvedTheme } from './lib/theme';
 import { Shell } from './components/Shell';
 import { Home } from './pages/Home';
 import { Learn } from './pages/Learn';
@@ -16,10 +17,11 @@ export function App() {
   const route = parseRoute(hash);
   const { theme } = useProgress();
 
-  useEffect(() => {
-    if (theme === 'auto') delete document.documentElement.dataset.theme;
-    else document.documentElement.dataset.theme = theme;
-  }, [theme]);
+  const resolved = useResolvedTheme(theme);
+
+  useLayoutEffect(() => {
+    document.documentElement.dataset.theme = resolved;
+  }, [resolved]);
 
   // Chạy trước các effect của trang con, để trang con (ví dụ danh sách bài học) còn cuộn tới đúng mục.
   useLayoutEffect(() => {

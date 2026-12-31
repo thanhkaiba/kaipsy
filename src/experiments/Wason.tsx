@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import type { ExperimentProps } from '../pages/Lab';
+import { announce } from '../components/Announcer';
 
 interface Round {
   setup: string;
@@ -101,6 +102,7 @@ export function Wason({ onDone }: ExperimentProps) {
   const check = () => {
     setChecked(true);
     setScores((s) => [...s, right]);
+    announce(`${right ? 'Chính xác.' : 'Chưa đúng.'} ${round.why}`);
   };
 
   const next = () => {
@@ -145,7 +147,7 @@ export function Wason({ onDone }: ExperimentProps) {
           </button>
         </>
       ) : (
-        <div className="stack" aria-live="polite" style={{ alignItems: 'center' }}>
+        <div className="stack" style={{ alignItems: 'center' }}>
           <p className="rule">
             {right ? 'Chính xác.' : 'Chưa đúng. Hai lá viền vàng mới là lá cần lật.'}
             {!right && picked.some((i) => !round.need.includes(i)) && ' Lá viền đỏ nét đứt là lá bạn chọn thừa.'}

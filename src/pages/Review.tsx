@@ -8,6 +8,8 @@ import { scenarioQuestion, type ScenarioQuestion } from '../lib/quiz';
 import { shuffle } from '../lib/random';
 import { Icon } from '../components/Icon';
 import { Choices } from '../components/Choices';
+import { announce } from '../components/Announcer';
+import { useFocusOnChange } from '../lib/useFocusOnChange';
 
 const SESSION_SIZE = 10;
 
@@ -53,10 +55,11 @@ function Run({ session, onEnd }: { session: Session; onEnd: () => void }) {
   const [picked, setPicked] = useState<number | null>(null);
   const [right, setRight] = useState(0);
   const total = session.questions.length;
+  const top = useFocusOnChange<HTMLDivElement>(index);
 
   if (index >= total) {
     return (
-      <div className="step">
+      <div className="step" ref={top} tabIndex={-1}>
         <h1>
           Đúng {right}/{total} tình huống
         </h1>
@@ -85,10 +88,11 @@ function Run({ session, onEnd }: { session: Session; onEnd: () => void }) {
     const correct = i === answer;
     if (correct) setRight((n) => n + 1);
     if (!session.practice) actions.reviewCard(q.conceptId, correct);
+    announce(`${correct ? 'Chính xác.' : `Chưa đúng. Đáp án đúng: ${target.name}.`} ${target.tagline}`);
   };
 
   return (
-    <div className="step" key={index}>
+    <div className="step" key={index} ref={top} tabIndex={-1}>
       <div className="meter" role="progressbar" aria-valuemin={0} aria-valuemax={total} aria-valuenow={index} aria-label={`Câu ${index + 1} trên ${total}`}>
         <span style={{ width: `${(index / total) * 100}%` }} />
       </div>
@@ -99,7 +103,7 @@ function Run({ session, onEnd }: { session: Session; onEnd: () => void }) {
       <h2>Tình huống này minh họa hiện tượng nào?</h2>
       <Choices options={q.options.map((id) => getConcept(id)!.name)} answer={answer} picked={picked} onPick={pick} />
       {picked !== null && (
-        <div className="stack" aria-live="polite">
+        <div className="stack">
           <p className={picked === answer ? 'verdict good' : 'verdict bad'}>
             {picked === answer ? 'Chính xác.' : `Đáp án đúng: ${target.name}.`}
           </p>

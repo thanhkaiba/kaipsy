@@ -67,3 +67,13 @@ describe('chuỗi ngày học khi ngày trên máy lùi lại', () => {
     expect(touchStreak(streak, 99)).toBe(streak);
   });
 });
+
+describe('giao diện sáng tối', () => {
+  it('theo lựa chọn của người dùng, hoặc theo máy khi để tự động', async () => {
+    const { resolveTheme } = await import('./theme');
+    expect(resolveTheme('auto', true)).toBe('dark');
+    expect(resolveTheme('auto', false)).toBe('light');
+    expect(resolveTheme('light', true)).toBe('light');
+    expect(resolveTheme('dark', false)).toBe('dark');
+  });
+});

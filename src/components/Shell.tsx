@@ -1,8 +1,10 @@
-import { useSyncExternalStore, type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { href, type Route } from '../lib/router';
 import { actions, useProgress } from '../lib/store';
 import { dueIds } from '../lib/srs';
 import { useToday } from '../lib/useToday';
+import { useResolvedTheme } from '../lib/theme';
+import { Announcer } from './Announcer';
 import { Icon, type IconName } from './Icon';
 
 const tabs: { route: Route; label: string; icon: IconName; match: Route['view'][] }[] = [
@@ -28,18 +30,9 @@ function Brand() {
   );
 }
 
-const darkQuery = typeof matchMedia === 'function' ? matchMedia('(prefers-color-scheme: dark)') : null;
-
-function subscribeDark(fn: () => void) {
-  darkQuery?.addEventListener('change', fn);
-  return () => darkQuery?.removeEventListener('change', fn);
-}
-
 function Tools() {
   const { theme } = useProgress();
-  // Theo dõi cả giao diện của máy, để biểu tượng đổi theo khi máy chuyển sáng tối lúc app đang mở.
-  const systemDark = useSyncExternalStore(subscribeDark, () => darkQuery?.matches ?? false);
-  const dark = theme === 'dark' || (theme === 'auto' && systemDark);
+  const dark = useResolvedTheme(theme) === 'dark';
   return (
     <>
       <button
@@ -96,6 +89,7 @@ export function Shell({ route, wide, children }: { route: Route; wide?: boolean;
         </div>
       </nav>
       <main className={wide ? 'main wide' : 'main'}>{children}</main>
+      <Announcer />
     </div>
   );
 }

@@ -49,29 +49,8 @@
   color-scheme: light;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) {
-    --paper: #0d0f1e;
-    --surface: #171a2f;
-    --ink: #eceefa;
-    --muted: #9da2bf;
-    --line: #2b2f4d;
-    --accent: #8493ff;
-    --accent-ink: #0d0f1e;
-    --stage: #05060f;
-    --stage-ink: #f1f2fb;
-    --stage-muted: #9da2bf;
-    --c-blue: #8493ff;
-    --c-green: #3fcb96;
-    --c-red: #ff6b78;
-    --c-yellow: #ffc94a;
-    --c-violet: #b790ff;
-    --good: #3fcb96;
-    --bad: #ff6b78;
-    color-scheme: dark;
-  }
-}
-
+/* Giao diện tối. Thuộc tính data-theme do mã đặt (xem index.html và src/lib/theme.ts),
+   kể cả khi người dùng để "theo máy", nên bảng màu này chỉ khai báo một lần. */
 :root[data-theme='dark'] {
   --paper: #0d0f1e;
   --surface: #171a2f;

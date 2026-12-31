@@ -3,6 +3,8 @@ import { myths } from '../data';
 import { actions, getProgress } from '../lib/store';
 import { shuffle } from '../lib/random';
 import { Icon } from '../components/Icon';
+import { announce } from '../components/Announcer';
+import { useFocusOnChange } from '../lib/useFocusOnChange';
 
 /** Câu chưa trả lời lần nào đứng trước, mỗi nhóm được xáo trộn. */
 function order(): string[] {
@@ -18,10 +20,11 @@ export function Myths() {
   const [guess, setGuess] = useState<boolean | null>(null);
   const [right, setRight] = useState(0);
   const total = ids.length;
+  const top = useFocusOnChange<HTMLDivElement>(index);
 
   if (index >= total) {
     return (
-      <div className="step">
+      <div className="step" ref={top} tabIndex={-1}>
         <h1>
           Bạn phán đoán đúng {right}/{total} câu
         </h1>
@@ -53,6 +56,9 @@ export function Myths() {
     setGuess(value);
     if (correct) setRight((n) => n + 1);
     actions.answerMyth(myth.id, correct);
+    announce(
+      `${correct ? 'Bạn đoán đúng.' : 'Bạn đoán chưa đúng.'} Câu này ${myth.truth ? 'có cơ sở' : 'là lầm tưởng'}. ${myth.explain}`,
+    );
   };
 
   return (
@@ -65,7 +71,7 @@ export function Myths() {
         <div className="meter" role="progressbar" aria-valuemin={0} aria-valuemax={total} aria-valuenow={index} aria-label={`Câu ${index + 1} trên ${total}`}>
           <span style={{ width: `${(index / total) * 100}%` }} />
         </div>
-        <div className="stage myth-stage" key={myth.id}>
+        <div className="stage myth-stage" key={myth.id} ref={top} tabIndex={-1}>
           <div className="stack">
             <span className="label">
               Câu {index + 1}/{total}
@@ -88,7 +94,7 @@ export function Myths() {
           )}
         </div>
         {guess !== null && (
-          <div className="step" aria-live="polite">
+          <div className="step">
             <p className={guess === myth.truth ? 'verdict good' : 'verdict bad'}>
               {guess === myth.truth ? 'Bạn đoán đúng.' : 'Bạn đoán chưa đúng.'}
             </p>

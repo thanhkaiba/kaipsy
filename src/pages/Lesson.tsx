@@ -5,6 +5,7 @@ import { actions, getProgress, useProgress } from '../lib/store';
 import { dayNumber } from '../lib/days';
 import { Icon } from '../components/Icon';
 import { Choices } from '../components/Choices';
+import { announce } from '../components/Announcer';
 import { Illustration } from '../illustrations';
 
 const STEP_NAMES = ['Tình huống', 'Giải thích', 'Ví dụ', 'Nghiên cứu', 'Áp dụng', 'Kiểm tra'];
@@ -239,9 +240,17 @@ export function Lesson({ id }: { id: string }) {
             <span className="label">Kiểm tra</span>
             <h2>{concept.quiz.q}</h2>
           </div>
-          <Choices options={concept.quiz.options} answer={concept.quiz.answer} picked={picked} onPick={setPicked} />
+          <Choices
+            options={concept.quiz.options}
+            answer={concept.quiz.answer}
+            picked={picked}
+            onPick={(i) => {
+              setPicked(i);
+              announce(`${i === concept.quiz.answer ? 'Chính xác.' : 'Chưa đúng.'} ${concept.quiz.why}`);
+            }}
+          />
           {picked !== null && (
-            <div className="stack" aria-live="polite">
+            <div className="stack">
               <p className={picked === concept.quiz.answer ? 'verdict good' : 'verdict bad'}>
                 {picked === concept.quiz.answer ? 'Chính xác.' : 'Chưa đúng, nhưng sai lúc này lại giúp bạn nhớ lâu hơn.'}
               </p>
