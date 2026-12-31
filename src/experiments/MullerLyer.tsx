@@ -63,7 +63,7 @@ export function MullerLyer({ onDone }: ExperimentProps) {
             <span className="label">Kết quả của bạn</span>
             <p className="result-figure">
               {errorPct > 0 ? '+' : ''}
-              {errorPct}% <small>{errorPct === 0 ? 'chính xác tuyệt đối' : errorPct > 0 ? 'đoạn dưới dài hơn thực tế' : 'đoạn dưới ngắn hơn thực tế'}</small>
+              {errorPct}% <small>{errorPct === 0 ? 'chính xác tuyệt đối' : errorPct > 0 ? 'bạn kéo đoạn dưới dài hơn đoạn trên' : 'bạn kéo đoạn dưới ngắn hơn đoạn trên'}</small>
             </p>
           </div>
           <div className="callout">

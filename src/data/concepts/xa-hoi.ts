@@ -54,7 +54,7 @@ export const xaHoi: Concept[] = [
       'Sức ép này mạnh nhất khi mệnh lệnh tăng dần từng bước nhỏ, khi người ra lệnh đứng ngay cạnh, và khi không ai xung quanh phản đối. Ngược lại, chỉ cần thấy một người khác từ chối, ta dễ từ chối theo hơn nhiều.',
     ],
     analogy: 'Giống như ngồi sau xe người khác lái: bạn thấy mình không cần nhìn đường nữa, dù xe chạy về đâu thì bạn vẫn đang ở trên xe.',
-    illus: 'Mỗi lần người mặc áo blouse nói "xin hãy tiếp tục", mức điện lại tăng. 26 trên 40 người đi tới cuối thang.',
+    illus: 'Mỗi lần người điều khiển thí nghiệm nói "xin hãy tiếp tục", mức điện lại tăng. 26 trên 40 người đi tới cuối thang.',
     examples: [
       'Nhân viên ký vào một biên bản chưa đọc kỹ vì sếp giục "ký đi cho kịp".',
       'Một cuộc gọi tự xưng là công an yêu cầu chuyển tiền "để phục vụ điều tra", và nhiều người làm theo vì sợ.',
@@ -62,7 +62,7 @@ export const xaHoi: Concept[] = [
     ],
     study: {
       title: 'Stanley Milgram, 1963',
-      text: 'Người tham gia được giao vai "giáo viên", phải bấm nút giật điện một "học viên" ở phòng bên mỗi khi người này trả lời sai, mức điện tăng dần tới 450 vôn. Thật ra không có dòng điện nào, học viên là diễn viên. Khi người tham gia ngần ngừ, nhà nghiên cứu mặc áo blouse nói "xin hãy tiếp tục". Kết quả: 26 trong 40 người (65%) đã bấm tới mức cao nhất.',
+      text: 'Người tham gia được giao vai "giáo viên", phải bấm nút giật điện một "học viên" ở phòng bên mỗi khi người này trả lời sai, mức điện tăng dần tới 450 vôn. Thật ra không có dòng điện nào, học viên là diễn viên. Khi người tham gia ngần ngừ, nhà nghiên cứu mặc áo khoác kỹ thuật viên màu xám nói "xin hãy tiếp tục". Kết quả: 26 trong 40 người (65%) đã bấm tới mức cao nhất.',
       caveat: 'Thí nghiệm bị chỉ trích nặng về đạo đức vì gây căng thẳng cho người tham gia. Tư liệu lưu trữ do Gina Perry khảo cứu cho thấy quy trình thiếu nhất quán hơn mô tả, và nhiều người tham gia đã ngờ rằng cú giật điện không có thật. Vì thế không nên hiểu con số 65% quá cứng.',
     },
     apply: [
@@ -129,14 +129,14 @@ export const xaHoi: Concept[] = [
     topic: 'xa-hoi',
     name: 'Lỗi quy kết cơ bản',
     en: 'Fundamental attribution error',
-    tagline: 'Ta giải thích hành vi của người khác bằng tính cách, còn của mình bằng hoàn cảnh.',
+    tagline: 'Ta dễ giải thích hành vi của người khác bằng tính cách và bỏ quên hoàn cảnh của họ.',
     hook: 'Một chiếc xe tạt đầu bạn trên đường. Bạn lẩm bẩm: "Đồ vô ý thức!". Hôm sau bạn trễ giờ đón con và cũng lạng lách y như vậy. Lần này thì bạn nghĩ: "Tại mình đang vội quá". Vì sao hai cách giải thích lại khác nhau thế?',
     explain: [
       'Khi nhìn người khác, ta thấy hành vi của họ rõ mồn một, còn hoàn cảnh của họ thì bị khuất. Vì thế ta dễ kết luận hành vi ấy phản ánh con người họ: đến muộn là vô trách nhiệm, cáu gắt là xấu tính. Xu hướng coi nhẹ hoàn cảnh và coi nặng tính cách này gọi là lỗi quy kết cơ bản.',
-      'Với bản thân thì ngược lại. Ta biết rõ mình đang kẹt xe, mất ngủ hay lo chuyện gia đình, nên dễ thông cảm cho mình hơn. Nhớ ra rằng người khác cũng có một "hậu trường" mình không thấy sẽ giúp ta bớt phán xét vội.',
+      'Với những chuyện không hay của chính mình, ta thường nghĩ khác. Ta biết rõ mình đang kẹt xe, mất ngủ hay lo chuyện gia đình, nên dễ thông cảm cho mình hơn. Nhớ ra rằng người khác cũng có một "hậu trường" mình không thấy sẽ giúp ta bớt phán xét vội.',
     ],
     analogy: 'Giống như xem một tấm ảnh chụp lúc ai đó đang nhăn mặt: bạn thấy khuôn mặt cau có, nhưng không thấy nắng đang chiếu thẳng vào mắt họ.',
-    illus: 'Cùng là đi trễ: người khác trễ thì ta đổ cho tính cách, mình trễ thì ta kể ra hoàn cảnh.',
+    illus: 'Cùng là đi trễ: người khác trễ thì ta đổ cho tính cách, mình trễ thì ta thấy ngay hoàn cảnh.',
     examples: [
       'Shipper giao hàng muộn, bạn nghĩ "làm ăn ẩu" mà không biết anh ấy vừa thủng lốp giữa đường.',
       'Nhắn tin chưa thấy trả lời, bạn cho là người kia lạnh nhạt, trong khi họ đang họp cả buổi chiều.',
@@ -145,7 +145,7 @@ export const xaHoi: Concept[] = [
     study: {
       title: 'Jones & Harris, 1967',
       text: 'Người tham gia đọc những bài luận ủng hộ hoặc phản đối Fidel Castro. Dù được báo rõ rằng người viết bị phân công quan điểm chứ không được chọn, họ vẫn đánh giá người viết bài ủng hộ là thật lòng có thiện cảm với Castro hơn người viết bài phản đối.',
-      caveat: 'Xu hướng này yếu hơn ở các nền văn hóa đề cao tập thể, nơi người ta quen chú ý tới bối cảnh hơn. Một số nhà nghiên cứu cũng cho rằng gọi nó là "cơ bản" là hơi quá.',
+      caveat: 'Xu hướng này yếu hơn ở các nền văn hóa đề cao tập thể, nơi người ta quen chú ý tới bối cảnh hơn, và một số nhà nghiên cứu cho rằng gọi nó là "cơ bản" là hơi quá. Còn vế "việc của mình thì đổ cho hoàn cảnh" yếu hơn lời kể quen thuộc: một bản tổng hợp 173 nghiên cứu (Malle, 2006) thấy khác biệt này gần như bằng không khi tính chung, và chỉ hiện rõ với những chuyện không hay như đi trễ hay mắc lỗi.',
     },
     apply: [
       'Trước khi kết luận về ai đó, tự nghĩ ra ít nhất hai lý do thuộc về hoàn cảnh cho hành vi của họ.',
@@ -177,9 +177,9 @@ export const xaHoi: Concept[] = [
       'Để hết khó chịu, ta phải đổi một trong hai. Việc đã làm thì không rút lại được, nên thứ dễ đổi nhất là suy nghĩ: "thật ra nó cũng ngon mà". Đây là lý do ta hay bào chữa cho quyết định của mình, và càng bỏ nhiều công sức vào thứ gì, ta càng dễ tin là nó xứng đáng.',
     ],
     analogy: 'Giống hai chiếc đài mở hai bài hát cùng lúc: bạn khó chịu tới mức phải vặn nhỏ một chiếc, và thường đó là chiếc dễ với tay tới hơn.',
-    illus: 'Cùng nói dối rằng việc chán là vui. Người chỉ nhận 1 đô la thiếu lý do, nên tự tin rằng việc vui thật.',
+    illus: 'Cùng nói dối rằng việc chán là vui. Người chỉ nhận 1 đô la thiếu lý do để nói dối, nên quay sang tin rằng việc ấy vui thật.',
     examples: [
-      'Mua chiếc điện thoại đắt hơn dự tính, bạn chỉ tìm đọc những bài khen nó và lướt qua các bài chê.',
+      'Mua chiếc điện thoại đắt hơn dự tính, bạn tự nhủ "đắt nhưng dùng được lâu, tính ra còn rẻ".',
       'Biết ăn khuya không tốt nhưng vẫn ăn, bạn tự nhủ "mai tập bù là được".',
       'Vượt qua một đợt thử việc cực khổ, người ta thường quý công ty hơn: "khổ thế mà mình vẫn vào thì hẳn nơi này đáng".',
     ],

@@ -92,7 +92,7 @@ export const triNho: Concept[] = [
     hook: 'Có người đọc cho bạn một số điện thoại lạ. Bạn lẩm nhẩm trong đầu, đi tìm cây bút, có ai đó hỏi "mấy giờ rồi?", và thế là mất luôn ba số cuối. Vì sao mười con số lại khó giữ đến vậy?',
     explain: [
       'Trí nhớ làm việc là nơi bạn tạm giữ và xử lý thông tin ngay lúc này: nhẩm tính, nghe hết một câu dài, nhớ số để bấm máy. Sức chứa của nó rất hạn chế, và thông tin trong đó biến mất sau vài chục giây nếu không được nhắc lại.',
-      'Mẹo để chứa được nhiều hơn là gom nhóm. Dãy 0912345678 có mười chữ số rời, nhưng đọc thành 091 234 5678 thì chỉ còn ba cụm. Người có chuyên môn nhớ giỏi trong lĩnh vực của họ chủ yếu vì họ nhìn ra những cụm lớn có ý nghĩa, chứ sức chứa của họ không hơn người thường là bao.',
+      'Mẹo để chứa được nhiều hơn là gom nhóm. Dãy 0912345678 có mười chữ số rời, nhưng đọc thành 0912 345 678 thì chỉ còn ba cụm. Người có chuyên môn nhớ giỏi trong lĩnh vực của họ chủ yếu vì họ nhìn ra những cụm lớn có ý nghĩa, chứ sức chứa của họ không hơn người thường là bao.',
     ],
     analogy: 'Giống chiếc bàn học nhỏ xíu: chỉ bày được vài món. Muốn để thêm, bạn phải xếp đồ vào từng hộp, mỗi hộp tính là một món.',
     illus: 'Mười số rời làm trí nhớ làm việc quá tải. Gom thành ba cụm thì cả dãy nằm gọn trong vài chỗ trống.',
@@ -108,7 +108,7 @@ export const triNho: Concept[] = [
     },
     apply: [
       'Chia số dài, mã xác nhận, danh sách thành các cụm 3 đến 4 món.',
-      'Đừng bắt đầu óc làm kho chứa. Việc cần nhớ thì ghi ra giấy hoặc điện thoại để dành chỗ cho việc suy nghĩ.',
+      'Đừng bắt bộ não làm kho chứa. Việc cần nhớ thì ghi ra giấy hoặc điện thoại để dành chỗ cho việc suy nghĩ.',
       'Khi giảng hay thuyết trình, đưa ra tối đa 3 đến 4 ý mới mỗi lượt rồi dừng lại cho người nghe kịp sắp xếp.',
     ],
     scenario: 'Để gõ lại một mã chuyển khoản 12 ký tự, Thảo tách nó thành ba đoạn bốn ký tự rồi đọc từng đoạn. Cô gõ đúng ngay lần đầu, trong khi hôm trước cố nhớ cả dãy thì sai hai lần.',
@@ -146,7 +146,7 @@ export const triNho: Concept[] = [
     study: {
       title: 'Murdock, 1962; Glanzer & Cunitz, 1966',
       text: 'Murdock cho người tham gia nghe các danh sách từ rồi viết lại theo thứ tự tùy ý. Tỷ lệ nhớ vẽ thành hình chữ U: cao ở đầu, cao nhất ở cuối, thấp ở giữa. Glanzer và Cunitz thêm một bước: bắt người tham gia đếm số trong 30 giây trước khi viết. Phần nhớ tốt ở cuối danh sách biến mất, còn phần đầu vẫn giữ nguyên. Điều đó cho thấy hai đầu danh sách dựa vào hai kiểu trí nhớ khác nhau.',
-      caveat: 'Các thí nghiệm này dùng danh sách từ rời rạc. Trong đời thật, một món nổi bật hoặc có ý nghĩa riêng với bạn vẫn được nhớ tốt dù nằm ở giữa.',
+      caveat: 'Các thí nghiệm này dùng danh sách từ rời rạc. Trong đời thật, một món nổi bật hoặc có ý nghĩa riêng với bạn vẫn được nhớ tốt dù nằm ở giữa. Cách giải thích "hai kiểu trí nhớ" là cách hiểu kinh điển, nhưng vẫn còn được tranh luận.',
     },
     apply: [
       'Đặt điều quan trọng nhất ở đầu và nhắc lại ở cuối bài nói, email hay buổi họp.',
@@ -188,7 +188,7 @@ export const triNho: Concept[] = [
     study: {
       title: 'Loftus & Palmer, 1974',
       text: 'Người tham gia xem phim quay các vụ va chạm xe rồi ước lượng tốc độ. Khi câu hỏi dùng chữ "đâm nát vào nhau", họ đoán trung bình khoảng 65 km/h. Khi câu hỏi dùng chữ "chạm vào nhau", con số chỉ còn khoảng 51 km/h. Trong thí nghiệm thứ hai, một tuần sau khi xem phim, 32% người thuộc nhóm "đâm nát" nói mình đã thấy kính vỡ, so với 14% ở nhóm nghe chữ "va vào nhau". Trong phim không hề có kính vỡ.',
-      caveat: 'Điều này không có nghĩa mọi ký ức đều sai. Phần lớn thời gian ta nhớ đúng ý chính của sự việc. Chi tiết mới là thứ dễ bị thay đổi, nhất là khi bị hỏi dồn hoặc hỏi gợi ý.',
+      caveat: 'Điều này không có nghĩa mọi ký ức đều sai. Phần lớn thời gian ta nhớ đúng ý chính của sự việc. Chi tiết mới là thứ dễ bị thay đổi, nhất là khi bị hỏi dồn hoặc hỏi gợi ý. Sự tự tin cũng không vô nghĩa: lời nhận diện đầu tiên, khi chưa bị gợi ý, mà nhân chứng rất chắc chắn thì thường chính xác (Wixted & Wells, 2017). Thứ kém tin cậy là sự chắc chắn lớn dần sau nhiều lần bị hỏi lại.',
     },
     apply: [
       'Việc quan trọng (va chạm xe, thỏa thuận miệng, lời dặn của bác sĩ) thì ghi lại hoặc chụp ảnh ngay khi còn mới.',

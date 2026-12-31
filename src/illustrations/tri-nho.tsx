@@ -127,10 +127,10 @@ function TuKiemTra() {
  */
 function TriNhoLamViec() {
   const digits = '0912345678'.split('');
-  const chunks = ['091', '234', '5678'];
+  const chunks = ['0912', '345', '678'];
   const slotX = (k: number) => 16 + k * 72;
   return (
-    <Scene title="Hàng trên là mười chữ số rời, sáu số cuối mờ đi vì quá tải. Hàng dưới là một khay bốn chỗ: ba cụm 091, 234, 5678 nằm gọn trong ba chỗ, chỗ thứ tư còn trống.">
+    <Scene title="Hàng trên là mười chữ số rời, sáu số cuối mờ đi vì quá tải. Hàng dưới là một khay bốn chỗ: ba cụm 0912, 345, 678 nằm gọn trong ba chỗ, chỗ thứ tư còn trống.">
       <text className="a-fade" style={at(0)} x="16" y="24">
         10 số rời
       </text>

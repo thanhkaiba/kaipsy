@@ -140,7 +140,7 @@ export const camXuc: Concept[] = [
     study: {
       title: 'Brickman, Coates & Janoff-Bulman, 1978',
       text: 'Các nhà nghiên cứu phỏng vấn 22 người trúng xổ số lớn, 22 người bình thường và 29 người bị liệt sau tai nạn. Người trúng số không hạnh phúc hơn nhóm bình thường một cách rõ rệt, và họ thấy những niềm vui nhỏ hằng ngày kém thú vị hơn. Nhóm bị liệt kém hạnh phúc hơn nhóm bình thường, nhưng không nhiều như người ta vẫn tưởng.',
-      caveat: 'Mẫu nghiên cứu rất nhỏ. Các nghiên cứu theo dõi dài hạn về sau (Lucas, 2007) cho thấy sự thích nghi thường không trọn vẹn: sau thất nghiệp kéo dài hay khuyết tật nặng, nhiều người không trở lại hẳn mức hài lòng trước đó.',
+      caveat: 'Mẫu nghiên cứu rất nhỏ và chỉ hỏi một lần. Một nghiên cứu lớn trên người chơi xổ số ở Thụy Điển (Lindqvist và cộng sự, 2020) thấy người trúng giải lớn hài lòng với cuộc sống hơn và giữ được mức đó hơn mười năm, dù cảm giác vui buồn hằng ngày thay đổi ít hơn nhiều. Các nghiên cứu theo dõi dài hạn (Lucas, 2007) cũng cho thấy sự thích nghi thường không trọn vẹn: sau thất nghiệp kéo dài hay khuyết tật nặng, nhiều người không trở lại hẳn mức hài lòng trước đó.',
     },
     apply: [
       'Thay vì dồn tiền cho một món lớn, thử chia thành nhiều niềm vui nhỏ rải đều.',
@@ -229,7 +229,7 @@ export const camXuc: Concept[] = [
       'Tự nhắc: "Ai cũng có lúc như thế này, không riêng gì mình".',
       'Viết cho mình một lá thư ngắn bằng giọng của một người thương mình.',
     ],
-    scenario: 'Làm hỏng một dự án nhỏ, Vy định mắng mình "đồ vô dụng" rồi dừng lại, đặt tay lên ngực và nói thầm như nói với một người bạn: "Cậu đang buồn lắm. Ai mới làm cũng có lúc sai thôi".',
+    scenario: 'Làm hỏng một dự án nhỏ, Vy định mắng mình "đồ vô dụng" rồi dừng lại, đặt tay lên ngực và nói thầm như nói với một người bạn: "Không sao đâu. Ai mới làm cũng có lúc sai thôi, mai mình sửa".',
     quiz: {
       q: 'Điều nào KHÔNG thuộc về tự trắc ẩn?',
       options: [

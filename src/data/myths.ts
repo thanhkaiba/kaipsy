@@ -70,7 +70,7 @@ export const myths: Myth[] = [
     claim: 'Trong tình yêu, trái dấu thì hút nhau.',
     truth: false,
     explain:
-      'Tổng hợp từ hàng trăm nghiên cứu cho thấy điều ngược lại: người ta thường bị thu hút bởi người giống mình về quan điểm, giá trị và sở thích. Khác biệt có thể gây tò mò lúc đầu, nhưng điểm chung mới là thứ dự báo sự quý mến.',
+      'Tổng hợp hơn 300 nghiên cứu cho thấy người ta thường bị thu hút bởi người giống mình về quan điểm, giá trị và sở thích, chứ không phải người trái ngược. Với những cặp đã gắn bó lâu, điều dự báo sự quý mến là việc hai người cảm thấy mình giống nhau, còn mức giống nhau đo được thì ít quan trọng hơn. Khác biệt có thể gây tò mò lúc đầu, nhưng chưa có bằng chứng rằng nó kéo hai người lại gần nhau.',
     source: 'Montoya, Horton & Kirchner, 2008',
   },
   {
@@ -126,7 +126,7 @@ export const myths: Myth[] = [
     claim: 'Hỏi thẳng một người đang khủng hoảng về ý định tự tử sẽ gieo ý nghĩ đó vào đầu họ.',
     truth: false,
     explain:
-      'Tổng quan các nghiên cứu không tìm thấy bằng chứng nào cho thấy việc hỏi làm tăng ý nghĩ tự tử. Được hỏi một cách quan tâm và không phán xét thường khiến người ta nhẹ lòng hơn, và mở đường để họ tìm sự giúp đỡ. Nếu bạn lo cho ai đó, hãy hỏi, lắng nghe, và cùng họ liên hệ chuyên gia tâm lý hoặc bác sĩ. Trường hợp khẩn cấp, hãy gọi 115.',
+      'Tổng quan các nghiên cứu không tìm thấy bằng chứng nào cho thấy việc hỏi làm tăng ý nghĩ tự tử. Được hỏi một cách quan tâm và không phán xét thường khiến người ta nhẹ lòng hơn, và mở đường để họ tìm sự giúp đỡ. Nếu bạn lo cho ai đó, hãy hỏi, lắng nghe, đừng để họ một mình lúc nguy cấp, và cùng họ liên hệ chuyên gia tâm lý hoặc bác sĩ. Trường hợp khẩn cấp, hãy gọi 115; nếu người đó dưới 18 tuổi, có thể gọi thêm 111.',
     source: 'Dazzi và cộng sự, 2014',
   },
 ];

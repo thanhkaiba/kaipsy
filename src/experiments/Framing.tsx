@@ -105,7 +105,9 @@ export function Framing({ onDone }: ExperimentProps) {
       <p className="note">
         {consistent
           ? 'Bạn đọc hai đề liên tiếp nên dễ nhận ra chúng giống nhau. Trong nghiên cứu gốc, mỗi người chỉ đọc một đề. '
-          : 'Bạn không hề đơn độc: đây là phản ứng phổ biến nhất. '}
+          : choices.gain === 'sure'
+            ? 'Bạn không hề đơn độc: bạn đổi đúng theo hướng mà nghiên cứu gốc ghi nhận. '
+            : 'Bạn đổi theo hướng ngược với số đông trong nghiên cứu gốc, một kiểu hiếm gặp hơn. '}
         Số liệu từ Tversky và Kahneman, 1981.
       </p>
     </div>

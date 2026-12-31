@@ -54,10 +54,10 @@ export function Wason({ onDone }: ExperimentProps) {
           <div className="bar-row tone-red">
             <header>
               <span>Người trả lời đúng câu chữ và số</span>
-              <b>khoảng 1 trên 10</b>
+              <b>chưa tới 1 trên 10</b>
             </header>
             <div className="bar">
-              <span style={{ width: '10%' }} />
+              <span style={{ width: '9%' }} />
             </div>
           </div>
           <div className="bar-row tone-green">
@@ -74,7 +74,7 @@ export function Wason({ onDone }: ExperimentProps) {
           <span className="label">Điều gì vừa xảy ra</span>
           <p>
             Hai câu đố có cùng một cấu trúc logic và cùng một đáp án: lật lá thứ nhất và lá thứ tư. Vậy mà câu đầu khó
-            hơn hẳn. Ở câu chữ và số, đa số chọn E và 4, tức là đi tìm những lá có thể xác nhận quy tắc. Muốn kiểm tra
+            hơn hẳn. Ở câu chữ và số, lựa chọn phổ biến nhất là E và 4, hoặc chỉ riêng E, tức là đi tìm những lá có thể xác nhận quy tắc. Muốn kiểm tra
             một quy tắc thì phải tìm trường hợp có thể bác bỏ nó.
           </p>
         </div>

@@ -65,7 +65,7 @@ function VangLoi() {
   const w = 264;
   const volt = (v: number) => x0 + (w * (v - 15)) / 435;
   return (
-    <Scene title="Người mặc áo blouse nói xin hãy tiếp tục. Thang điện áp tăng dần từ 15 lên 450 vôn. Trong 40 người tham gia, 26 người bấm tới mức cao nhất.">
+    <Scene title="Người điều khiển thí nghiệm nói xin hãy tiếp tục. Thang điện áp tăng dần từ 15 lên 450 vôn. Trong 40 người tham gia, 26 người bấm tới mức cao nhất.">
       <Person className="c-ink a-fade" style={at(0.1)} x={34} y={26} mood="flat" />
       <Bubble className="c-yellow a-pop" style={at(0.6)} x={124} y={30} w={126} h={26} text="Xin hãy tiếp tục" tail="none" />
       <Arrow className="thin c-yellow a-fade" style={at(1)} x1={194} y1={32} x2={246} y2={36} />
@@ -259,7 +259,7 @@ function BatHoaNhanThuc() {
       <rect className="fill c-muted a-grow-x" style={at(4.2, 0.5)} x="180" y="136" width="30" height="16" rx="6" />
 
       <text className="mid c-yellow a-rise" style={at(4.9)} x="80" y="176">
-        Tự tin là vui thật
+        Tin là vui thật
       </text>
       <text className="mid c-muted a-rise" style={at(5.3)} x="240" y="176">
         Vẫn thấy chán

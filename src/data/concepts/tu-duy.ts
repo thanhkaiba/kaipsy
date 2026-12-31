@@ -21,7 +21,7 @@ export const tuDuy: Concept[] = [
     ],
     study: {
       title: 'Tversky & Kahneman, 1974',
-      text: 'Người tham gia quay một vòng quay số đã bị chỉnh để chỉ dừng ở 10 hoặc 65, rồi ước lượng tỷ lệ các nước châu Phi trong Liên Hợp Quốc. Nhóm quay ra 10 đoán trung bình 25%, nhóm quay ra 65 đoán 45%.',
+      text: 'Người tham gia quay một vòng quay số đã bị chỉnh để chỉ dừng ở 10 hoặc 65, rồi ước lượng tỷ lệ các nước châu Phi trong Liên Hợp Quốc. Nhóm quay ra 10 đoán quanh mức 25%, nhóm quay ra 65 đoán quanh mức 45% (số trung vị).',
       caveat: 'Hiệu ứng đã được lặp lại nhiều lần, nhưng độ mạnh thay đổi theo hoàn cảnh và theo mức hiểu biết của người ước lượng.',
     },
     apply: [
@@ -134,7 +134,7 @@ export const tuDuy: Concept[] = [
     hook: 'Có người rủ bạn tung đồng xu: ra sấp bạn mất 500.000đ, ra ngửa bạn được 600.000đ. Tính ra kèo này có lợi cho bạn, nhưng phần lớn mọi người từ chối. Bạn có chơi không?',
     explain: [
       'Với não, mất và được không nặng như nhau. Nỗi đau khi mất một khoản thường lớn hơn hẳn niềm vui khi được đúng khoản đó. Vì thế ta hay chọn giữ nguyên hiện trạng và ngại những thay đổi có lợi nhưng kèm chút rủi ro.',
-      'Hệ quả là cách trình bày có thể đổi quyết định của ta. "Thịt 90% nạc" nghe ngon hơn "thịt 10% mỡ" dù là một. Khi một lựa chọn được tả bằng thứ ta nhận được, ta thích sự chắc chắn. Khi nó được tả bằng thứ ta mất, ta sẵn sàng liều để tránh mất.',
+      'Cách trình bày cũng có thể đổi quyết định của ta. "Thịt 90% nạc" nghe ngon hơn "thịt 10% mỡ" dù là một. Khi một lựa chọn được tả bằng thứ ta nhận được, ta thích sự chắc chắn. Khi nó được tả bằng thứ ta mất, ta sẵn sàng liều để tránh mất.',
     ],
     analogy: 'Giống một chiếc cân bị lệch: đặt lên đĩa "mất" một quả cân thì phải đặt lên đĩa "được" khoảng hai quả mới thăng bằng.',
     illus: 'Một quả cân "mất 100k" nặng hơn một quả "được 100k". Thêm quả "được" thứ hai thì cân mới thăng bằng.',
@@ -146,7 +146,7 @@ export const tuDuy: Concept[] = [
     study: {
       title: 'Kahneman & Tversky, 1979',
       text: 'Khi chọn giữa "chắc chắn được 3.000" và "80% cơ hội được 4.000", 80% người tham gia chọn phương án chắc chắn. Nhưng khi đổi thành "chắc chắn mất 3.000" và "80% khả năng mất 4.000", 92% lại chọn đánh cược. Cùng những con số, chỉ đổi từ được sang mất là thái độ với rủi ro đảo ngược.',
-      caveat: 'Con số "mất đau gấp đôi được" chỉ là ước lượng trung bình. Mức sợ mất thay đổi theo số tiền, hoàn cảnh và từng người, và giới nghiên cứu vẫn tranh luận nó mạnh đến đâu.',
+      caveat: 'Thí nghiệm trên cho thấy thái độ với rủi ro đảo chiều giữa được và mất. Con số "mất đau gấp khoảng hai lần được" đến từ các ước lượng về sau (Tversky & Kahneman, 1992) và chỉ là mức trung bình. Mức sợ mất thay đổi theo số tiền, hoàn cảnh và từng người, và giới nghiên cứu vẫn tranh luận nó mạnh đến đâu.',
     },
     apply: [
       'Trước một quyết định, thử diễn đạt lại theo cả hai chiều: "mình được gì nếu làm" và "mình mất gì nếu không làm".',
@@ -201,7 +201,7 @@ export const tuDuy: Concept[] = [
       options: [
         'Đã đóng 5 triệu rồi, phải học cho hết kẻo phí',
         'Bỏ ngang thì hóa ra mình chọn sai à, cứ học tiếp',
-        '5 triệu đã mất dù học hay không. Mười tiếng còn lại dùng vào việc gì thì có ích nhất cho mình?',
+        '5 triệu đã mất dù học hay không. Số giờ còn lại của khóa học, mình dùng vào việc gì thì có ích nhất?',
         'Học được một nửa rồi, bỏ thì tiếc công',
       ],
       answer: 2,

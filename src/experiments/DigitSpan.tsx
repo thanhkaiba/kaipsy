@@ -191,7 +191,7 @@ export function DigitSpan({ onDone }: ExperimentProps) {
       <div className="callout">
         <span className="label">Điều gì vừa xảy ra</span>
         <p>
-          Bạn vừa chạm trần của trí nhớ làm việc, nơi tâm trí giữ thông tin trong vài giây để dùng ngay. Sức chứa của nó
+          Bạn vừa chạm trần của trí nhớ làm việc, nơi tâm trí giữ thông tin trong vài chục giây để dùng ngay. Sức chứa của nó
           nhỏ đến bất ngờ: năm 1956, George Miller ước lượng khoảng "7 cộng trừ 2" món. Các nghiên cứu sau này, khi
           không cho người tham gia nhẩm lại hay gom nhóm, đưa con số về gần 4.
         </p>

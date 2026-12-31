@@ -111,7 +111,7 @@ export const dongLuc: Concept[] = [
       'Chọn tín hiệu rõ ràng, dễ nhận ra như "ăn tối xong" hay "vừa về tới nhà", thay vì "khi nào rảnh".',
       'Lập thêm một kế hoạch cho trở ngại dễ gặp nhất: "Nếu trời mưa thì mình tập theo video trong nhà".',
     ],
-    scenario: 'Thay vì tự hứa "tuần này sẽ đọc sách nhiều hơn", Mai viết lên giấy nhớ: "Rửa bát buổi tối xong, mình ngồi vào ghế cạnh cửa sổ và đọc 10 trang". Tuần đó cô đọc đủ cả bảy ngày.',
+    scenario: 'Lần nào đi khám Mai cũng quên hỏi những điều mình thắc mắc. Trước buổi tái khám, cô tự dặn: "Nếu bác sĩ hỏi còn gì cần hỏi không, mình sẽ mở ghi chú trong điện thoại và đọc ba câu đã viết sẵn". Hôm đó cô hỏi được đủ cả ba câu.',
     quiz: {
       q: 'Câu nào là một kế hoạch "nếu-thì" đúng nghĩa?',
       options: [

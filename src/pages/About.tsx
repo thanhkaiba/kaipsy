@@ -43,8 +43,9 @@ export function About() {
         <span className="label">Khi bạn cần được giúp đỡ</span>
         <p>
           Kaipsy là tài liệu học, không thay thế cho bác sĩ hay nhà tâm lý. Nếu bạn buồn bã, lo âu hay kiệt sức kéo dài,
-          hãy tìm gặp chuyên gia sức khỏe tinh thần. Trong tình huống khẩn cấp tại Việt Nam, hãy gọi 115. Trẻ em và
-          người lo cho trẻ có thể gọi Tổng đài quốc gia bảo vệ trẻ em 111, miễn phí, suốt ngày đêm.
+          hãy tìm gặp chuyên gia sức khỏe tinh thần. Nếu bạn đang nghĩ tới việc làm hại bản thân, đừng ở một mình: hãy
+          nói ngay với một người bạn tin cậy và tới bệnh viện gần nhất, hoặc gọi cấp cứu 115. Trẻ em và người lo cho trẻ
+          có thể gọi Tổng đài quốc gia bảo vệ trẻ em 111, miễn phí, suốt ngày đêm.
         </p>
       </div>
 
@@ -61,8 +62,8 @@ export function About() {
 
       <h2>Dữ liệu của bạn</h2>
       <p>
-        Tiến độ học được lưu ngay trên trình duyệt này và không gửi đi đâu. Đổi máy hoặc xóa dữ liệu trình duyệt thì
-        tiến độ sẽ mất.
+        Tiến độ học được lưu ngay trên thiết bị này và không gửi đi đâu. Đổi máy, gỡ ứng dụng hoặc xóa dữ liệu của ứng
+        dụng thì tiến độ sẽ mất.
       </p>
       {wiped && <p className="verdict good">Đã xóa tiến độ. Bạn có thể bắt đầu lại từ đầu.</p>}
       {confirming ? (
