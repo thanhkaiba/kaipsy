@@ -64,6 +64,8 @@ export function DigitSpan({ onDone }: ExperimentProps) {
 
   const keyRef = useRef<(e: KeyboardEvent) => void>(() => {});
   keyRef.current = (e) => {
+    // Enter trên một nút đang được chọn là để bấm nút đó, không phải để nộp dãy số.
+    if (e.key === 'Enter' && (e.repeat || e.target instanceof HTMLButtonElement)) return;
     if (phase === 'input') {
       if (/^[0-9]$/.test(e.key)) setTyped((t) => (t.length < MAX ? [...t, Number(e.key)] : t));
       else if (e.key === 'Backspace') setTyped((t) => t.slice(0, -1));

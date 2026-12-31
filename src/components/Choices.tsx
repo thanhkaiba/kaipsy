@@ -27,7 +27,9 @@ export function Choices({ options, answer, picked, onPick }: Props) {
             disabled={picked !== null}
             onClick={() => onPick(i)}
           >
-            <span className="choice-key">{KEYS[i]}</span>
+            <span className="choice-key" aria-hidden={state === ' right' || state === ' wrong' ? true : undefined}>
+              {state === ' right' ? '✓' : state === ' wrong' ? '✕' : KEYS[i]}
+            </span>
             <span>
               {text}
               {picked !== null && i === answer && <span className="sr-only"> (đáp án đúng)</span>}

@@ -1,6 +1,7 @@
 import { useSyncExternalStore } from 'react';
 import { dayNumber } from './days';
-import { newCard, review, type Card } from './srs';
+import { MAX_BOX, newCard, review, type Card } from './srs';
+import { getConcept } from '../data';
 
 export type ThemeChoice = 'auto' | 'light' | 'dark';
 
@@ -28,6 +29,22 @@ function isRecord(x: unknown): x is Record<string, unknown> {
   return typeof x === 'object' && x !== null && !Array.isArray(x);
 }
 
+function isFiniteNumber(x: unknown): x is number {
+  return typeof x === 'number' && Number.isFinite(x);
+}
+
+function isCard(x: unknown): x is Card {
+  return isRecord(x) && Number.isInteger(x.box) && (x.box as number) >= 1 && (x.box as number) <= MAX_BOX && isFiniteNumber(x.due);
+}
+
+/** Giữ lại những mục có giá trị đúng kiểu, bỏ phần còn lại. */
+function keep<T>(source: unknown, ok: (x: unknown) => x is T): Record<string, T> {
+  const out: Record<string, T> = {};
+  if (!isRecord(source)) return out;
+  for (const [key, value] of Object.entries(source)) if (ok(value)) out[key] = value;
+  return out;
+}
+
 /** Đọc dữ liệu đã lưu một cách thận trọng: thiếu hay hỏng phần nào thì dùng mặc định phần đó. */
 export function parseProgress(raw: string | null): Progress {
   const base = emptyProgress();
@@ -38,10 +55,10 @@ export function parseProgress(raw: string | null): Progress {
     const streak = isRecord(data.streak) ? data.streak : {};
     return {
       v: 1,
-      done: isRecord(data.done) ? (data.done as Record<string, number>) : {},
-      cards: isRecord(data.cards) ? (data.cards as Record<string, Card>) : {},
-      labs: isRecord(data.labs) ? (data.labs as Record<string, number>) : {},
-      myths: isRecord(data.myths) ? (data.myths as Record<string, boolean>) : {},
+      done: keep(data.done, isFiniteNumber),
+      cards: keep(data.cards, isCard),
+      labs: keep(data.labs, isFiniteNumber),
+      myths: keep(data.myths, (x): x is boolean => typeof x === 'boolean'),
       streak: {
         last: typeof streak.last === 'number' ? streak.last : 0,
         count: typeof streak.count === 'number' ? streak.count : 0,
@@ -55,7 +72,8 @@ export function parseProgress(raw: string | null): Progress {
 
 /** Cập nhật chuỗi ngày học liên tiếp khi có hoạt động trong ngày `today`. */
 export function touchStreak(streak: Progress['streak'], today: number): Progress['streak'] {
-  if (streak.last === today) return streak;
+  // Ngày trên máy lùi lại (đổi múi giờ, chỉnh đồng hồ) thì giữ nguyên chuỗi, không tính lại từ đầu.
+  if (today <= streak.last) return streak;
   if (streak.last === today - 1) return { last: today, count: streak.count + 1 };
   return { last: today, count: 1 };
 }
@@ -67,9 +85,16 @@ export function activeStreak(streak: Progress['streak'], today: number): number 
 
 // --- Trạng thái dùng chung -------------------------------------------------
 
+/** Bỏ thẻ ôn của những bài không còn trong app, để số thẻ đến hạn luôn khớp với thứ ôn được. */
+export function pruneCards(progress: Progress, known: (id: string) => boolean): Progress {
+  const ids = Object.keys(progress.cards);
+  if (ids.every(known)) return progress;
+  return { ...progress, cards: Object.fromEntries(ids.filter(known).map((id) => [id, progress.cards[id]])) };
+}
+
 function load(): Progress {
   try {
-    return parseProgress(localStorage.getItem(KEY));
+    return pruneCards(parseProgress(localStorage.getItem(KEY)), (id) => getConcept(id) !== undefined);
   } catch {
     return emptyProgress();
   }

@@ -35,6 +35,17 @@ describe('Stroop', () => {
     const s = summarizeStroop([{ congruent: false, correct: false, ms: 400 }]);
     expect(s.effectMs).toBeNull();
   });
+
+  it('bỏ qua lượt bị ngắt quãng khi tính thời gian trung bình', () => {
+    const s = summarizeStroop([
+      { congruent: true, correct: true, ms: 600 },
+      { congruent: false, correct: true, ms: 800 },
+      { congruent: false, correct: true, ms: 30000 },
+    ]);
+    expect(s.incongruentMs).toBe(800);
+    expect(s.effectMs).toBe(200);
+    expect(s.correct).toBe(3);
+  });
 });
 
 describe('dãy số', () => {
@@ -72,6 +83,18 @@ describe('danh sách từ', () => {
   it('không nhận nhầm khi từ chỉ là một phần của chữ khác', () => {
     expect(recalled('lan', ['lá'])).toEqual([false]);
     expect(recalled('cam on', ['cam', 'cá'])).toEqual([true, false]);
+  });
+
+  it('tiếng gõ có dấu phải đúng cả dấu, tiếng gõ không dấu thì được châm chước', () => {
+    const words = ['cỏ', 'trống', 'cửa', 'chó', 'mưa'];
+    expect(recalled('có trong của cho mua', words)).toEqual([false, true, false, true, true]);
+    expect(recalled('tôi không nhớ có từ nào trong đó cả', ['chó', 'cỏ', 'trống'])).toEqual([false, false, true]);
+    expect(recalled('Cỏ, CHÓ', words)).toEqual([true, false, false, true, false]);
+    expect(recalled('đen den', ['đèn'])).toEqual([true]);
+  });
+
+  it('không có hai từ nào trong kho trùng nhau khi bỏ dấu', () => {
+    expect(new Set(WORD_POOL.map((w) => normalize(w))).size).toBe(WORD_POOL.length);
   });
 
   it('đếm theo ba phần đầu, giữa, cuối', () => {

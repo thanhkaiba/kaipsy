@@ -3,7 +3,7 @@ import { concepts, conceptsOf, labs, topics } from '../data';
 import { href } from '../lib/router';
 import { activeStreak, useProgress } from '../lib/store';
 import { dueIds } from '../lib/srs';
-import { dayNumber } from '../lib/days';
+import { useToday } from '../lib/useToday';
 import { Icon } from '../components/Icon';
 import { TopicGlyph } from '../components/TopicGlyph';
 import { MullerLyerFigure } from '../components/MullerLyerFigure';
@@ -72,7 +72,7 @@ function Hero() {
 
 export function Home() {
   const progress = useProgress();
-  const today = dayNumber();
+  const today = useToday();
   const doneCount = concepts.filter((c) => progress.done[c.id]).length;
   const labCount = labs.filter((l) => progress.labs[l.id]).length;
   const streak = activeStreak(progress.streak, today);

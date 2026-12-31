@@ -50,10 +50,14 @@ function mean(values: number[]): number | null {
   return values.length ? values.reduce((a, b) => a + b, 0) / values.length : null;
 }
 
+/** Lượt trả lời lâu hơn mức này bị coi là bị ngắt quãng và không tính vào thời gian trung bình. */
+export const STROOP_MAX_MS = 4000;
+
 export function summarizeStroop(answers: readonly StroopAnswer[]): StroopSummary {
   const right = answers.filter((a) => a.correct);
-  const congruentMs = mean(right.filter((a) => a.congruent).map((a) => a.ms));
-  const incongruentMs = mean(right.filter((a) => !a.congruent).map((a) => a.ms));
+  const timed = right.filter((a) => a.ms <= STROOP_MAX_MS);
+  const congruentMs = mean(timed.filter((a) => a.congruent).map((a) => a.ms));
+  const incongruentMs = mean(timed.filter((a) => !a.congruent).map((a) => a.ms));
   return {
     congruentMs,
     incongruentMs,

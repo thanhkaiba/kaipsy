@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 
-const paths: Record<string, ReactNode> = {
+const paths = {
   home: <path d="M4 11.5 12 5l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5h-5v5H5a1 1 0 0 1-1-1z" />,
   book: (
     <>
@@ -52,7 +52,7 @@ const paths: Record<string, ReactNode> = {
       <path d="M12 7.5V12l3 2" />
     </>
   ),
-};
+} satisfies Record<string, ReactNode>;
 
 export type IconName = keyof typeof paths;
 

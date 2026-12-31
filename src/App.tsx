@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useLayoutEffect } from 'react';
 import { parseRoute, useHash } from './lib/router';
 import { useProgress } from './lib/store';
 import { Shell } from './components/Shell';
@@ -21,7 +21,8 @@ export function App() {
     else document.documentElement.dataset.theme = theme;
   }, [theme]);
 
-  useEffect(() => {
+  // Chạy trước các effect của trang con, để trang con (ví dụ danh sách bài học) còn cuộn tới đúng mục.
+  useLayoutEffect(() => {
     window.scrollTo(0, 0);
   }, [hash]);
 

@@ -101,13 +101,13 @@ export function Wason({ onDone }: ExperimentProps) {
   const check = () => {
     setChecked(true);
     setScores((s) => [...s, right]);
-    if (roundIndex === rounds.length - 1) onDone();
   };
 
   const next = () => {
     setChecked(false);
     setPicked([]);
     if (roundIndex < rounds.length - 1) setRoundIndex(roundIndex + 1);
+    else onDone();
   };
 
   return (
@@ -118,18 +118,24 @@ export function Wason({ onDone }: ExperimentProps) {
       <p>{round.setup}</p>
       <p className="rule">{round.rule}</p>
       <div className="wason-cards">
-        {round.cards.map((face, i) => (
-          <button
-            key={face}
-            type="button"
-            className={`wason-card${round.big ? ' big' : ''}${checked && round.need.includes(i) ? ' need' : ''}`}
-            aria-pressed={picked.includes(i)}
-            disabled={checked}
-            onClick={() => toggle(i)}
-          >
-            {face}
-          </button>
-        ))}
+        {round.cards.map((face, i) => {
+          const need = checked && round.need.includes(i);
+          const extra = checked && picked.includes(i) && !round.need.includes(i);
+          return (
+            <button
+              key={face}
+              type="button"
+              className={`wason-card${round.big ? ' big' : ''}${need ? ' need' : ''}${extra ? ' extra' : ''}`}
+              aria-pressed={!checked && picked.includes(i)}
+              disabled={checked}
+              onClick={() => toggle(i)}
+            >
+              {face}
+              {need && <span className="sr-only"> (cần lật)</span>}
+              {extra && <span className="sr-only"> (bạn chọn nhưng không cần lật)</span>}
+            </button>
+          );
+        })}
       </div>
       {!checked ? (
         <>
@@ -140,7 +146,10 @@ export function Wason({ onDone }: ExperimentProps) {
         </>
       ) : (
         <div className="stack" aria-live="polite" style={{ alignItems: 'center' }}>
-          <p className="rule">{right ? 'Chính xác.' : 'Chưa đúng. Hai lá viền vàng mới là lá cần lật.'}</p>
+          <p className="rule">
+            {right ? 'Chính xác.' : 'Chưa đúng. Hai lá viền vàng mới là lá cần lật.'}
+            {!right && picked.some((i) => !round.need.includes(i)) && ' Lá viền đỏ nét đứt là lá bạn chọn thừa.'}
+          </p>
           <p>{round.why}</p>
           <button type="button" className="btn btn-primary" onClick={next}>
             {roundIndex < rounds.length - 1 ? 'Câu thứ hai' : 'Xem kết quả'}

@@ -51,6 +51,91 @@ export function navigate(route: Route) {
   window.location.hash = href(route);
 }
 
+// --- Lịch sử trong app ------------------------------------------------------
+//
+// Mỗi mục lịch sử được đánh số trong history.state, nhờ đó app biết mục ngay
+// phía sau là trang nào. Nút "quay về danh sách" dùng thông tin này để lùi lại
+// thay vì chồng thêm một mục mới, nên nút Back của Android không đưa người
+// dùng trở lại trang họ vừa rời.
+
+interface Entry {
+  i: number;
+  step?: number;
+}
+
+const trail: string[] = [];
+let pos = -1;
+let replacing = false;
+
+function readEntry(): Entry | null {
+  const s: unknown = window.history.state;
+  if (typeof s === 'object' && s !== null && typeof (s as Entry).i === 'number') return s as Entry;
+  return null;
+}
+
+function sync() {
+  const entry = readEntry();
+  if (entry) {
+    pos = entry.i;
+  } else {
+    if (!replacing) pos += 1;
+    window.history.replaceState({ i: pos } satisfies Entry, '');
+    trail.length = pos + 1;
+  }
+  replacing = false;
+  trail[pos] = window.location.hash;
+}
+
+if (typeof window !== 'undefined') {
+  sync();
+  window.addEventListener('popstate', sync);
+  window.addEventListener('hashchange', sync);
+}
+
+/**
+ * Quay về trang cha. Nếu trang cha nằm ngay phía sau trong lịch sử thì lùi lại,
+ * nếu không thì thay mục hiện tại bằng trang cha.
+ */
+export function goUp(route: Route) {
+  const target = href(route);
+  const here = window.location.hash;
+  let k = pos - 1;
+  while (k >= 0 && trail[k] === here) k -= 1;
+  if (k >= 0 && trail[k] === target) {
+    window.history.go(k - pos);
+  } else if (k === pos - 1) {
+    replacing = true;
+    window.location.replace(target);
+  } else {
+    window.location.hash = target;
+  }
+}
+
+/** Thuộc tính cho thẻ <a> dẫn về trang cha: vẫn là liên kết thật, nhưng bấm thì lùi lịch sử. */
+export function upLink(route: Route) {
+  return {
+    href: href(route),
+    onClick: (e: { preventDefault: () => void }) => {
+      e.preventDefault();
+      goUp(route);
+    },
+  };
+}
+
+/** Bước đang lưu trong mục lịch sử hiện tại (các bước của một bài học). */
+export function currentStep(): number {
+  return readEntry()?.step ?? 0;
+}
+
+/** Thêm một mục lịch sử cho bước mới trong cùng trang, để nút Back lùi đúng một bước. */
+export function pushStep(step: number) {
+  sync();
+  pos += 1;
+  trail.length = pos;
+  trail[pos] = window.location.hash;
+  window.history.pushState({ i: pos, step } satisfies Entry, '');
+}
+
 function subscribe(fn: () => void) {
   window.addEventListener('hashchange', fn);
   return () => window.removeEventListener('hashchange', fn);

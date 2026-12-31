@@ -3,7 +3,7 @@ import { concepts, getConcept } from '../data';
 import { href } from '../lib/router';
 import { actions, getProgress, useProgress } from '../lib/store';
 import { INTERVALS, MAX_BOX, daysUntilNext, dueIds } from '../lib/srs';
-import { dayNumber } from '../lib/days';
+import { useToday } from '../lib/useToday';
 import { scenarioQuestion, type ScenarioQuestion } from '../lib/quiz';
 import { shuffle } from '../lib/random';
 import { Icon } from '../components/Icon';
@@ -128,7 +128,7 @@ function Run({ session, onEnd }: { session: Session; onEnd: () => void }) {
 
 export function Review() {
   const progress = useProgress();
-  const today = dayNumber();
+  const today = useToday();
   const [session, setSession] = useState<Session | null>(null);
   const due = useMemo(() => dueIds(progress.cards, today), [progress.cards, today]);
   const learned = Object.keys(progress.cards);

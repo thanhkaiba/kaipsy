@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import type { ExperimentProps } from '../pages/Lab';
-import { STROOP_COLORS, makeStroopTrials, summarizeStroop, type StroopAnswer } from '../lib/experiments';
+import { STROOP_COLORS, STROOP_MAX_MS, makeStroopTrials, summarizeStroop, type StroopAnswer } from '../lib/experiments';
 
 type Phase = 'intro' | 'run' | 'result';
 const FIXATION_MS = 500;
@@ -9,16 +9,17 @@ export function Stroop({ onDone }: ExperimentProps) {
   const [phase, setPhase] = useState<Phase>('intro');
   const [trials] = useState(() => makeStroopTrials());
   const [index, setIndex] = useState(0);
-  const [shown, setShown] = useState(false);
+  // Lượt nào đã hiện chữ. So với `index` nên lượt mới luôn bắt đầu bằng dấu cộng, không lộ chữ sớm.
+  const [shownIndex, setShownIndex] = useState(-1);
+  const shown = shownIndex === index;
   const answers = useRef<StroopAnswer[]>([]);
   const shownAt = useRef(0);
 
   useEffect(() => {
     if (phase !== 'run') return;
-    setShown(false);
     const timer = setTimeout(() => {
       shownAt.current = performance.now();
-      setShown(true);
+      setShownIndex(index);
     }, FIXATION_MS);
     return () => clearTimeout(timer);
   }, [phase, index]);
@@ -128,14 +129,17 @@ export function Stroop({ onDone }: ExperimentProps) {
         </div>
       </div>
       <p className="note">
-        Trả lời đúng {s.correct}/{s.total} lượt. Thời gian chỉ tính trên các lượt đúng.
+        Trả lời đúng {s.correct}/{s.total} lượt. Thời gian chỉ tính trên các lượt đúng và bỏ qua lượt lâu hơn{' '}
+        {STROOP_MAX_MS / 1000} giây, vì khi đó nhiều khả năng bạn bị ngắt quãng.
       </p>
       <div className="callout">
         <span className="label">Điều gì vừa xảy ra</span>
         <p>
-          {effect !== null && effect > 20
-            ? 'Bạn chậm hơn khi chữ và màu mâu thuẫn. '
-            : 'Lần này bạn gần như không chậm đi, điều khá hiếm. Với hầu hết mọi người, lượt lệch màu chậm hơn rõ rệt. '}
+          {effect === null
+            ? 'Lần này chưa có đủ lượt đúng ở cả hai loại để đo. Với hầu hết mọi người, lượt lệch màu chậm hơn rõ rệt. '
+            : effect > 20
+              ? 'Bạn chậm hơn khi chữ và màu mâu thuẫn. '
+              : 'Lần này bạn gần như không chậm đi, điều khá hiếm. Với hầu hết mọi người, lượt lệch màu chậm hơn rõ rệt. '}
           Đọc là việc bạn đã luyện hàng chục nghìn giờ nên nó tự chạy, kể cả khi bạn không muốn. Nghĩa của chữ ập đến
           trước, và não phải mất thêm thời gian để gạt nó đi rồi mới gọi được tên màu.
         </p>

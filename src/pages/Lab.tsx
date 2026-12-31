@@ -1,7 +1,7 @@
 import { useCallback, useState, type ComponentType } from 'react';
 import { getConcept, getLab } from '../data';
 import type { LabId } from '../data/types';
-import { href } from '../lib/router';
+import { href, upLink } from '../lib/router';
 import { actions } from '../lib/store';
 import { Icon } from '../components/Icon';
 import { Stroop } from '../experiments/Stroop';
@@ -54,7 +54,7 @@ export function Lab({ id }: { id: string }) {
   return (
     <div className="stack">
       <div className="lesson-top">
-        <a className="icon-btn" href={href({ view: 'labs' })} aria-label="Về danh sách thí nghiệm">
+        <a className="icon-btn" {...upLink({ view: 'labs' })} aria-label="Về danh sách thí nghiệm">
           <Icon name="back" />
         </a>
         <div>
@@ -83,7 +83,7 @@ export function Lab({ id }: { id: string }) {
           >
             Làm lại
           </button>
-          <a className="btn btn-quiet" href={href({ view: 'labs' })}>
+          <a className="btn btn-quiet" {...upLink({ view: 'labs' })}>
             Thí nghiệm khác
           </a>
         </div>

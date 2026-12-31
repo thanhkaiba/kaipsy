@@ -140,6 +140,11 @@ button {
   color: inherit;
 }
 
+/* Vùng nội dung nhận tiêu điểm bằng mã khi chuyển bước: không cần viền. */
+[tabindex='-1']:focus {
+  outline: none;
+}
+
 :focus-visible {
   outline: 3px solid var(--accent);
   outline-offset: 2px;
@@ -153,6 +158,7 @@ svg {
 /* --- Khung ứng dụng ------------------------------------------------------ */
 
 .shell {
+  min-height: 100vh;
   min-height: 100dvh;
 }
 
@@ -1257,7 +1263,13 @@ svg {
 
 .wason-card.need {
   border-color: var(--s-yellow);
+  background: color-mix(in srgb, var(--s-yellow) 18%, transparent);
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--s-yellow) 35%, transparent);
+}
+
+.wason-card.extra {
+  border-color: var(--s-red);
+  border-style: dashed;
 }
 
 .wason-card:disabled {
@@ -1529,5 +1541,43 @@ svg {
     animation-delay: 0s !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* --- WebView cũ ---------------------------------------------------------- */
+
+/* WebView cũ hơn Chromium 111 không hiểu color-mix() và bỏ qua cả dòng khai báo.
+   Khối này cho các nút, lá bài và ô nhập một màu đặc để chúng vẫn nhìn rõ. */
+@supports not (color: color-mix(in srgb, red, blue)) {
+  .pad button,
+  .wason-card,
+  .option-card,
+  .recall-input {
+    border: 2px solid var(--stage-muted);
+    background: transparent;
+  }
+
+  .wason-card[aria-pressed='true'],
+  .wason-card.need {
+    border-color: var(--s-yellow);
+  }
+
+  .wason-card.extra {
+    border-color: var(--s-red);
+    border-style: dashed;
+  }
+
+  .pill,
+  .callout,
+  .choice.right,
+  .choice.wrong {
+    background: var(--surface);
+  }
+
+  .meter,
+  .steps span,
+  .bar,
+  .positions span {
+    background: var(--line);
   }
 }

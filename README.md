@@ -20,6 +20,8 @@ Mỗi lần đẩy code lên GitHub, workflow `Android` tự build một file AP
 2. Tải mục **kaipsy-apk** ở phần Artifacts, giải nén lấy `app-debug.apk`.
 3. Chép file vào điện thoại và mở để cài (cần cho phép cài ứng dụng từ nguồn ngoài cửa hàng).
 
+Mọi bản debug đều ký bằng cùng một khóa (`android/app/debug.keystore`, lưu trong repo) và có số phiên bản tăng theo từng lần build, nên cài bản mới đè lên bản cũ mà không mất tiến độ học. Khóa này không bí mật và chỉ dùng cho bản thử.
+
 Đây là bản debug, dùng để thử và chia sẻ trực tiếp. Muốn đưa lên Google Play, bạn cần tạo khóa ký riêng rồi build bản release (`./gradlew bundleRelease`) trong Android Studio. Mã định danh ứng dụng hiện là `io.github.thanhkaiba.kaipsy`, đặt trong `capacitor.config.ts` và `android/app/build.gradle`. Hãy đổi nếu muốn trước lần phát hành đầu tiên, vì sau khi lên cửa hàng thì không đổi được nữa.
 
 ## Phát triển

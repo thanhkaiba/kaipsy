@@ -1,8 +1,8 @@
-import type { ReactNode } from 'react';
+import { useSyncExternalStore, type ReactNode } from 'react';
 import { href, type Route } from '../lib/router';
 import { actions, useProgress } from '../lib/store';
 import { dueIds } from '../lib/srs';
-import { dayNumber } from '../lib/days';
+import { useToday } from '../lib/useToday';
 import { Icon, type IconName } from './Icon';
 
 const tabs: { route: Route; label: string; icon: IconName; match: Route['view'][] }[] = [
@@ -28,15 +28,18 @@ function Brand() {
   );
 }
 
-function isDark(theme: string): boolean {
-  if (theme === 'dark') return true;
-  if (theme === 'light') return false;
-  return typeof matchMedia === 'function' && matchMedia('(prefers-color-scheme: dark)').matches;
+const darkQuery = typeof matchMedia === 'function' ? matchMedia('(prefers-color-scheme: dark)') : null;
+
+function subscribeDark(fn: () => void) {
+  darkQuery?.addEventListener('change', fn);
+  return () => darkQuery?.removeEventListener('change', fn);
 }
 
 function Tools() {
   const { theme } = useProgress();
-  const dark = isDark(theme);
+  // Theo dõi cả giao diện của máy, để biểu tượng đổi theo khi máy chuyển sáng tối lúc app đang mở.
+  const systemDark = useSyncExternalStore(subscribeDark, () => darkQuery?.matches ?? false);
+  const dark = theme === 'dark' || (theme === 'auto' && systemDark);
   return (
     <>
       <button
@@ -56,7 +59,7 @@ function Tools() {
 
 export function Shell({ route, wide, children }: { route: Route; wide?: boolean; children: ReactNode }) {
   const { cards } = useProgress();
-  const due = dueIds(cards, dayNumber()).length;
+  const due = dueIds(cards, useToday()).length;
   return (
     <div className="shell">
       <header className="topbar">
@@ -80,8 +83,9 @@ export function Shell({ route, wide, children }: { route: Route; wide?: boolean;
               <Icon name={tab.icon} />
               <span>{tab.label}</span>
               {tab.icon === 'repeat' && due > 0 && (
-                <span className="nav-badge" aria-label={`${due} thẻ đến hạn ôn`}>
+                <span className="nav-badge">
                   {due}
+                  <span className="sr-only"> thẻ đến hạn ôn</span>
                 </span>
               )}
             </a>

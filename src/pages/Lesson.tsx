@@ -1,19 +1,49 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { concepts, getConcept, labs, topics } from '../data';
-import { href } from '../lib/router';
-import { actions, useProgress } from '../lib/store';
+import { currentStep, href, pushStep, upLink } from '../lib/router';
+import { actions, getProgress, useProgress } from '../lib/store';
+import { dayNumber } from '../lib/days';
 import { Icon } from '../components/Icon';
 import { Choices } from '../components/Choices';
 import { Illustration } from '../illustrations';
 
 const STEP_NAMES = ['Tình huống', 'Giải thích', 'Ví dụ', 'Nghiên cứu', 'Áp dụng', 'Kiểm tra'];
+/** Bước sau cùng: màn hình "đã học xong". */
+const FINISHED = STEP_NAMES.length;
+
+function savedStep(): number {
+  const step = currentStep();
+  return Number.isInteger(step) && step >= 0 && step <= FINISHED ? step : 0;
+}
 
 export function Lesson({ id }: { id: string }) {
   const concept = getConcept(id);
   const { done } = useProgress();
-  const [step, setStep] = useState(0);
+  // Mỗi bước là một mục lịch sử, nên nút Back của Android lùi đúng một bước thay vì thoát khỏi bài.
+  const [step, setStep] = useState(savedStep);
   const [picked, setPicked] = useState<number | null>(null);
-  const [finished, setFinished] = useState(false);
+  const finished = step === FINISHED;
+  const top = useRef<HTMLDivElement>(null);
+  const mounted = useRef(false);
+
+  useEffect(() => {
+    // Chỉ nhận khi vẫn ở bài này; rời sang trang khác thì component sắp bị gỡ.
+    const onPop = () => {
+      if (window.location.hash === href({ view: 'lesson', id })) setStep(savedStep());
+    };
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
+  }, [id]);
+
+  // Sang bước mới: cuộn lên đầu và đưa tiêu điểm tới nội dung mới cho người dùng bàn phím, trình đọc màn hình.
+  useEffect(() => {
+    if (!mounted.current) {
+      mounted.current = true;
+      return;
+    }
+    window.scrollTo(0, 0);
+    top.current?.focus({ preventScroll: true });
+  }, [step]);
 
   if (!concept) {
     return (
@@ -34,30 +64,31 @@ export function Lesson({ id }: { id: string }) {
   const index = concepts.findIndex((c) => c.id === concept.id);
   const nextConcept = concepts.slice(index + 1).find((c) => !done[c.id]) ?? concepts.find((c) => !done[c.id] && c.id !== concept.id);
 
-  const finish = () => {
-    actions.completeConcept(concept.id);
-    setFinished(true);
-    window.scrollTo(0, 0);
+  const go = (n: number) => {
+    pushStep(n);
+    setStep(n);
   };
 
-  const go = (n: number) => {
-    setStep(n);
-    window.scrollTo(0, 0);
+  const finish = () => {
+    actions.completeConcept(concept.id);
+    go(FINISHED);
   };
 
   if (finished) {
+    const card = getProgress().cards[concept.id];
+    const wait = card ? Math.max(1, card.due - dayNumber()) : 1;
     return (
-      <div className={`step tone-${topic.color}`}>
+      <div className={`step tone-${topic.color}`} ref={top} tabIndex={-1}>
         <span className="pill">
           <Icon name="check" /> Đã học xong
         </span>
         <h1>{concept.name}</h1>
         <p className="hook">{concept.tagline}</p>
         <div className="callout">
-          <span className="label">Hẹn gặp lại ngày mai</span>
+          <span className="label">{wait === 1 ? 'Hẹn gặp lại ngày mai' : `Hẹn gặp lại sau ${wait} ngày`}</span>
           <p>
-            Bài này đã vào danh sách ôn tập. Kaipsy sẽ hỏi lại bạn sau 1 ngày, rồi thưa dần, vì nhớ lại đúng lúc sắp
-            quên là cách giữ kiến thức lâu nhất.
+            Bài này nằm trong danh sách ôn tập. Kaipsy sẽ hỏi lại bạn sau {wait} ngày, rồi thưa dần, vì nhớ lại đúng
+            lúc sắp quên là cách giữ kiến thức lâu nhất.
           </p>
         </div>
         <div className="step-actions">
@@ -71,7 +102,7 @@ export function Lesson({ id }: { id: string }) {
               Bài tiếp: {nextConcept.name} <Icon name="arrow" />
             </a>
           )}
-          <a className="btn btn-quiet" href={href({ view: 'learn' })}>
+          <a className="btn btn-quiet" {...upLink({ view: 'learn' })}>
             Về danh sách bài học
           </a>
         </div>
@@ -80,14 +111,14 @@ export function Lesson({ id }: { id: string }) {
   }
 
   return (
-    <div className={`tone-${topic.color}`}>
+    <div className={`tone-${topic.color}`} ref={top} tabIndex={-1}>
       <div className="lesson-top">
         {step === 0 ? (
-          <a className="icon-btn" href={href({ view: 'learn' })} aria-label="Về danh sách bài học">
+          <a className="icon-btn" {...upLink({ view: 'learn' })} aria-label="Về danh sách bài học">
             <Icon name="back" />
           </a>
         ) : (
-          <button type="button" className="icon-btn" onClick={() => go(step - 1)} aria-label="Quay lại bước trước">
+          <button type="button" className="icon-btn" onClick={() => window.history.back()} aria-label="Quay lại bước trước">
             <Icon name="back" />
           </button>
         )}

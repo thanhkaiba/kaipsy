@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { activeStreak, emptyProgress, parseProgress, touchStreak } from './store';
+import { activeStreak, emptyProgress, parseProgress, pruneCards, touchStreak } from './store';
 
 describe('chuỗi ngày học', () => {
   it('bắt đầu từ 1, tăng khi học ngày kế tiếp, giữ nguyên trong cùng ngày', () => {
@@ -36,5 +36,34 @@ describe('đọc dữ liệu đã lưu', () => {
     expect(p.theme).toBe('dark');
     expect(p.streak).toEqual({ last: 10, count: 0 });
     expect(p.cards).toEqual({});
+  });
+
+  it('bỏ những thẻ và mốc ngày sai kiểu thay vì để app hỏng', () => {
+    const p = parseProgress(
+      JSON.stringify({
+        v: 1,
+        cards: { a: null, b: { box: 2, due: 30 }, c: { box: 9, due: 30 }, d: { box: 1, due: 'mai' }, e: 5 },
+        done: { a: 10, b: 'x', c: null },
+        labs: { stroop: 12, wason: {} },
+        myths: { m1: true, m2: 'đúng' },
+      }),
+    );
+    expect(p.cards).toEqual({ b: { box: 2, due: 30 } });
+    expect(p.done).toEqual({ a: 10 });
+    expect(p.labs).toEqual({ stroop: 12 });
+    expect(p.myths).toEqual({ m1: true });
+  });
+
+  it('bỏ thẻ ôn của bài không còn trong app', () => {
+    const p = { ...emptyProgress(), cards: { 'mo-neo': { box: 1, due: 5 }, 'bai-cu': { box: 1, due: 5 } } };
+    expect(pruneCards(p, (id) => id === 'mo-neo').cards).toEqual({ 'mo-neo': { box: 1, due: 5 } });
+    expect(pruneCards(p, () => true)).toBe(p);
+  });
+});
+
+describe('chuỗi ngày học khi ngày trên máy lùi lại', () => {
+  it('giữ nguyên chuỗi thay vì tính lại từ đầu', () => {
+    const streak = { last: 100, count: 7 };
+    expect(touchStreak(streak, 99)).toBe(streak);
   });
 });
