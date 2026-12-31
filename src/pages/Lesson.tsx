@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { concepts, getConcept, labs, topics } from '../data';
-import { currentStep, href, pushStep, upLink } from '../lib/router';
+import { currentStep, href, onwardLink, pushStep, upLink } from '../lib/router';
 import { actions, getProgress, useProgress } from '../lib/store';
 import { dayNumber } from '../lib/days';
 import { Icon } from '../components/Icon';
@@ -23,9 +23,8 @@ export function Lesson({ id }: { id: string }) {
   // Mỗi bước là một mục lịch sử, nên nút Back của Android lùi đúng một bước thay vì thoát khỏi bài.
   const [step, setStep] = useState(savedStep);
   const [picked, setPicked] = useState<number | null>(null);
-  const finished = step === FINISHED;
   const top = useRef<HTMLDivElement>(null);
-  const mounted = useRef(false);
+  const lastStep = useRef(step);
 
   useEffect(() => {
     // Chỉ nhận khi vẫn ở bài này; rời sang trang khác thì component sắp bị gỡ.
@@ -38,10 +37,8 @@ export function Lesson({ id }: { id: string }) {
 
   // Sang bước mới: cuộn lên đầu và đưa tiêu điểm tới nội dung mới cho người dùng bàn phím, trình đọc màn hình.
   useEffect(() => {
-    if (!mounted.current) {
-      mounted.current = true;
-      return;
-    }
+    if (lastStep.current === step) return;
+    lastStep.current = step;
     window.scrollTo(0, 0);
     top.current?.focus({ preventScroll: true });
   }, [step]);
@@ -75,31 +72,44 @@ export function Lesson({ id }: { id: string }) {
     go(FINISHED);
   };
 
-  if (finished) {
+  // Màn hình "đã học xong" có thể được mở lại từ lịch sử sau khi tiến độ bị xóa: khi đó quay về bước đầu.
+  const view = step === FINISHED && !done[concept.id] ? 0 : step;
+
+  if (view === FINISHED) {
     const card = getProgress().cards[concept.id];
-    const wait = card ? Math.max(1, card.due - dayNumber()) : 1;
+    const wait = card ? card.due - dayNumber() : 1;
     return (
-      <div className={`step tone-${topic.color}`} ref={top} tabIndex={-1}>
+      <div className={`step tone-${topic.color}`} ref={top} tabIndex={-1} role="group" aria-label={`Đã học xong: ${concept.name}`}>
         <span className="pill">
           <Icon name="check" /> Đã học xong
         </span>
         <h1>{concept.name}</h1>
         <p className="hook">{concept.tagline}</p>
-        <div className="callout">
-          <span className="label">{wait === 1 ? 'Hẹn gặp lại ngày mai' : `Hẹn gặp lại sau ${wait} ngày`}</span>
-          <p>
-            Bài này nằm trong danh sách ôn tập. Kaipsy sẽ hỏi lại bạn sau {wait} ngày, rồi thưa dần, vì nhớ lại đúng
-            lúc sắp quên là cách giữ kiến thức lâu nhất.
-          </p>
-        </div>
+        {wait <= 0 ? (
+          <div className="callout">
+            <span className="label">Bài này đang đến hạn ôn</span>
+            <p>
+              Bạn vừa đọc lại bài, giờ là lúc tốt để tự kiểm tra. Mở mục <a href={href({ view: 'review' })}>Ôn tập</a>{' '}
+              để trả lời tình huống của bài này.
+            </p>
+          </div>
+        ) : (
+          <div className="callout">
+            <span className="label">{wait === 1 ? 'Hẹn gặp lại ngày mai' : `Hẹn gặp lại sau ${wait} ngày`}</span>
+            <p>
+              Bài này nằm trong danh sách ôn tập. Kaipsy sẽ hỏi lại bạn sau {wait} ngày, rồi thưa dần, vì nhớ lại đúng
+              lúc sắp quên là cách giữ kiến thức lâu nhất.
+            </p>
+          </div>
+        )}
         <div className="step-actions">
           {lab && (
-            <a className="btn btn-primary" href={href({ view: 'lab', id: lab.id })}>
+            <a className="btn btn-primary" {...onwardLink({ view: 'lab', id: lab.id })}>
               <Icon name="flask" /> Tự trải nghiệm: {lab.name}
             </a>
           )}
           {nextConcept && (
-            <a className={lab ? 'btn' : 'btn btn-primary'} href={href({ view: 'lesson', id: nextConcept.id })}>
+            <a className={lab ? 'btn' : 'btn btn-primary'} {...onwardLink({ view: 'lesson', id: nextConcept.id })}>
               Bài tiếp: {nextConcept.name} <Icon name="arrow" />
             </a>
           )}
@@ -112,9 +122,15 @@ export function Lesson({ id }: { id: string }) {
   }
 
   return (
-    <div className={`tone-${topic.color}`} ref={top} tabIndex={-1}>
+    <div
+      className={`tone-${topic.color}`}
+      ref={top}
+      tabIndex={-1}
+      role="group"
+      aria-label={`${concept.name}, bước ${view + 1} trên ${STEP_NAMES.length}: ${STEP_NAMES[view]}`}
+    >
       <div className="lesson-top">
-        {step === 0 ? (
+        {view === 0 ? (
           <a className="icon-btn" {...upLink({ view: 'learn' })} aria-label="Về danh sách bài học">
             <Icon name="back" />
           </a>
@@ -128,16 +144,16 @@ export function Lesson({ id }: { id: string }) {
           role="progressbar"
           aria-valuemin={1}
           aria-valuemax={STEP_NAMES.length}
-          aria-valuenow={step + 1}
-          aria-label={`Bước ${step + 1} trên ${STEP_NAMES.length}: ${STEP_NAMES[step]}`}
+          aria-valuenow={view + 1}
+          aria-label={`Bước ${view + 1} trên ${STEP_NAMES.length}: ${STEP_NAMES[view]}`}
         >
           {STEP_NAMES.map((name, i) => (
-            <span key={name} className={i <= step ? 'on' : ''} />
+            <span key={name} className={i <= view ? 'on' : ''} />
           ))}
         </div>
       </div>
 
-      {step === 0 && (
+      {view === 0 && (
         <div className="step" key="hook">
           <span className="pill">{topic.name}</span>
           <div className="stage">
@@ -151,7 +167,7 @@ export function Lesson({ id }: { id: string }) {
         </div>
       )}
 
-      {step === 1 && (
+      {view === 1 && (
         <div className="step" key="explain">
           <div>
             <h1>{concept.name}</h1>
@@ -173,7 +189,7 @@ export function Lesson({ id }: { id: string }) {
         </div>
       )}
 
-      {step === 2 && (
+      {view === 2 && (
         <div className="step" key="examples">
           <div>
             <span className="label">Trong đời sống</span>
@@ -192,7 +208,7 @@ export function Lesson({ id }: { id: string }) {
         </div>
       )}
 
-      {step === 3 && (
+      {view === 3 && (
         <div className="step" key="study">
           <div>
             <span className="label">Nghiên cứu đứng sau</span>
@@ -213,7 +229,7 @@ export function Lesson({ id }: { id: string }) {
         </div>
       )}
 
-      {step === 4 && (
+      {view === 4 && (
         <div className="step" key="apply">
           <div>
             <span className="label">Áp dụng</span>
@@ -234,7 +250,7 @@ export function Lesson({ id }: { id: string }) {
         </div>
       )}
 
-      {step === 5 && (
+      {view === 5 && (
         <div className="step" key="quiz">
           <div>
             <span className="label">Kiểm tra</span>

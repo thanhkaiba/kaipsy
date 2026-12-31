@@ -24,7 +24,7 @@ export function Myths() {
 
   if (index >= total) {
     return (
-      <div className="step" ref={top} tabIndex={-1}>
+      <div className="step" ref={top} tabIndex={-1} role="group" aria-label="Kết quả">
         <h1>
           Bạn phán đoán đúng {right}/{total} câu
         </h1>
@@ -71,7 +71,7 @@ export function Myths() {
         <div className="meter" role="progressbar" aria-valuemin={0} aria-valuemax={total} aria-valuenow={index} aria-label={`Câu ${index + 1} trên ${total}`}>
           <span style={{ width: `${(index / total) * 100}%` }} />
         </div>
-        <div className="stage myth-stage" key={myth.id} ref={top} tabIndex={-1}>
+        <div className="stage myth-stage" key={myth.id} ref={top} tabIndex={-1} role="group" aria-label={`Câu ${index + 1} trên ${total}`}>
           <div className="stack">
             <span className="label">
               Câu {index + 1}/{total}

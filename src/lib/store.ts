@@ -72,8 +72,9 @@ export function parseProgress(raw: string | null): Progress {
 
 /** Cập nhật chuỗi ngày học liên tiếp khi có hoạt động trong ngày `today`. */
 export function touchStreak(streak: Progress['streak'], today: number): Progress['streak'] {
-  // Ngày trên máy lùi lại (đổi múi giờ, chỉnh đồng hồ) thì giữ nguyên chuỗi, không tính lại từ đầu.
-  if (today <= streak.last) return streak;
+  // Ngày trên máy lùi lại một ngày (bay sang múi giờ khác) thì giữ nguyên chuỗi, không tính lại từ đầu.
+  // Lùi nhiều hơn nghĩa là đồng hồ từng chạy sai: bắt đầu lại, kẻo chuỗi bị treo cho tới ngày ghi sai đó.
+  if (today === streak.last || today === streak.last - 1) return streak;
   if (streak.last === today - 1) return { last: today, count: streak.count + 1 };
   return { last: today, count: 1 };
 }
@@ -111,6 +112,15 @@ function commit(next: Progress) {
     // Không lưu được (chế độ riêng tư, hết dung lượng...): vẫn chạy bình thường trong phiên này.
   }
   listeners.forEach((fn) => fn());
+}
+
+// Một tab khác của cùng trang vừa lưu tiến độ: đọc lại, để tab này không ghi đè lên bằng dữ liệu cũ.
+if (typeof window !== 'undefined') {
+  window.addEventListener('storage', (e) => {
+    if (e.key !== null && e.key !== KEY) return;
+    state = load();
+    listeners.forEach((fn) => fn());
+  });
 }
 
 function subscribe(fn: () => void) {

@@ -52,10 +52,12 @@ function mean(values: number[]): number | null {
 
 /** Lượt trả lời lâu hơn mức này bị coi là bị ngắt quãng và không tính vào thời gian trung bình. */
 export const STROOP_MAX_MS = 4000;
+/** Nhanh hơn mức này thì không thể là đã nhìn rồi mới bấm: coi như bấm đoán trước. */
+export const STROOP_MIN_MS = 150;
 
 export function summarizeStroop(answers: readonly StroopAnswer[]): StroopSummary {
   const right = answers.filter((a) => a.correct);
-  const timed = right.filter((a) => a.ms <= STROOP_MAX_MS);
+  const timed = right.filter((a) => a.ms >= STROOP_MIN_MS && a.ms <= STROOP_MAX_MS);
   const congruentMs = mean(timed.filter((a) => a.congruent).map((a) => a.ms));
   const incongruentMs = mean(timed.filter((a) => !a.congruent).map((a) => a.ms));
   return {

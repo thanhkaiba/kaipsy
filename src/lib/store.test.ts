@@ -66,6 +66,10 @@ describe('chuỗi ngày học khi ngày trên máy lùi lại', () => {
     const streak = { last: 100, count: 7 };
     expect(touchStreak(streak, 99)).toBe(streak);
   });
+
+  it('bắt đầu lại nếu ngày lùi nhiều hơn một ngày, vì đồng hồ từng chạy sai', () => {
+    expect(touchStreak({ last: 140, count: 7 }, 100)).toEqual({ last: 100, count: 1 });
+  });
 });
 
 describe('giao diện sáng tối', () => {

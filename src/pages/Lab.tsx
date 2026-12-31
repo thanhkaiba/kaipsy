@@ -1,9 +1,10 @@
-import { useCallback, useState, type ComponentType } from 'react';
+import { useCallback, useRef, useState, type ComponentType } from 'react';
 import { getConcept, getLab } from '../data';
 import type { LabId } from '../data/types';
 import { href, upLink } from '../lib/router';
 import { actions } from '../lib/store';
 import { Icon } from '../components/Icon';
+import { announce } from '../components/Announcer';
 import { Stroop } from '../experiments/Stroop';
 import { DigitSpan } from '../experiments/DigitSpan';
 import { MullerLyer } from '../experiments/MullerLyer';
@@ -30,9 +31,14 @@ export function Lab({ id }: { id: string }) {
   const [done, setDone] = useState(false);
   const [run, setRun] = useState(0);
 
+  const stage = useRef<HTMLDivElement>(null);
+
   const onDone = useCallback(() => {
     if (lab) actions.completeLab(lab.id);
     setDone(true);
+    // Màn hình kết quả thay cho nút vừa bấm: báo cho trình đọc màn hình và đưa tiêu điểm tới đó.
+    announce('Thí nghiệm đã xong. Kết quả ở ngay bên dưới.');
+    requestAnimationFrame(() => stage.current?.focus({ preventScroll: true }));
   }, [lab]);
 
   if (!lab) {
@@ -63,7 +69,9 @@ export function Lab({ id }: { id: string }) {
         </div>
       </div>
 
-      <Experiment key={run} onDone={onDone} />
+      <div ref={stage} tabIndex={-1} role="group" aria-label={`Thí nghiệm ${lab.name}`}>
+        <Experiment key={run} onDone={onDone} />
+      </div>
 
       {done && (
         <div className="step-actions">

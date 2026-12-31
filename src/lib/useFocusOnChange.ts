@@ -7,12 +7,10 @@ import { useEffect, useRef } from 'react';
  */
 export function useFocusOnChange<T extends HTMLElement>(value: unknown) {
   const ref = useRef<T>(null);
-  const first = useRef(true);
+  const last = useRef(value);
   useEffect(() => {
-    if (first.current) {
-      first.current = false;
-      return;
-    }
+    if (Object.is(last.current, value)) return;
+    last.current = value;
     ref.current?.focus({ preventScroll: true });
   }, [value]);
   return ref;

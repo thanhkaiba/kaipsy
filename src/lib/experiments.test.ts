@@ -46,6 +46,15 @@ describe('Stroop', () => {
     expect(s.effectMs).toBe(200);
     expect(s.correct).toBe(3);
   });
+
+  it('bỏ qua lượt bấm đoán trước khi kịp nhìn', () => {
+    const s = summarizeStroop([
+      { congruent: true, correct: true, ms: 8 },
+      { congruent: true, correct: true, ms: 500 },
+      { congruent: false, correct: true, ms: 700 },
+    ]);
+    expect(s.congruentMs).toBe(500);
+  });
 });
 
 describe('dãy số', () => {

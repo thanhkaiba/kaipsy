@@ -7,8 +7,9 @@ android {
         applicationId "io.github.thanhkaiba.kaipsy"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        // Trên GitHub Actions mỗi lần build có số thứ tự tăng dần, nhờ vậy bản mới cài đè được lên bản cũ.
-        versionCode((System.getenv("GITHUB_RUN_NUMBER") ?: "1").toInteger())
+        // Số phiên bản là số phút tính từ năm 1970, nên bản build sau (trên máy hay trên CI) luôn lớn hơn
+        // bản build trước và cài đè lên được. Khi phát hành lên Google Play, hãy đổi sang số tự quản lý.
+        versionCode((int) (System.currentTimeMillis() / 60000L))
         versionName "1.0"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {

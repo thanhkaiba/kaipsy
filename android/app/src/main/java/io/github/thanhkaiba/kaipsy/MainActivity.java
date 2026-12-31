@@ -18,8 +18,9 @@ public class MainActivity extends BridgeActivity {
                 new OnBackPressedCallback(true) {
                     @Override
                     public void handleOnBackPressed() {
-                        WebView webView = getBridge().getWebView();
-                        if (webView.canGoBack()) {
+                        // Bridge là null nếu WebView của máy không khởi tạo được: khi đó chỉ việc thoát.
+                        WebView webView = getBridge() == null ? null : getBridge().getWebView();
+                        if (webView != null && webView.canGoBack()) {
                             webView.goBack();
                         } else {
                             finish();

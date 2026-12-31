@@ -262,7 +262,8 @@
   background: transparent;
   color: var(--stage-ink);
   border-radius: 999px;
-  padding: 5px 12px;
+  min-height: 44px;
+  padding: 5px 14px;
   font-size: var(--t-xs);
   font-weight: 600;
   cursor: pointer;
@@ -278,4 +279,11 @@
 
 .illus-replay:hover {
   background: color-mix(in srgb, var(--stage-ink) 14%, transparent);
+}
+
+/* Khi người dùng tắt chuyển động, hình hiện ngay ở khung cuối nên nút "Xem lại" không còn tác dụng. */
+@media (prefers-reduced-motion: reduce) {
+  .illus-replay {
+    display: none;
+  }
 }

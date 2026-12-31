@@ -21,7 +21,18 @@ function subscribe(fn: () => void) {
 export function announce(text: string) {
   clearTimeout(timer);
   set('');
-  timer = setTimeout(() => set(text), 60);
+  timer = setTimeout(() => {
+    set(text);
+    // Đọc xong thì dọn đi, kẻo người dùng lướt tới cuối trang lại gặp câu phản hồi cũ.
+    timer = setTimeout(() => set(''), 10000);
+  }, 60);
+}
+
+if (typeof window !== 'undefined') {
+  window.addEventListener('hashchange', () => {
+    clearTimeout(timer);
+    set('');
+  });
 }
 
 /**

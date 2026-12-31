@@ -59,7 +59,7 @@ function Run({ session, onEnd }: { session: Session; onEnd: () => void }) {
 
   if (index >= total) {
     return (
-      <div className="step" ref={top} tabIndex={-1}>
+      <div className="step" ref={top} tabIndex={-1} role="group" aria-label="Kết quả lượt ôn tập">
         <h1>
           Đúng {right}/{total} tình huống
         </h1>
@@ -92,7 +92,7 @@ function Run({ session, onEnd }: { session: Session; onEnd: () => void }) {
   };
 
   return (
-    <div className="step" key={index} ref={top} tabIndex={-1}>
+    <div className="step" key={index} ref={top} tabIndex={-1} role="group" aria-label={`Câu ${index + 1} trên ${total}`}>
       <div className="meter" role="progressbar" aria-valuemin={0} aria-valuemax={total} aria-valuenow={index} aria-label={`Câu ${index + 1} trên ${total}`}>
         <span style={{ width: `${(index / total) * 100}%` }} />
       </div>

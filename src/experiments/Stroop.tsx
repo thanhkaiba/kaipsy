@@ -44,6 +44,8 @@ export function Stroop({ onDone }: ExperimentProps) {
   respondRef.current = respond;
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      // Giữ phím thì bàn phím tự lặp: không tính là câu trả lời.
+      if (e.repeat) return;
       const n = Number(e.key);
       if (n >= 1 && n <= STROOP_COLORS.length) respondRef.current(n - 1);
     };
