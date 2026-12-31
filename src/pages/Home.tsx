@@ -7,6 +7,7 @@ import { useToday } from '../lib/useToday';
 import { Icon } from '../components/Icon';
 import { TopicGlyph } from '../components/TopicGlyph';
 import { MullerLyerFigure } from '../components/MullerLyerFigure';
+import { useReveal } from '../lib/useReveal';
 
 type Guess = 'top' | 'bottom' | 'same';
 
@@ -15,6 +16,8 @@ function Hero({ lead }: { lead: boolean }) {
   const [guess, setGuess] = useState<Guess | null>(null);
   const [fins, setFins] = useState(false);
   const Title = lead ? 'h1' : 'h2';
+  // Trả lời xong, phần lời dài ra: cuộn vừa đủ để hai nút tiếp theo không nằm dưới thanh tab.
+  const actions = useReveal<HTMLDivElement>(guess !== null);
   return (
     <section className="stage hero">
       <Title className="hero-title">{guess ? 'Hai đoạn dài bằng nhau.' : 'Đoạn thẳng nào dài hơn?'}</Title>
@@ -49,16 +52,16 @@ function Hero({ lead }: { lead: boolean }) {
           <>
             <p className="hero-answer">
               {guess === 'same'
-                ? 'Bạn trả lời đúng. Nhưng nhìn lại lúc nãy xem: đoạn trên vẫn trông dài hơn, đúng không?'
+                ? 'Đúng rồi. Dù vậy, đoạn trên vẫn trông dài hơn.'
                 : guess === 'top'
-                  ? 'Gần như ai cũng thấy đoạn trên dài hơn. Bỏ các nét xiên đi thì mới thấy chúng bằng nhau.'
-                  : 'Phần lớn mọi người thấy đoạn trên dài hơn. Dù bạn thấy thế nào, bỏ các nét xiên đi thì chúng bằng nhau.'}
+                  ? 'Gần như ai cũng thấy đoạn trên dài hơn.'
+                  : 'Phần lớn mọi người lại thấy đoạn trên dài hơn.'}
             </p>
             <p>
-              Thử hiện lại các nét xiên: biết đáp án rồi mà mắt bạn vẫn bị lừa. Tâm trí có rất nhiều thói quen như vậy,
-              và cách dễ hiểu nhất là tự mình trải qua chúng.
+              Hiện lại nét xiên mà xem: biết đáp án rồi, mắt vẫn bị lừa. Tâm trí có nhiều thói quen như thế, và ở
+              Kaipsy bạn tự mình trải qua chúng.
             </p>
-            <div className="row">
+            <div className="row reveal" ref={actions}>
               <a className="btn btn-primary" href={href({ view: 'labs' })}>
                 Làm thí nghiệm khác <Icon name="arrow" />
               </a>

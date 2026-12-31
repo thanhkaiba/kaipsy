@@ -354,6 +354,24 @@ svg {
   }
 }
 
+/* Bài học và thí nghiệm trên điện thoại: ẩn thanh thương hiệu và thanh tab.
+   Trang đã có sẵn mũi tên quay lại, và nút Back của máy vẫn hoạt động như thường. */
+@media (max-width: 899.98px) {
+  .shell.immersive .topbar,
+  .shell.immersive .nav {
+    display: none;
+  }
+
+  .shell.immersive .main {
+    padding-top: 16px;
+    padding-bottom: 40px;
+  }
+
+  .shell.immersive .reveal {
+    scroll-margin-bottom: 20px;
+  }
+}
+
 /* --- Thành phần chung ---------------------------------------------------- */
 
 .stack {

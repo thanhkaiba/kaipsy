@@ -104,15 +104,20 @@ export function Lesson({ id }: { id: string }) {
             </p>
           </div>
         )}
+        {nextConcept && (
+          <p className="note">
+            Bài tiếp theo: <b>{nextConcept.name}</b>
+          </p>
+        )}
         <div className="step-actions">
           {lab && (
             <a className="btn btn-primary" {...onwardLink({ view: 'lab', id: lab.id })}>
-              <Icon name="flask" /> Tự trải nghiệm: {lab.name}
+              <Icon name="flask" /> Làm thí nghiệm của bài này
             </a>
           )}
           {nextConcept && (
             <a className={lab ? 'btn' : 'btn btn-primary'} {...onwardLink({ view: 'lesson', id: nextConcept.id })}>
-              Bài tiếp: {nextConcept.name} <Icon name="arrow" />
+              Học bài tiếp theo <Icon name="arrow" />
             </a>
           )}
           <a className="btn btn-quiet" {...upLink({ view: 'learn' })}>

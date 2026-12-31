@@ -51,10 +51,13 @@ function Tools() {
 }
 
 export function Shell({ route, wide, children }: { route: Route; wide?: boolean; children: ReactNode }) {
+  // Trong bài học và thí nghiệm, điện thoại chỉ còn một thanh trên cùng (mũi tên quay lại và tiến độ)
+  // và không có thanh tab, để người học tập trung vào nội dung.
+  const immersive = route.view === 'lesson' || route.view === 'lab';
   const { cards } = useProgress();
   const due = dueIds(cards, useToday()).length;
   return (
-    <div className="shell">
+    <div className={immersive ? 'shell immersive' : 'shell'}>
       <header className="topbar">
         <Brand />
         <div className="topbar-actions">

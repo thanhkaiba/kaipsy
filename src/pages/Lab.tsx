@@ -79,7 +79,7 @@ export function Lab({ id }: { id: string }) {
         <div className="step-actions">
           {concept && (
             <a className="btn btn-primary" href={href({ view: 'lesson', id: concept.id })}>
-              Học bài liên quan: {concept.name} <Icon name="arrow" />
+              Học bài liên quan <Icon name="arrow" />
             </a>
           )}
           {/* Thí nghiệm không gắn với bài học nào thì lối đi tiếp chính là sang thí nghiệm khác. */}

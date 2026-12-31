@@ -1,6 +1,6 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { concepts, getConcept, topics } from '../data';
-import { href } from '../lib/router';
+import { currentStep, href, pushStep } from '../lib/router';
 import { actions, getProgress, useProgress } from '../lib/store';
 import { INTERVALS, MAX_BOX, daysUntilNext, dueIds } from '../lib/srs';
 import { useToday } from '../lib/useToday';
@@ -184,8 +184,33 @@ export function Review() {
   const learned = Object.keys(progress.cards);
   const wait = daysUntilNext(progress.cards, today);
 
+  // Một lượt ôn là một mục lịch sử riêng: nút Back của máy dừng lượt ôn và về trang Ôn tập,
+  // thay vì rời hẳn mục Ôn tập. Câu đã trả lời được lưu ngay nên dừng giữa chừng không mất gì.
+  const running = useRef(false);
+  running.current = session !== null;
+  const tidied = useRef(false);
+
+  useEffect(() => {
+    const onPop = () => {
+      if (window.location.hash !== href({ view: 'review' })) return;
+      if (currentStep() === 0) setSession(null);
+      // Đi tới (Forward) một mục "đang ôn" mà lượt ôn đã không còn: lùi lại trang Ôn tập.
+      else if (!running.current) window.history.back();
+    };
+    // Quay lại từ một bài học vào đúng mục "đang ôn" cũ: lượt ôn đó đã kết thúc, bỏ mục thừa này đi.
+    if (!tidied.current && currentStep() !== 0) window.history.back();
+    tidied.current = true;
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
+  }, []);
+
+  const start = (next: Session) => {
+    pushStep(1);
+    setSession(next);
+  };
+
   if (session) {
-    return <Run session={session} onEnd={() => setSession(null)} />;
+    return <Run session={session} onEnd={() => window.history.back()} />;
   }
 
   return (
@@ -218,7 +243,7 @@ export function Review() {
                 : 'Chỉ mất vài phút.'}
             </p>
             <div>
-              <button type="button" className="btn btn-primary" onClick={() => setSession(buildSession(due, false))}>
+              <button type="button" className="btn btn-primary" onClick={() => start(buildSession(due, false))}>
                 Bắt đầu ôn <Icon name="arrow" />
               </button>
             </div>
@@ -236,7 +261,7 @@ export function Review() {
               <button
                 type="button"
                 className="btn"
-                onClick={() => setSession(buildSession(shuffle(Object.keys(getProgress().cards)), true))}
+                onClick={() => start(buildSession(shuffle(Object.keys(getProgress().cards)), true))}
               >
                 Luyện thêm {Math.min(learned.length, SESSION_SIZE)} thẻ
               </button>
