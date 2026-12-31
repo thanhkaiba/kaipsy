@@ -1,0 +1,281 @@
+/*
+ * Hình minh họa động. Mỗi hình là một SVG 320x200 vẽ trên "màn kích thích" tối màu.
+ * Hoạt cảnh chạy một lần rồi dừng ở khung cuối, và khung cuối phải tự nó đủ nghĩa.
+ * Thời điểm xuất hiện của từng phần đặt bằng biến --d (độ trễ) và --t (thời lượng).
+ */
+.illus {
+  display: block;
+  width: 100%;
+  height: auto;
+  color: var(--stage-ink);
+  font-family: var(--font-display);
+  overflow: visible;
+}
+
+.illus text {
+  fill: currentColor;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.illus .t-sm {
+  font-size: 10px;
+  font-weight: 500;
+}
+
+.illus .t-lg {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.illus .t-xl {
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.illus .mid {
+  text-anchor: middle;
+}
+
+.illus .end {
+  text-anchor: end;
+}
+
+/* Màu: đặt color cho phần tử, nét và mảng bên trong dùng currentColor. */
+.illus .c-ink {
+  color: var(--stage-ink);
+}
+.illus .c-muted {
+  color: var(--stage-muted);
+}
+.illus .c-yellow {
+  color: var(--s-yellow);
+}
+.illus .c-red {
+  color: var(--s-red);
+}
+.illus .c-blue {
+  color: var(--s-blue);
+}
+.illus .c-green {
+  color: var(--s-green);
+}
+.illus .c-violet {
+  color: var(--s-violet);
+}
+.illus .c-stage {
+  color: var(--stage);
+}
+
+.illus .ln {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.illus .thin {
+  stroke-width: 1.5;
+}
+
+.illus .dash {
+  stroke-dasharray: 4 5;
+}
+
+.illus .fill {
+  fill: currentColor;
+  stroke: none;
+}
+
+.illus .soft {
+  fill: currentColor;
+  fill-opacity: 0.16;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+/* --- Chuyển động --------------------------------------------------------- */
+
+.illus [class*='a-'] {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.illus .a-fade {
+  animation: illus-fade var(--t, 0.5s) ease var(--d, 0s) both;
+}
+
+.illus .a-out {
+  animation: illus-out var(--t, 0.5s) ease var(--d, 0s) both;
+}
+
+.illus .a-dim {
+  animation: illus-dim var(--t, 0.5s) ease var(--d, 0s) both;
+}
+
+.illus .a-pop {
+  animation: illus-pop var(--t, 0.45s) cubic-bezier(0.3, 1.5, 0.5, 1) var(--d, 0s) both;
+}
+
+.illus .a-rise {
+  animation: illus-rise var(--t, 0.5s) ease-out var(--d, 0s) both;
+}
+
+.illus .a-drop {
+  animation: illus-drop var(--t, 0.6s) cubic-bezier(0.3, 1.3, 0.5, 1) var(--d, 0s) both;
+}
+
+/* Trượt ngang từ độ lệch --from (mặc định -40px) về vị trí vẽ. --from-y cho chiều dọc. */
+.illus .a-slide {
+  animation: illus-slide var(--t, 0.8s) cubic-bezier(0.4, 0, 0.2, 1) var(--d, 0s) both;
+}
+
+/* Vẽ dần một nét: phần tử cần pathLength="1". */
+.illus .a-draw {
+  stroke-dasharray: 1;
+  animation: illus-draw var(--t, 0.9s) ease-in-out var(--d, 0s) both;
+}
+
+.illus .a-grow-x {
+  transform-origin: left center;
+  animation: illus-grow-x var(--t, 0.7s) ease-out var(--d, 0s) both;
+}
+
+.illus .a-grow-y {
+  transform-origin: center bottom;
+  animation: illus-grow-y var(--t, 0.7s) ease-out var(--d, 0s) both;
+}
+
+.illus .a-shake {
+  animation: illus-shake var(--t, 0.5s) ease-in-out var(--d, 0s) both;
+}
+
+/* Nhịp nhẹ lặp lại: chỉ dùng cho một chi tiết cần hút mắt ở khung cuối. */
+.illus .a-pulse {
+  animation: illus-pulse 1.6s ease-in-out var(--d, 0s) infinite;
+}
+
+@keyframes illus-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes illus-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes illus-dim {
+  to {
+    opacity: 0.3;
+  }
+}
+
+@keyframes illus-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+}
+
+@keyframes illus-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@keyframes illus-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-36px);
+  }
+}
+
+@keyframes illus-slide {
+  from {
+    transform: translate(var(--from, -40px), var(--from-y, 0px));
+  }
+}
+
+@keyframes illus-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes illus-grow-x {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes illus-grow-y {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes illus-shake {
+  20%,
+  60% {
+    transform: translateX(-4px);
+  }
+  40%,
+  80% {
+    transform: translateX(4px);
+  }
+}
+
+@keyframes illus-pulse {
+  50% {
+    transform: scale(1.12);
+  }
+}
+
+.illus-frame {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px 16px 14px;
+}
+
+.illus-caption {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: var(--t-sm);
+  color: var(--stage-muted);
+}
+
+.illus-replay {
+  flex: 0 0 auto;
+  border: 1px solid color-mix(in srgb, var(--stage-ink) 35%, transparent);
+  background: transparent;
+  color: var(--stage-ink);
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: var(--t-xs);
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.illus-replay svg {
+  width: 14px;
+  height: 14px;
+}
+
+.illus-replay:hover {
+  background: color-mix(in srgb, var(--stage-ink) 14%, transparent);
+}

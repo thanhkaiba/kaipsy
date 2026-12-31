@@ -1,0 +1,11 @@
+{
+  "name": "Kaipsy",
+  "short_name": "Kaipsy",
+  "description": "Học tâm lý học bằng cách tự mình trải nghiệm.",
+  "lang": "vi",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#eceef6",
+  "theme_color": "#14162b",
+  "icons": [{ "src": "./favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

@@ -1,0 +1,93 @@
+import { useCallback, useState, type ComponentType } from 'react';
+import { getConcept, getLab } from '../data';
+import type { LabId } from '../data/types';
+import { href } from '../lib/router';
+import { actions } from '../lib/store';
+import { Icon } from '../components/Icon';
+import { Stroop } from '../experiments/Stroop';
+import { DigitSpan } from '../experiments/DigitSpan';
+import { MullerLyer } from '../experiments/MullerLyer';
+import { Wason } from '../experiments/Wason';
+import { Framing } from '../experiments/Framing';
+import { WordList } from '../experiments/WordList';
+
+export interface ExperimentProps {
+  /** Gọi một lần khi người học làm xong và kết quả đã hiện ra. */
+  onDone: () => void;
+}
+
+const experiments: Record<LabId, ComponentType<ExperimentProps>> = {
+  stroop: Stroop,
+  'day-so': DigitSpan,
+  'muller-lyer': MullerLyer,
+  wason: Wason,
+  'khung-trinh-bay': Framing,
+  'danh-sach-tu': WordList,
+};
+
+export function Lab({ id }: { id: string }) {
+  const lab = getLab(id);
+  const [done, setDone] = useState(false);
+  const [run, setRun] = useState(0);
+
+  const onDone = useCallback(() => {
+    if (lab) actions.completeLab(lab.id);
+    setDone(true);
+  }, [lab]);
+
+  if (!lab) {
+    return (
+      <div className="stack">
+        <h1>Không tìm thấy thí nghiệm này</h1>
+        <div>
+          <a className="btn btn-primary" href={href({ view: 'labs' })}>
+            Xem tất cả thí nghiệm
+          </a>
+        </div>
+      </div>
+    );
+  }
+
+  const Experiment = experiments[lab.id];
+  const concept = lab.concept ? getConcept(lab.concept) : undefined;
+
+  return (
+    <div className="stack">
+      <div className="lesson-top">
+        <a className="icon-btn" href={href({ view: 'labs' })} aria-label="Về danh sách thí nghiệm">
+          <Icon name="back" />
+        </a>
+        <div>
+          <span className="label">Thí nghiệm</span>
+          <h1 style={{ fontSize: 'var(--t-xl)' }}>{lab.name}</h1>
+        </div>
+      </div>
+
+      <Experiment key={run} onDone={onDone} />
+
+      {done && (
+        <div className="step-actions">
+          {concept && (
+            <a className="btn btn-primary" href={href({ view: 'lesson', id: concept.id })}>
+              Học bài liên quan: {concept.name} <Icon name="arrow" />
+            </a>
+          )}
+          <button
+            type="button"
+            className="btn"
+            onClick={() => {
+              setDone(false);
+              setRun((n) => n + 1);
+              window.scrollTo(0, 0);
+            }}
+          >
+            Làm lại
+          </button>
+          <a className="btn btn-quiet" href={href({ view: 'labs' })}>
+            Thí nghiệm khác
+          </a>
+        </div>
+      )}
+    </div>
+  );
+}
