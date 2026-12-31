@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { conceptsOf, topics } from '../data';
+import { concepts, conceptsOf, topics } from '../data';
 import { href } from '../lib/router';
 import { useProgress } from '../lib/store';
 import { Icon } from '../components/Icon';
@@ -7,6 +7,9 @@ import { TopicGlyph } from '../components/TopicGlyph';
 
 export function Learn() {
   const { done } = useProgress();
+  // Bài nên học kế tiếp, cùng một bài với thẻ "Bài tiếp theo" ở Trang chủ.
+  const next = concepts.find((c) => !done[c.id]);
+  const started = Object.keys(done).length > 0;
 
   useEffect(() => {
     try {
@@ -47,6 +50,7 @@ export function Learn() {
                       <span className="sr-only">{done[c.id] ? 'Đã học' : 'Chưa học'}</span>
                     </span>
                     <span className="lesson-row-text">
+                      {c.id === next?.id && <span className="pill">{started ? 'Học tiếp từ đây' : 'Bắt đầu từ đây'}</span>}
                       <b>{c.name}</b>
                       <span>{c.tagline}</span>
                     </span>

@@ -266,6 +266,10 @@ svg {
   height: 20px;
 }
 
+.icon-btn:active {
+  background: var(--line);
+}
+
 .topbar-actions {
   display: flex;
   gap: 8px;
@@ -319,8 +323,10 @@ svg {
     font-size: var(--t-sm);
   }
 
-  .nav-link:hover {
-    background: var(--paper);
+  @media (hover: hover) {
+    .nav-link:hover {
+      background: var(--paper);
+    }
   }
 
   .nav-link[aria-current='page'] {
@@ -423,23 +429,36 @@ svg {
   gap: 8px;
   min-height: 46px;
   padding: 10px 20px;
-  border-radius: 999px;
+  /* Nửa chiều cao tối thiểu: nút một dòng vẫn tròn hai đầu, nút nhãn dài phải xuống dòng thì thành khối bo góc. */
+  border-radius: 23px;
   border: 1.5px solid var(--ink);
   background: transparent;
   color: var(--ink);
   font-weight: 600;
   font-size: var(--t-sm);
+  line-height: 1.4;
+  text-align: center;
+  text-wrap: balance;
   text-decoration: none;
   cursor: pointer;
   transition: transform 0.12s ease, background 0.12s ease;
 }
 
-.btn:hover {
-  background: color-mix(in srgb, var(--ink) 7%, transparent);
+.btn svg {
+  flex: 0 0 auto;
+}
+
+/* Màn hình cảm ứng không có con trỏ: trạng thái hover sẽ "dính" lại sau khi chạm,
+   nên chỉ bật hover ở thiết bị có chuột. Phản hồi khi chạm do :active đảm nhận. */
+@media (hover: hover) {
+  .btn:hover {
+    background: color-mix(in srgb, var(--ink) 7%, transparent);
+  }
 }
 
 .btn:active {
   transform: translateY(1px);
+  background: color-mix(in srgb, var(--ink) 12%, transparent);
 }
 
 .btn svg {
@@ -453,8 +472,15 @@ svg {
   color: var(--accent-ink);
 }
 
-.btn-primary:hover {
-  background: color-mix(in srgb, var(--accent) 86%, var(--ink));
+@media (hover: hover) {
+  .btn-primary:hover {
+    background: color-mix(in srgb, var(--accent) 86%, var(--ink));
+  }
+}
+
+/* Trộn với màu khung tối (tối ở cả hai giao diện) để nút luôn sẫm lại khi bấm. */
+.btn-primary:active {
+  background: color-mix(in srgb, var(--accent) 78%, var(--stage));
 }
 
 .btn-quiet {
@@ -465,6 +491,7 @@ svg {
 .btn:disabled {
   opacity: 0.45;
   cursor: not-allowed;
+  transform: none;
 }
 
 .stage .btn {
@@ -472,8 +499,14 @@ svg {
   color: var(--stage-ink);
 }
 
-.stage .btn:hover {
-  background: color-mix(in srgb, var(--stage-ink) 14%, transparent);
+@media (hover: hover) {
+  .stage .btn:hover {
+    background: color-mix(in srgb, var(--stage-ink) 14%, transparent);
+  }
+}
+
+.stage .btn:active {
+  background: color-mix(in srgb, var(--stage-ink) 22%, transparent);
 }
 
 .stage .btn-primary {
@@ -481,8 +514,14 @@ svg {
   color: var(--stage);
 }
 
-.stage .btn-primary:hover {
-  background: color-mix(in srgb, var(--stage-ink) 86%, var(--stage));
+@media (hover: hover) {
+  .stage .btn-primary:hover {
+    background: color-mix(in srgb, var(--stage-ink) 86%, var(--stage));
+  }
+}
+
+.stage .btn-primary:active {
+  background: color-mix(in srgb, var(--stage-ink) 74%, var(--stage));
 }
 
 .link {
@@ -562,13 +601,15 @@ svg {
 
 /* --- Trang chủ ----------------------------------------------------------- */
 
+/* Trên điện thoại hình nằm ngay dưới câu hỏi, phía trên lời dẫn và các nút: bấm trả lời xong,
+   người học thấy các nét xiên biến mất ngay tại chỗ, không phải cuộn xuống tìm. */
 .hero {
   display: grid;
-  gap: 22px;
+  gap: 20px;
   padding: 30px 22px;
 }
 
-.hero h1 {
+.hero-title {
   font-size: var(--t-3xl);
   font-weight: 800;
   letter-spacing: -0.035em;
@@ -577,6 +618,11 @@ svg {
 .hero-figure {
   max-width: 420px;
   width: 100%;
+  justify-self: center;
+}
+
+.hero .row .btn {
+  flex: 1 1 auto;
 }
 
 .hero p {
@@ -593,9 +639,30 @@ svg {
 @media (min-width: 760px) {
   .hero {
     grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      'title figure'
+      'body figure';
     align-items: center;
-    gap: 36px;
+    gap: 16px 36px;
     padding: 44px 40px;
+  }
+
+  .hero-title {
+    grid-area: title;
+    align-self: end;
+  }
+
+  .hero-body {
+    grid-area: body;
+    align-self: start;
+  }
+
+  .hero-figure {
+    grid-area: figure;
+  }
+
+  .hero .row .btn {
+    flex: 0 1 auto;
   }
 }
 
@@ -687,10 +754,30 @@ svg {
   text-decoration: none;
 }
 
-.topic-card:hover,
-.next-card:hover,
-.lab-card:hover {
+@media (hover: hover) {
+  .topic-card:hover,
+  .next-card:hover,
+  .lab-card:hover {
+    border-color: var(--tone, var(--accent));
+  }
+}
+
+.topic-card,
+.next-card,
+.lab-card {
+  transition: transform 0.12s ease, border-color 0.12s ease;
+}
+
+.topic-card:active,
+.next-card:active,
+.lab-card:active {
+  transform: scale(0.985);
   border-color: var(--tone, var(--accent));
+}
+
+.next-card:active {
+  /* Giữ nguyên dải màu phía trên của thẻ. */
+  border-top-color: var(--tone, var(--accent));
 }
 
 .topic-card h3 {
@@ -763,8 +850,14 @@ svg {
   text-decoration: none;
 }
 
-.lesson-row:hover {
-  background: color-mix(in srgb, var(--tone) 6%, var(--surface));
+@media (hover: hover) {
+  .lesson-row:hover {
+    background: color-mix(in srgb, var(--tone, var(--accent)) 6%, var(--surface));
+  }
+}
+
+.lesson-row:active {
+  background: color-mix(in srgb, var(--tone, var(--accent)) 12%, var(--surface));
 }
 
 .lesson-row-text {
@@ -781,6 +874,24 @@ svg {
   display: block;
   font-size: var(--t-sm);
   color: var(--muted);
+}
+
+/* Nhãn đánh dấu bài nên học kế tiếp trong danh sách. */
+.lesson-row-text .pill {
+  display: inline-flex;
+  margin-bottom: 5px;
+  font-size: var(--t-xs);
+  color: var(--tone, var(--muted));
+}
+
+.lesson-row-go {
+  flex: 0 0 auto;
+  color: var(--tone, var(--muted));
+}
+
+.lesson-row-go svg {
+  width: 18px;
+  height: 18px;
 }
 
 .tick {
@@ -817,6 +928,14 @@ svg {
   flex: 1;
   display: flex;
   gap: 5px;
+}
+
+.lesson-top .meter {
+  flex: 1;
+}
+
+.step > .lesson-top {
+  margin-bottom: -4px;
 }
 
 .steps span {
@@ -929,6 +1048,28 @@ svg {
   margin-top: 6px;
 }
 
+/* Trên điện thoại các nút đi tiếp chiếm trọn bề ngang: luôn nằm cùng một chỗ và ngón cái tay nào cũng với tới. */
+@media (max-width: 599.98px) {
+  .step-actions {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+  }
+}
+
+/* Khối phản hồi hiện ra sau khi trả lời được cuộn vào tầm nhìn (xem src/lib/useReveal.ts):
+   chừa chỗ cho thanh tab cố định ở đáy màn hình. */
+.reveal {
+  scroll-margin-top: 16px;
+  scroll-margin-bottom: calc(var(--tab-h) + env(safe-area-inset-bottom, 0px) + 20px);
+}
+
+@media (min-width: 900px) {
+  .reveal {
+    scroll-margin-bottom: 28px;
+  }
+}
+
 /* --- Lựa chọn trắc nghiệm ------------------------------------------------ */
 
 .choices {
@@ -948,11 +1089,18 @@ svg {
   border: 1.5px solid var(--line);
   background: var(--surface);
   cursor: pointer;
-  transition: border-color 0.12s ease;
+  transition: border-color 0.12s ease, background 0.12s ease, opacity 0.2s ease;
 }
 
-.choice:hover:not(:disabled) {
+@media (hover: hover) {
+  .choice:hover:not(:disabled) {
+    border-color: var(--ink);
+  }
+}
+
+.choice:active:not(:disabled) {
   border-color: var(--ink);
+  background: color-mix(in srgb, var(--ink) 5%, var(--surface));
 }
 
 .choice:disabled {
@@ -1120,8 +1268,14 @@ svg {
   cursor: pointer;
 }
 
-.pad button:hover:not(:disabled) {
-  background: color-mix(in srgb, var(--stage-ink) 16%, transparent);
+@media (hover: hover) {
+  .pad button:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--stage-ink) 16%, transparent);
+  }
+}
+
+.pad button:active:not(:disabled) {
+  background: color-mix(in srgb, var(--stage-ink) 26%, transparent);
 }
 
 .pad button:disabled {
@@ -1133,6 +1287,28 @@ svg {
   font-size: var(--t-xs);
   color: var(--stage-muted);
   margin-right: 8px;
+}
+
+/* Số trên nút là phím tắt bàn phím: trên điện thoại chúng chỉ gây khó hiểu. */
+@media (hover: none) and (pointer: coarse) {
+  .pad kbd {
+    display: none;
+  }
+}
+
+/* Phím nộp dãy số: nổi hơn các phím số để dễ tìm. */
+.pad button.pad-go:not(:disabled) {
+  background: var(--stage-ink);
+  border-color: var(--stage-ink);
+  color: var(--stage);
+}
+
+.pad button.pad-go:active:not(:disabled) {
+  background: color-mix(in srgb, var(--stage-ink) 74%, var(--stage));
+}
+
+.pad button.pad-quiet {
+  font-size: var(--t-md);
 }
 
 .typed {
@@ -1197,8 +1373,12 @@ svg {
 }
 
 .result-figure small {
-  font-size: 0.4em;
-  font-weight: 600;
+  display: block;
+  margin-top: 8px;
+  font-family: var(--font-body);
+  font-size: var(--t-md);
+  font-weight: 500;
+  line-height: 1.45;
   letter-spacing: 0;
   color: var(--muted);
 }
@@ -1249,6 +1429,11 @@ svg {
   display: grid;
   place-items: center;
   text-align: center;
+  transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.wason-card:active:not(:disabled) {
+  background: color-mix(in srgb, var(--stage-ink) 20%, transparent);
 }
 
 .wason-card.big {
@@ -1302,8 +1487,14 @@ svg {
   text-align: left;
 }
 
-.option-card:hover {
-  background: color-mix(in srgb, var(--stage-ink) 15%, transparent);
+@media (hover: hover) {
+  .option-card:hover {
+    background: color-mix(in srgb, var(--stage-ink) 15%, transparent);
+  }
+}
+
+.option-card:active {
+  background: color-mix(in srgb, var(--stage-ink) 24%, transparent);
 }
 
 .option-card b {
@@ -1395,6 +1586,10 @@ svg {
   gap: 10px;
 }
 
+.myth-buttons .btn {
+  padding-inline: 10px;
+}
+
 .stamp {
   display: inline-block;
   font-family: var(--font-display);
@@ -1430,13 +1625,16 @@ svg {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
   gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
 
 .box {
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--r-sm);
-  padding: 10px 6px 8px;
+  padding: 10px 2px 8px;
   text-align: center;
   min-width: 0;
 }
@@ -1448,13 +1646,27 @@ svg {
   font-weight: 800;
   line-height: 1.1;
   font-variant-numeric: tabular-nums;
+  margin-bottom: 4px;
+}
+
+/* Hộp chưa có thẻ nào lùi xuống, để mắt tìm ngay được hộp đang có thẻ. */
+.box.empty b {
+  color: var(--muted);
+  font-weight: 600;
 }
 
 .box span {
   display: block;
   font-size: 0.6875rem;
   color: var(--muted);
-  line-height: 1.3;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+.box .box-name {
+  font-size: var(--t-xs);
+  color: var(--ink);
+  font-weight: 600;
 }
 
 .scenario {
@@ -1504,6 +1716,10 @@ svg {
   font-size: var(--t-sm);
   font-weight: 500;
   color: var(--muted);
+}
+
+.seg button:active {
+  background: var(--paper);
 }
 
 .seg button[aria-pressed='true'] {

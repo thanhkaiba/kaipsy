@@ -7,6 +7,7 @@ import { Icon } from '../components/Icon';
 import { Choices } from '../components/Choices';
 import { announce } from '../components/Announcer';
 import { Illustration } from '../illustrations';
+import { useReveal } from '../lib/useReveal';
 
 const STEP_NAMES = ['Tình huống', 'Giải thích', 'Ví dụ', 'Nghiên cứu', 'Áp dụng', 'Kiểm tra'];
 /** Bước sau cùng: màn hình "đã học xong". */
@@ -25,6 +26,7 @@ export function Lesson({ id }: { id: string }) {
   const [picked, setPicked] = useState<number | null>(null);
   const top = useRef<HTMLDivElement>(null);
   const lastStep = useRef(step);
+  const feedback = useReveal<HTMLDivElement>(picked !== null);
 
   useEffect(() => {
     // Chỉ nhận khi vẫn ở bài này; rời sang trang khác thì component sắp bị gỡ.
@@ -266,7 +268,7 @@ export function Lesson({ id }: { id: string }) {
             }}
           />
           {picked !== null && (
-            <div className="stack">
+            <div className="stack reveal" ref={feedback}>
               <p className={picked === concept.quiz.answer ? 'verdict good' : 'verdict bad'}>
                 {picked === concept.quiz.answer ? 'Chính xác.' : 'Chưa đúng, nhưng sai lúc này lại giúp bạn nhớ lâu hơn.'}
               </p>

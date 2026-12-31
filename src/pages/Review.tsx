@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { concepts, getConcept } from '../data';
+import { concepts, getConcept, topics } from '../data';
 import { href } from '../lib/router';
 import { actions, getProgress, useProgress } from '../lib/store';
 import { INTERVALS, MAX_BOX, daysUntilNext, dueIds } from '../lib/srs';
@@ -10,6 +10,7 @@ import { Icon } from '../components/Icon';
 import { Choices } from '../components/Choices';
 import { announce } from '../components/Announcer';
 import { useFocusOnChange } from '../lib/useFocusOnChange';
+import { useReveal } from '../lib/useReveal';
 
 const SESSION_SIZE = 10;
 
@@ -33,18 +34,29 @@ function Boxes() {
   const counts = Array.from({ length: MAX_BOX }, (_, i) => Object.values(cards).filter((c) => c.box === i + 1).length);
   return (
     <div className="stack">
-      <div className="boxes">
+      {/* Giải thích đứng trước các hộp, để người chưa từng nghe tới cách ôn này biết mình đang nhìn gì. */}
+      <p>
+        Mỗi bài học xong thành một thẻ ôn, bắt đầu ở hộp 1. Trả lời đúng, thẻ sang hộp kế tiếp và lâu hơn mới quay
+        lại. Trả lời sai, thẻ về hộp 1.
+      </p>
+      <ul className="boxes" aria-label="Số thẻ trong từng hộp">
         {counts.map((n, i) => (
-          <div className="box" key={i}>
-            <b>{n}</b>
-            <span>Hộp {i + 1}</span>
-            <span>sau {INTERVALS[i + 1]} ngày</span>
-          </div>
+          <li className={n === 0 ? 'box empty' : 'box'} key={i}>
+            <b>
+              {n}
+              <span className="sr-only"> thẻ</span>
+            </b>
+            <span className="box-name">Hộp {i + 1}</span>
+            <span>
+              <span className="sr-only">ôn lại sau </span>
+              {INTERVALS[i + 1]} ngày
+            </span>
+          </li>
         ))}
-      </div>
+      </ul>
       <p className="note">
-        Trả lời đúng, thẻ chuyển sang hộp kế tiếp và lâu hơn mới quay lại. Trả lời sai, thẻ về hộp 1. Đây là phương
-        pháp hộp Leitner, dựa trên hiệu ứng ngắt quãng mà bạn sẽ gặp trong bài "Đường cong quên lãng".
+        Số ngày dưới mỗi hộp là khoảng chờ trước lần ôn kế tiếp. Cách xếp thẻ này gọi là phương pháp hộp Leitner, dựa
+        trên hiệu ứng ngắt quãng mà bạn sẽ gặp trong bài "Đường cong quên lãng".
       </p>
     </div>
   );
@@ -54,8 +66,11 @@ function Run({ session, onEnd }: { session: Session; onEnd: () => void }) {
   const [index, setIndex] = useState(0);
   const [picked, setPicked] = useState<number | null>(null);
   const [right, setRight] = useState(0);
+  /** Những bài trả lời sai trong lượt này, để gợi ý đọc lại ở màn hình kết quả. */
+  const [missed, setMissed] = useState<string[]>([]);
   const total = session.questions.length;
   const top = useFocusOnChange<HTMLDivElement>(index);
+  const feedback = useReveal<HTMLDivElement>(picked !== null);
 
   if (index >= total) {
     return (
@@ -70,6 +85,29 @@ function Run({ session, onEnd }: { session: Session; onEnd: () => void }) {
               ? 'Tất cả các thẻ này đã lên hộp kế tiếp và sẽ lâu hơn mới quay lại.'
               : 'Những thẻ trả lời sai sẽ quay lại vào ngày mai. Quên rồi nhớ lại chính là lúc trí nhớ được củng cố.'}
         </p>
+        {missed.length > 0 && (
+          <section className="stack">
+            <h2>Nên đọc lại</h2>
+            <ul className="lesson-list">
+              {missed.map((id) => {
+                const c = getConcept(id)!;
+                const topic = topics.find((t) => t.id === c.topic);
+                return (
+                  <li key={id} className={topic ? `tone-${topic.color}` : undefined}>
+                    <a className="lesson-row" href={href({ view: 'lesson', id })}>
+                      <span className="lesson-row-text">
+                        <b>{c.name}</b>
+                      </span>
+                      <span className="lesson-row-go">
+                        <Icon name="arrow" />
+                      </span>
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        )}
         <div className="step-actions">
           <button type="button" className="btn btn-primary" onClick={onEnd}>
             Xong
@@ -87,23 +125,31 @@ function Run({ session, onEnd }: { session: Session; onEnd: () => void }) {
     setPicked(i);
     const correct = i === answer;
     if (correct) setRight((n) => n + 1);
+    else setMissed((ids) => [...ids, q.conceptId]);
     if (!session.practice) actions.reviewCard(q.conceptId, correct);
     announce(`${correct ? 'Chính xác.' : `Chưa đúng. Đáp án đúng: ${target.name}.`} ${target.tagline}`);
   };
 
   return (
     <div className="step" key={index} ref={top} tabIndex={-1} role="group" aria-label={`Câu ${index + 1} trên ${total}`}>
-      <div className="meter" role="progressbar" aria-valuemin={0} aria-valuemax={total} aria-valuenow={index} aria-label={`Câu ${index + 1} trên ${total}`}>
-        <span style={{ width: `${(index / total) * 100}%` }} />
+      <div className="lesson-top">
+        <button type="button" className="icon-btn" onClick={onEnd} aria-label="Dừng lượt ôn, về trang Ôn tập">
+          <Icon name="back" />
+        </button>
+        <div className="meter" role="progressbar" aria-valuemin={0} aria-valuemax={total} aria-valuenow={index} aria-label={`Câu ${index + 1} trên ${total}`}>
+          <span style={{ width: `${(index / total) * 100}%` }} />
+        </div>
       </div>
       <div className="stage">
-        <span className="label">Tình huống</span>
+        <span className="label">
+          Tình huống {index + 1}/{total}
+        </span>
         <p className="scenario">{q.scenario}</p>
       </div>
       <h2>Tình huống này minh họa hiện tượng nào?</h2>
       <Choices options={q.options.map((id) => getConcept(id)!.name)} answer={answer} picked={picked} onPick={pick} />
       {picked !== null && (
-        <div className="stack">
+        <div className="stack reveal" ref={feedback}>
           <p className={picked === answer ? 'verdict good' : 'verdict bad'}>
             {picked === answer ? 'Chính xác.' : `Đáp án đúng: ${target.name}.`}
           </p>
@@ -199,7 +245,7 @@ export function Review() {
         )}
 
         <section className="stack">
-          <h2 className="section-title">Thẻ của bạn đang ở đâu</h2>
+          <h2 className="section-title">{learned.length === 0 ? 'Cách ôn tập hoạt động' : 'Thẻ của bạn đang ở đâu'}</h2>
           <Boxes />
         </section>
       </div>

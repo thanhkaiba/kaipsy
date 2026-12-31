@@ -123,13 +123,13 @@ export function DigitSpan({ onDone }: ExperimentProps) {
               {d}
             </button>
           ))}
-          <button type="button" onClick={() => setTyped((t) => t.slice(0, -1))} aria-label="Xóa số vừa bấm">
+          <button type="button" className="pad-quiet" onClick={() => setTyped((t) => t.slice(0, -1))} aria-label="Xóa số vừa bấm">
             Xóa
           </button>
           <button type="button" onClick={() => setTyped((t) => (t.length < MAX ? [...t, 0] : t))}>
             0
           </button>
-          <button type="button" onClick={submit} disabled={typed.length === 0}>
+          <button type="button" className="pad-go" onClick={submit} disabled={typed.length === 0}>
             Xong
           </button>
         </div>

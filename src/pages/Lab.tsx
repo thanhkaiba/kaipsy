@@ -36,6 +36,8 @@ export function Lab({ id }: { id: string }) {
   const onDone = useCallback(() => {
     if (lab) actions.completeLab(lab.id);
     setDone(true);
+    // Kết quả thay vào đúng chỗ của thí nghiệm: đưa trang về đầu để người học đọc từ dòng đầu tiên.
+    window.scrollTo(0, 0);
     // Màn hình kết quả thay cho nút vừa bấm: báo cho trình đọc màn hình và đưa tiêu điểm tới đó.
     announce('Thí nghiệm đã xong. Kết quả ở ngay bên dưới.');
     requestAnimationFrame(() => stage.current?.focus({ preventScroll: true }));
@@ -80,6 +82,12 @@ export function Lab({ id }: { id: string }) {
               Học bài liên quan: {concept.name} <Icon name="arrow" />
             </a>
           )}
+          {/* Thí nghiệm không gắn với bài học nào thì lối đi tiếp chính là sang thí nghiệm khác. */}
+          {!concept && (
+            <a className="btn btn-primary" {...upLink({ view: 'labs' })}>
+              Thí nghiệm khác <Icon name="arrow" />
+            </a>
+          )}
           <button
             type="button"
             className="btn"
@@ -91,9 +99,11 @@ export function Lab({ id }: { id: string }) {
           >
             Làm lại
           </button>
-          <a className="btn btn-quiet" {...upLink({ view: 'labs' })}>
-            Thí nghiệm khác
-          </a>
+          {concept && (
+            <a className="btn btn-quiet" {...upLink({ view: 'labs' })}>
+              Thí nghiệm khác
+            </a>
+          )}
         </div>
       )}
     </div>

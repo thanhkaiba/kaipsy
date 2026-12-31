@@ -272,13 +272,31 @@
   gap: 6px;
 }
 
+/* Màn hình hẹp: nút nằm dưới chú thích, kẻo nó ép chú thích thành một cột chữ hẹp và dài. */
+@media (max-width: 599.98px) {
+  .illus-caption {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .illus-replay {
+    align-self: flex-end;
+  }
+}
+
 .illus-replay svg {
   width: 14px;
   height: 14px;
 }
 
-.illus-replay:hover {
-  background: color-mix(in srgb, var(--stage-ink) 14%, transparent);
+@media (hover: hover) {
+  .illus-replay:hover {
+    background: color-mix(in srgb, var(--stage-ink) 14%, transparent);
+  }
+}
+
+.illus-replay:active {
+  background: color-mix(in srgb, var(--stage-ink) 24%, transparent);
 }
 
 /* Khi người dùng tắt chuyển động, hình hiện ngay ở khung cuối nên nút "Xem lại" không còn tác dụng. */

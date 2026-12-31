@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { ExperimentProps } from '../pages/Lab';
 import { announce } from '../components/Announcer';
+import { useReveal } from '../lib/useReveal';
 
 interface Round {
   setup: string;
@@ -41,6 +42,7 @@ export function Wason({ onDone }: ExperimentProps) {
   const [checked, setChecked] = useState(false);
   const [scores, setScores] = useState<boolean[]>([]);
   const finished = scores.length === rounds.length && !checked;
+  const feedback = useReveal<HTMLDivElement>(checked);
 
   if (finished) {
     return (
@@ -108,6 +110,7 @@ export function Wason({ onDone }: ExperimentProps) {
   const next = () => {
     setChecked(false);
     setPicked([]);
+    window.scrollTo(0, 0);
     if (roundIndex < rounds.length - 1) setRoundIndex(roundIndex + 1);
     else onDone();
   };
@@ -147,14 +150,14 @@ export function Wason({ onDone }: ExperimentProps) {
           </button>
         </>
       ) : (
-        <div className="stack" style={{ alignItems: 'center' }}>
+        <div className="stack reveal" style={{ alignItems: 'center' }} ref={feedback}>
           <p className="rule">
             {right ? 'Chính xác.' : 'Chưa đúng. Hai lá viền vàng mới là lá cần lật.'}
             {!right && picked.some((i) => !round.need.includes(i)) && ' Lá viền đỏ nét đứt là lá bạn chọn thừa.'}
           </p>
           <p>{round.why}</p>
           <button type="button" className="btn btn-primary" onClick={next}>
-            {roundIndex < rounds.length - 1 ? 'Câu thứ hai' : 'Xem kết quả'}
+            {roundIndex < rounds.length - 1 ? 'Câu tiếp theo' : 'Xem kết quả'}
           </button>
         </div>
       )}

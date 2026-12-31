@@ -10,13 +10,25 @@ import { MullerLyerFigure } from '../components/MullerLyerFigure';
 
 type Guess = 'top' | 'bottom' | 'same';
 
-function Hero() {
+/** `lead`: ảo ảnh đang mở đầu trang (người mới), nên câu hỏi của nó là tiêu đề chính của trang. */
+function Hero({ lead }: { lead: boolean }) {
   const [guess, setGuess] = useState<Guess | null>(null);
   const [fins, setFins] = useState(false);
+  const Title = lead ? 'h1' : 'h2';
   return (
     <section className="stage hero">
-      <div className="stack">
-        <h1>{guess ? 'Hai đoạn dài bằng nhau.' : 'Đoạn thẳng nào dài hơn?'}</h1>
+      <Title className="hero-title">{guess ? 'Hai đoạn dài bằng nhau.' : 'Đoạn thẳng nào dài hơn?'}</Title>
+      {/* Hình đứng ngay dưới câu hỏi: trả lời xong, phần lời bên dưới dài ra nhưng hình vẫn ở nguyên chỗ. */}
+      <div className="hero-figure">
+        <MullerLyerFigure
+          top={170}
+          bottom={170}
+          bare={guess !== null && !fins}
+          guides={guess !== null}
+          title="Hai đoạn thẳng nằm ngang. Đoạn trên có các nét xiên chĩa ra ngoài, đoạn dưới có các nét xiên chĩa vào trong."
+        />
+      </div>
+      <div className="stack hero-body">
         {guess === null && (
           <>
             <p>Chỉ nhìn bằng mắt, đừng đo. Trả lời xong, bạn sẽ hiểu vì sao Kaipsy dạy tâm lý học theo cách này.</p>
@@ -57,15 +69,6 @@ function Hero() {
           </>
         )}
       </div>
-      <div className="hero-figure">
-        <MullerLyerFigure
-          top={170}
-          bottom={170}
-          bare={guess !== null && !fins}
-          guides={guess !== null}
-          title="Hai đoạn thẳng nằm ngang. Đoạn trên có các nét xiên chĩa ra ngoài, đoạn dưới có các nét xiên chĩa vào trong."
-        />
-      </div>
     </section>
   );
 }
@@ -79,12 +82,16 @@ export function Home() {
   const due = dueIds(progress.cards, today).length;
   const next = concepts.find((c) => !progress.done[c.id]);
   const nextTopic = next && topics.find((t) => t.id === next.topic);
+  // Người đã bắt đầu học mở app là để học tiếp hoặc ôn bài: đưa tiến độ và việc kế tiếp lên đầu,
+  // ảo ảnh mở màn lùi xuống dưới. Người mới thì gặp ảo ảnh trước.
+  const started = doneCount > 0 || labCount > 0 || Object.keys(progress.myths).length > 0;
 
   return (
     <div className="stack-lg">
-      <Hero />
+      {!started && <Hero lead />}
 
-      <section className="stack" aria-label="Tiến độ của bạn">
+      <section className="stack" aria-label={started ? undefined : 'Tiến độ của bạn'}>
+        {started && <h1 className="section-title">Tiến độ của bạn</h1>}
         <div className="stats">
           <div className="stat">
             <b>
@@ -132,7 +139,7 @@ export function Home() {
             <p className="note">
               {due > 0
                 ? 'Ôn đúng lúc sắp quên là cách nhớ lâu ít tốn công nhất.'
-                : 'Mỗi bài học xong sẽ quay lại đây sau 1, 3, 7, 14 rồi 30 ngày.'}
+                : 'Mỗi bài học xong thành một thẻ ôn, quay lại đây sau 1, 3, 7, 14 rồi 30 ngày.'}
             </p>
             <span className="go">
               {due > 0 ? 'Ôn ngay' : 'Xem cách hoạt động'} <Icon name="arrow" />
@@ -140,6 +147,8 @@ export function Home() {
           </a>
         </div>
       </section>
+
+      {started && <Hero lead={false} />}
 
       <section className="stack">
         <h2 className="section-title">Năm chủ đề</h2>

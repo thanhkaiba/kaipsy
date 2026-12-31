@@ -42,6 +42,7 @@ export function Framing({ onDone }: ExperimentProps) {
             ? 'Một dịch bệnh lạ sắp bùng phát và dự kiến làm 600 người thiệt mạng. Bạn là người quyết định cách ứng phó. Các chuyên gia đưa ra hai phương án:'
             : 'Bây giờ hãy coi như bạn chưa quyết định gì. Vẫn dịch bệnh đó, vẫn 600 người gặp nguy hiểm, nhưng một nhóm chuyên gia khác trình bày hai phương án như sau:'}
         </p>
+        <p className="rule">Bạn chọn phương án nào?</p>
         <div className="options-2">
           <button type="button" className="option-card" onClick={() => choose(frame, 'sure')}>
             <b>{frame.sure.name}</b>
@@ -52,7 +53,7 @@ export function Framing({ onDone }: ExperimentProps) {
             {frame.risky.text}
           </button>
         </div>
-        <p className="dimmed">Bạn chọn phương án nào? Không có đáp án đúng hay sai.</p>
+        <p className="dimmed">Không có đáp án đúng hay sai.</p>
       </div>
     );
   }

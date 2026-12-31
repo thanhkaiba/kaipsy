@@ -5,6 +5,8 @@ import { shuffle } from '../lib/random';
 import { Icon } from '../components/Icon';
 import { announce } from '../components/Announcer';
 import { useFocusOnChange } from '../lib/useFocusOnChange';
+import { useReveal } from '../lib/useReveal';
+import { href } from '../lib/router';
 
 /** Câu chưa trả lời lần nào đứng trước, mỗi nhóm được xáo trộn. */
 function order(): string[] {
@@ -21,6 +23,7 @@ export function Myths() {
   const [right, setRight] = useState(0);
   const total = ids.length;
   const top = useFocusOnChange<HTMLDivElement>(index);
+  const feedback = useReveal<HTMLDivElement>(guess !== null);
 
   if (index >= total) {
     return (
@@ -43,8 +46,11 @@ export function Myths() {
               setGuess(null);
             }}
           >
-            Chơi lại
+            Làm lại từ đầu
           </button>
+          <a className="btn" href={href({ view: 'learn' })}>
+            Xem các bài học <Icon name="arrow" />
+          </a>
         </div>
       </div>
     );
@@ -94,7 +100,7 @@ export function Myths() {
           )}
         </div>
         {guess !== null && (
-          <div className="step">
+          <div className="step reveal" ref={feedback}>
             <p className={guess === myth.truth ? 'verdict good' : 'verdict bad'}>
               {guess === myth.truth ? 'Bạn đoán đúng.' : 'Bạn đoán chưa đúng.'}
             </p>
