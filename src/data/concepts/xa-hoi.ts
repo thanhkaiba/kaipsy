@@ -29,7 +29,11 @@ export const xaHoi: Concept[] = [
       'Nếu thấy điều gì không ổn, hãy thử là người đầu tiên nói "mình nghĩ hơi khác". Bạn có thể đang mở đường cho người khác.',
       'Khi cần ý kiến thật của nhóm, hãy cho mọi người góp ý ẩn danh.',
     ],
-    scenario: 'Trong buổi họp lớp bàn chỗ đi chơi, Tú thấy địa điểm được chọn quá xa và đắt. Thấy ai cũng giơ tay đồng ý, Tú cũng giơ tay theo.',
+    scenarios: [
+      'Trong buổi họp lớp bàn chỗ đi chơi, Tú thấy địa điểm được chọn quá xa và đắt. Thấy ai cũng giơ tay đồng ý, Tú cũng giơ tay theo.',
+      'Cả thang máy đều đứng quay mặt vào trong. Người vừa bước vào ngơ ngác một giây rồi cũng quay mặt vào trong như họ.',
+      'Khi bỏ phiếu kín, nửa lớp không thích mẫu áo mới. Nhưng lúc cả lớp bàn công khai, mấy bạn nói trước đều khen đẹp, thế là chẳng ai nói mình không thích.',
+    ],
     quiz: {
       q: 'Trong thí nghiệm của Asch, điều gì làm tỷ lệ hùa theo câu trả lời sai giảm mạnh?',
       options: [
@@ -70,13 +74,17 @@ export const xaHoi: Concept[] = [
       'Tự hỏi: "Nếu không ai bảo, mình có tự làm việc này không?".',
       'Để ý những bước leo thang nhỏ. Dừng lại ở bước đầu dễ hơn nhiều so với bước thứ mười.',
     ],
-    scenario: 'Y tá Hoa thấy liều thuốc bác sĩ dặn qua điện thoại cao bất thường. Cô băn khoăn, nhưng nghĩ "bác sĩ đã bảo thế thì chắc có lý do" và chuẩn bị thuốc.',
+    scenarios: [
+      'Y tá Hoa thấy liều thuốc bác sĩ dặn qua điện thoại cao bất thường. Cô băn khoăn, nhưng nghĩ "bác sĩ đã bảo thế thì chắc có lý do" và chuẩn bị thuốc.',
+      'Kế toán trưởng bảo cô nhân viên mới ký thay một chữ ký cho nhanh. Cô biết như thế là sai, tay hơi run, nhưng vẫn ký vì "chị ấy là cấp trên".',
+      'Một người mặc áo blouse trắng bảo ông Tư bỏ hết thuốc đang uống. Ông thấy lạ mà không dám hỏi, về nhà làm theo ngay. Hóa ra đó là người bán thực phẩm chức năng.',
+    ],
     quiz: {
       q: 'Theo các biến thể của thí nghiệm Milgram, yếu tố nào khiến người ta dễ từ chối mệnh lệnh hơn?',
       options: [
         'Người ra lệnh mặc đồng phục chỉnh tề',
         'Mệnh lệnh được tăng lên từng chút một',
-        'Người ra lệnh đứng ngay bên cạnh',
+        'Người ra lệnh đứng ngay bên cạnh suốt buổi',
         'Nhìn thấy một người khác từ chối làm theo',
       ],
       answer: 3,
@@ -111,14 +119,18 @@ export const xaHoi: Concept[] = [
       'Khi chứng kiến, hãy coi như mình là người duy nhất ở đó và làm ngay một việc nhỏ: hỏi han, gọi điện, gọi thêm người.',
       'Trong nhóm chat hay cuộc họp, giao việc cho một người cụ thể thay vì hỏi "ai làm được không?".',
     ],
-    scenario: 'Một cụ già ngồi gục bên vỉa hè trên con phố đông. Hàng trăm người đi qua, ai cũng liếc nhìn rồi đi tiếp vì nghĩ chắc đã có người hỏi han cụ rồi.',
+    scenarios: [
+      'Một cụ già ngồi gục bên vỉa hè trên con phố đông. Hàng trăm người đi qua, ai cũng liếc nhìn rồi đi tiếp vì nghĩ chắc đã có người hỏi han cụ rồi.',
+      'Nhóm chat 60 người có tin "ai chở giúp mình đi cấp cứu với". Mười phút trôi qua, nhiều người đã xem mà không ai trả lời. Bạn ấy nhắn riêng cho Hải thì Hải chạy qua ngay.',
+      'Nửa đêm có tiếng kêu cứu trong khu trọ. Hai mươi phòng bật đèn, phòng nào cũng nghĩ phòng khác đã gọi công an. Sáng ra mới biết chẳng ai gọi.',
+    ],
     quiz: {
       q: 'Bạn bị ngã xe ở chỗ đông người và cần giúp. Theo hiểu biết về hiệu ứng người ngoài cuộc, nên làm gì?',
       options: [
-        'Nhìn vào một người cụ thể và nhờ đúng người đó một việc rõ ràng',
-        'Kêu to "có ai giúp tôi với!"',
+        'Nhìn vào một người cụ thể và nhờ đúng người đó giúp',
+        'Kêu thật to "có ai giúp tôi với!" cho cả đám đông nghe',
         'Im lặng chờ, đông người thế nào cũng có người giúp',
-        'Vẫy tay chung chung về phía đám đông',
+        'Vẫy tay về phía đám đông cho tới khi có người để ý',
       ],
       answer: 0,
       why: 'Nhờ đích danh một người sẽ xóa đi sự mơ hồ "ai đó khác sẽ lo". Người được gọi tên biết rõ trách nhiệm đang thuộc về mình.',
@@ -152,11 +164,15 @@ export const xaHoi: Concept[] = [
       'Đổi câu "người này bị làm sao vậy?" thành "người này đang gặp chuyện gì vậy?".',
       'Khi đánh giá nhân viên hay học sinh, hỏi về hoàn cảnh trước khi nhận xét về thái độ.',
     ],
-    scenario: 'Cô nhân viên mới trả lời cộc lốc trong buổi họp đầu tiên. Cả phòng kết luận cô ấy kiêu, không ai biết đêm trước cô thức trắng trông mẹ ở bệnh viện.',
+    scenarios: [
+      'Cô nhân viên mới trả lời cộc lốc trong buổi họp đầu tiên. Cả phòng kết luận cô ấy kiêu, không ai biết đêm trước cô thức trắng trông mẹ ở bệnh viện.',
+      'Thấy một người đàn ông gắt với con ở bến xe, Yến nghĩ "đúng là ông bố nóng tính". Cô không biết hai bố con vừa lỡ chuyến xe cuối cùng trong ngày.',
+      'Cô thu ngân làm rơi tiền lẻ hai lần, anh Long kết luận cô hậu đậu. Hôm sau chính anh đánh rơi chìa khóa và bảo: "Tại tay đang xách nhiều đồ quá".',
+    ],
     quiz: {
       q: 'Câu nào thể hiện lỗi quy kết cơ bản?',
       options: [
-        'Bạn ấy nộp bài trễ, chắc tuần này bạn ấy bận việc nhà',
+        'Bạn ấy nộp bài trễ, chắc tuần này nhà bạn ấy nhiều việc quá',
         'Mình thi trượt vì đề năm nay khó quá',
         'Anh ấy không trả lời tin nhắn vì anh ấy là người vô tâm',
         'Hôm nay cô ấy ít nói, không biết có chuyện gì không',
@@ -193,14 +209,18 @@ export const xaHoi: Concept[] = [
       'Tập nói "lần đó mình chọn sai" về những chuyện nhỏ, để quen dần với việc nhận sai.',
       'Cẩn thận với lời đồng ý nhỏ đầu tiên: nó khiến bạn muốn đồng ý tiếp cho nhất quán.',
     ],
-    scenario: 'Tuấn vẫn nghĩ mình là người sống lành mạnh nhưng mỗi ngày hút nửa bao thuốc. Khi bị nhắc, anh nói: "Ông nội tôi hút cả đời vẫn thọ 90 tuổi đấy thôi".',
+    scenarios: [
+      'Tuấn vẫn nghĩ mình là người sống lành mạnh nhưng mỗi ngày hút nửa bao thuốc. Khi bị nhắc, anh nói: "Ông nội tôi hút cả đời vẫn thọ 90 tuổi đấy thôi".',
+      'Chị Quyên luôn ủng hộ bảo vệ môi trường, nhưng vừa mua một chiếc xe rất tốn xăng. Tối đó chị bắt đầu nói: "Thật ra xe cá nhân có ảnh hưởng bao nhiêu đâu".',
+      'Bảo phân vân mãi giữa hai chỗ làm ngang nhau. Vừa nhận lời một nơi, anh bỗng thấy nơi ấy tốt hơn hẳn và tìm ra đủ thứ để chê nơi kia.',
+    ],
     quiz: {
       q: 'Trong thí nghiệm của Festinger và Carlsmith, vì sao nhóm chỉ nhận 1 đô la lại thấy công việc nhàm chán thú vị hơn?',
       options: [
         'Vì họ biết ơn nhà nghiên cứu',
-        'Vì họ được giao phần việc dễ hơn',
-        'Vì họ muốn được mời tham gia lần sau',
-        'Vì 1 đô la không đủ để biện minh cho lời nói dối, nên họ đổi cách nghĩ về công việc',
+        'Vì họ được giao phần việc dễ hơn nhóm kia',
+        'Vì họ muốn lần sau được mời với mức tiền cao hơn',
+        'Vì 1 đô la quá ít để biện minh cho lời nói dối',
       ],
       answer: 3,
       why: 'Phần thưởng quá nhỏ không giải thích nổi việc mình vừa nói trái điều mình nghĩ. Để hết khó chịu, họ điều chỉnh suy nghĩ: "chắc việc đó cũng thú vị thật".',
@@ -234,14 +254,18 @@ export const xaHoi: Concept[] = [
       'Trước khi phát biểu, nhớ rằng người nghe đang bận nghĩ về phần của họ.',
       'Thử một lần cố ý làm điều hơi ngượng (mặc chiếc áo lạ, hỏi một câu "ngớ ngẩn") và đếm xem thật ra có mấy người để ý.',
     ],
-    scenario: 'Nói vấp một từ trong buổi thuyết trình, Linh mất ngủ cả đêm vì nghĩ cả lớp sẽ nhớ mãi. Hôm sau hỏi lại, không ai nhớ cô đã vấp ở đâu.',
+    scenarios: [
+      'Nói vấp một từ trong buổi thuyết trình, Linh mất ngủ cả đêm vì nghĩ cả lớp sẽ nhớ mãi. Hôm sau hỏi lại, không ai nhớ cô đã vấp ở đâu.',
+      'Mới cắt tóc hỏng, Nhi đội mũ suốt tuần vì chắc rằng cả lớp sẽ bàn tán. Lúc bỏ mũ ra, chỉ đúng một bạn hỏi: "Ơ, cậu cắt tóc à?".',
+      'Lần đầu tới phòng tập, bác Hùng tin rằng ai cũng đang nhìn mình tập sai. Ngó quanh, bác thấy mọi người đều mải đếm nhịp của họ.',
+    ],
     quiz: {
       q: 'Trong thí nghiệm áo phông của Gilovich, kết quả nào đúng?',
       options: [
-        'Hầu như ai trong phòng cũng nhớ hình trên áo',
-        'Số người thật sự nhớ chỉ bằng khoảng một nửa con số người mặc áo dự đoán',
-        'Người mặc áo đoán quá thấp số người để ý',
-        'Không một ai để ý tới chiếc áo',
+        'Hầu như ai trong phòng cũng nhớ được hình in trên áo',
+        'Số người nhớ hình chỉ bằng khoảng một nửa mức họ đoán',
+        'Người mặc áo đoán quá thấp số người sẽ để ý tới mình',
+        'Không một ai trong phòng để ý tới chiếc áo',
       ],
       answer: 1,
       why: 'Người mặc áo đoán khoảng một nửa số người sẽ nhớ, thực tế chỉ khoảng một phần tư. Ta thường đoán quá cao mức độ người khác chú ý tới mình.',

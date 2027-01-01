@@ -52,11 +52,11 @@ File APK nằm ở `android/app/build/outputs/apk/debug/app-debug.apk`.
 | `src/illustrations/` | 30 hình minh họa động bằng SVG, mỗi chủ đề một file. `parts.tsx` và `illus.css` chứa các mảnh ghép và chuyển động dùng chung. |
 | `src/experiments/` | Sáu thí nghiệm tương tác. |
 | `src/pages/`, `src/components/` | Các màn hình và thành phần giao diện. |
-| `src/lib/` | Logic thuần, có kiểm thử: lịch ôn tập (`srs.ts`), lưu tiến độ (`store.ts`), tạo câu hỏi (`quiz.ts`), dữ liệu thí nghiệm (`experiments.ts`). |
+| `src/lib/` | Logic thuần, có kiểm thử: lịch ôn tập (`srs.ts`), lưu tiến độ (`store.ts`), tạo câu hỏi (`quiz.ts`), nhắc ôn (`reminder.ts`), dữ liệu thí nghiệm (`experiments.ts`). |
 | `android/` | Dự án Android tạo bằng Capacitor: icon, màn hình khởi động, xử lý nút Back. |
 
 ### Thêm một bài học
 
 1. Thêm một mục vào file chủ đề tương ứng trong `src/data/concepts/`, theo kiểu `Concept`. Không đổi `id` của bài đã phát hành vì tiến độ người học lưu theo `id`.
 2. Vẽ hình minh họa trong `src/illustrations/<chủ-đề>.tsx` và đăng ký theo `id`. Chạy `npm run dev` rồi mở `/gallery.html?t=<chủ-đề>` để xem mọi hình của chủ đề; thêm `&at=2.5` để dừng hoạt cảnh ở giây thứ 2,5.
-3. Chạy `npm test`. Bộ kiểm thử báo lỗi nếu bài thiếu phần nào, thiếu hình, hoặc tình huống ôn tập để lộ tên khái niệm.
+3. Chạy `npm test`. Bộ kiểm thử báo lỗi nếu bài thiếu phần nào, thiếu hình, tình huống ôn tập (mỗi bài ít nhất 3) để lộ tên khái niệm, hoặc đáp án đúng dễ đoán nhờ độ dài.

@@ -9,6 +9,8 @@ export interface Card {
   box: number;
   /** Ngày (dayNumber) thẻ đến hạn ôn. */
   due: number;
+  /** Số lần đã ôn, để lần sau hỏi một tình huống khác. Thẻ lưu từ bản cũ chưa có số này, coi như 0. */
+  turn?: number;
 }
 
 export const MAX_BOX = 5;
@@ -22,7 +24,7 @@ export function newCard(today: number): Card {
 
 export function review(card: Card, correct: boolean, today: number): Card {
   const box = correct ? Math.min(card.box + 1, MAX_BOX) : 1;
-  return { box, due: today + INTERVALS[box] };
+  return { box, due: today + INTERVALS[box], turn: (card.turn ?? 0) + 1 };
 }
 
 export function isDue(card: Card, today: number): boolean {

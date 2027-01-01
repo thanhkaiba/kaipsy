@@ -11,10 +11,12 @@ export interface ScenarioQuestion {
 /**
  * Tạo câu hỏi "tình huống này là hiện tượng gì?" cho một khái niệm.
  * Ưu tiên lấy phương án nhiễu cùng chủ đề vì chúng dễ nhầm hơn, tức là luyện được nhiều hơn.
+ * `turn` là số lần khái niệm này đã được ôn: các tình huống lần lượt xoay vòng theo nó. Bỏ trống thì chọn ngẫu nhiên.
  */
 export function scenarioQuestion(
   target: Concept,
   all: readonly Concept[],
+  turn?: number,
   rng: Rng = Math.random,
   choices = 4,
 ): ScenarioQuestion {
@@ -25,9 +27,10 @@ export function scenarioQuestion(
     0,
     choices - 1,
   );
+  const pool = target.scenarios;
   return {
     conceptId: target.id,
-    scenario: target.scenario,
+    scenario: pool[(turn ?? Math.floor(rng() * pool.length)) % pool.length],
     options: shuffle([target.id, ...distractors.map((c) => c.id)], rng),
   };
 }

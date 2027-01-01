@@ -8,6 +8,7 @@ import { scenarioQuestion, type ScenarioQuestion } from '../lib/quiz';
 import { shuffle } from '../lib/random';
 import { Icon } from '../components/Icon';
 import { Choices } from '../components/Choices';
+import { ReminderOffer } from '../components/Reminder';
 import { announce } from '../components/Announcer';
 import { useFocusOnChange } from '../lib/useFocusOnChange';
 import { useReveal } from '../lib/useReveal';
@@ -25,7 +26,8 @@ function buildSession(ids: string[], practice: boolean): Session {
     .slice(0, SESSION_SIZE)
     .map((id) => getConcept(id))
     .filter((c) => c !== undefined)
-    .map((c) => scenarioQuestion(c, concepts));
+    // Luyện thêm không ghi lại lượt ôn nên lấy tình huống ngẫu nhiên, kẻo lần nào cũng gặp đúng một câu.
+    .map((c) => scenarioQuestion(c, concepts, practice ? undefined : (getProgress().cards[c.id]?.turn ?? 0)));
   return { questions, practice };
 }
 
@@ -268,6 +270,8 @@ export function Review() {
             </div>
           </div>
         )}
+
+        {learned.length > 0 && <ReminderOffer />}
 
         <section className="stack">
           <h2 className="section-title">{learned.length === 0 ? 'Cách ôn tập hoạt động' : 'Thẻ của bạn đang ở đâu'}</h2>

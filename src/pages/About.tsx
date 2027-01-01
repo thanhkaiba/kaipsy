@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { concepts, labs, myths } from '../data';
+import { ReminderSetting } from '../components/Reminder';
 import { actions, useProgress, type ThemeChoice } from '../lib/store';
 
 const themes: { value: ThemeChoice; label: string }[] = [
@@ -59,6 +60,8 @@ export function About() {
           ))}
         </div>
       </div>
+
+      <ReminderSetting />
 
       <h2>Dữ liệu của bạn</h2>
       <p>

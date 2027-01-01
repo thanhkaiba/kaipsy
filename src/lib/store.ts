@@ -17,12 +17,14 @@ export interface Progress {
   myths: Record<string, boolean>;
   streak: { last: number; count: number };
   theme: ThemeChoice;
+  /** Giờ nhắc ôn trong ngày (0-23), null là không nhắc. Chỉ có tác dụng trong ứng dụng Android. */
+  reminder: number | null;
 }
 
 const KEY = 'kaipsy.progress.v1';
 
 export function emptyProgress(): Progress {
-  return { v: 1, done: {}, cards: {}, labs: {}, myths: {}, streak: { last: 0, count: 0 }, theme: 'auto' };
+  return { v: 1, done: {}, cards: {}, labs: {}, myths: {}, streak: { last: 0, count: 0 }, theme: 'auto', reminder: null };
 }
 
 function isRecord(x: unknown): x is Record<string, unknown> {
@@ -33,8 +35,13 @@ function isFiniteNumber(x: unknown): x is number {
   return typeof x === 'number' && Number.isFinite(x);
 }
 
+function isHour(x: unknown): x is number {
+  return Number.isInteger(x) && (x as number) >= 0 && (x as number) <= 23;
+}
+
 function isCard(x: unknown): x is Card {
-  return isRecord(x) && Number.isInteger(x.box) && (x.box as number) >= 1 && (x.box as number) <= MAX_BOX && isFiniteNumber(x.due);
+  return isRecord(x) && Number.isInteger(x.box) && (x.box as number) >= 1 && (x.box as number) <= MAX_BOX && isFiniteNumber(x.due) &&
+    (x.turn === undefined || (Number.isInteger(x.turn) && (x.turn as number) >= 0));
 }
 
 /** Giữ lại những mục có giá trị đúng kiểu, bỏ phần còn lại. */
@@ -64,6 +71,7 @@ export function parseProgress(raw: string | null): Progress {
         count: typeof streak.count === 'number' ? streak.count : 0,
       },
       theme: data.theme === 'light' || data.theme === 'dark' ? data.theme : 'auto',
+      reminder: isHour(data.reminder) ? data.reminder : null,
     };
   } catch {
     return base;
@@ -123,7 +131,7 @@ if (typeof window !== 'undefined') {
   });
 }
 
-function subscribe(fn: () => void) {
+export function subscribe(fn: () => void) {
   listeners.add(fn);
   return () => listeners.delete(fn);
 }
@@ -174,7 +182,10 @@ export const actions = {
   setTheme(theme: ThemeChoice) {
     commit({ ...state, theme });
   },
+  setReminder(reminder: number | null) {
+    commit({ ...state, reminder });
+  },
   reset() {
-    commit({ ...emptyProgress(), theme: state.theme });
+    commit({ ...emptyProgress(), theme: state.theme, reminder: state.reminder });
   },
 };

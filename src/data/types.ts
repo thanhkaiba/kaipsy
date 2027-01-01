@@ -58,10 +58,11 @@ export interface Concept {
   /** 2-3 việc cụ thể người học có thể làm ngay. */
   apply: string[];
   /**
-   * Một tình huống ngắn (1-2 câu) minh họa khái niệm mà KHÔNG nhắc tên nó.
-   * Dùng ở phần Ôn tập: người học đọc tình huống rồi chọn khái niệm tương ứng.
+   * Ít nhất 3 tình huống ngắn minh họa khái niệm mà KHÔNG nhắc tên nó.
+   * Dùng ở phần Ôn tập: người học đọc tình huống rồi chọn khái niệm tương ứng. Mỗi lần ôn hỏi một tình huống
+   * khác, để người học phải hiểu khái niệm chứ không chỉ nhớ mặt câu hỏi.
    */
-  scenario: string;
+  scenarios: string[];
   quiz: Quiz;
   /** Thí nghiệm tương tác liên quan, nếu có. */
   lab?: LabId;

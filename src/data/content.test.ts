@@ -17,7 +17,7 @@ describe('nội dung bài học', () => {
   });
 
   it.each(concepts.map((c) => [c.id, c] as const))('%s đủ các phần và câu hỏi hợp lệ', (_id, c) => {
-    for (const text of [c.name, c.en, c.tagline, c.hook, c.analogy, c.study.title, c.study.text, c.scenario, c.quiz.q, c.quiz.why]) {
+    for (const text of [c.name, c.en, c.tagline, c.hook, c.analogy, c.study.title, c.study.text, ...c.scenarios, c.quiz.q, c.quiz.why]) {
       expect(text.trim().length).toBeGreaterThan(0);
     }
     expect(c.explain.length).toBeGreaterThanOrEqual(2);
@@ -31,7 +31,12 @@ describe('nội dung bài học', () => {
     expect(c.quiz.answer).toBeGreaterThanOrEqual(0);
     expect(c.quiz.answer).toBeLessThan(4);
     // Tình huống ôn tập không được để lộ tên khái niệm.
-    expect(c.scenario.toLowerCase()).not.toContain(c.name.toLowerCase());
+    expect(c.scenarios.length).toBeGreaterThanOrEqual(3);
+    expect(new Set(c.scenarios).size).toBe(c.scenarios.length);
+    for (const s of c.scenarios) {
+      expect(s.toLowerCase()).not.toContain(c.name.toLowerCase());
+      expect(s.length, 'tình huống quá dài').toBeLessThanOrEqual(240);
+    }
     if (c.lab) expect(labs.some((l) => l.id === c.lab)).toBe(true);
   });
 
@@ -39,6 +44,15 @@ describe('nội dung bài học', () => {
     const counts = [0, 0, 0, 0];
     concepts.forEach((c) => counts[c.quiz.answer]++);
     counts.forEach((n) => expect(n).toBeGreaterThanOrEqual(4));
+  });
+
+  it('không đoán được đáp án đúng nhờ độ dài', () => {
+    const lengths = (c: (typeof concepts)[number]) => c.quiz.options.map((o) => o.length);
+    const longest = concepts.filter((c) => lengths(c)[c.quiz.answer] === Math.max(...lengths(c)));
+    const shortest = concepts.filter((c) => lengths(c)[c.quiz.answer] === Math.min(...lengths(c)));
+    // Đoán mò đúng khoảng 1/4 số câu, nên chọn theo độ dài cũng không được ăn hơn mức đó nhiều.
+    expect(longest.length).toBeLessThanOrEqual(10);
+    expect(shortest.length).toBeLessThanOrEqual(10);
   });
 
   it('tên khái niệm không trùng nhau (vì chúng là lựa chọn trong phần ôn tập)', () => {
@@ -66,12 +80,20 @@ describe('câu hỏi ôn tập', () => {
   it('luôn có 4 lựa chọn khác nhau, gồm đáp án đúng và ít nhất một bài cùng chủ đề', () => {
     const rng = seeded(42);
     for (const target of concepts) {
-      const q = scenarioQuestion(target, concepts, rng);
+      const q = scenarioQuestion(target, concepts, undefined, rng);
       expect(q.options).toHaveLength(4);
       expect(new Set(q.options).size).toBe(4);
       expect(q.options).toContain(target.id);
       const sameTopic = q.options.filter((id) => id !== target.id && getConcept(id)!.topic === target.topic);
       expect(sameTopic.length).toBeGreaterThanOrEqual(1);
+    }
+  });
+
+  it('mỗi lần ôn hỏi một tình huống khác, hết lượt thì quay lại từ đầu', () => {
+    for (const target of concepts) {
+      const asked = target.scenarios.map((_, turn) => scenarioQuestion(target, concepts, turn).scenario);
+      expect(asked).toEqual(target.scenarios);
+      expect(scenarioQuestion(target, concepts, target.scenarios.length).scenario).toBe(target.scenarios[0]);
     }
   });
 });

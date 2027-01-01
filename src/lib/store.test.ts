@@ -81,3 +81,20 @@ describe('giao diện sáng tối', () => {
     expect(resolveTheme('dark', false)).toBe('dark');
   });
 });
+
+describe('lời nhắc ôn và lượt ôn trong dữ liệu đã lưu', () => {
+  const read = (extra: object) => parseProgress(JSON.stringify({ v: 1, ...extra }));
+
+  it('dữ liệu từ bản cũ, chưa có hai mục này, vẫn đọc được', () => {
+    const p = read({ cards: { a: { box: 2, due: 9 } } });
+    expect(p.reminder).toBeNull();
+    expect(p.cards.a).toEqual({ box: 2, due: 9 });
+  });
+
+  it('giữ giá trị hợp lệ, bỏ giá trị hỏng', () => {
+    expect(read({ reminder: 20 }).reminder).toBe(20);
+    for (const bad of [24, -1, 7.5, '8', true]) expect(read({ reminder: bad }).reminder).toBeNull();
+    const cards = read({ cards: { a: { box: 1, due: 9, turn: 4 }, b: { box: 1, due: 9, turn: -1 } } }).cards;
+    expect(Object.keys(cards)).toEqual(['a']);
+  });
+});

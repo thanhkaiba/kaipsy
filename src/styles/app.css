@@ -612,6 +612,10 @@ svg {
   margin-bottom: 4px;
 }
 
+.reminder-btn {
+  margin-top: 12px;
+}
+
 .note {
   font-size: var(--t-sm);
   color: var(--muted);

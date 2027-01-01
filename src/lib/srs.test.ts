@@ -23,11 +23,11 @@ describe('hộp Leitner', () => {
 
   it('không vượt quá hộp cao nhất', () => {
     const card = review({ box: MAX_BOX, due: 10 }, true, 10);
-    expect(card).toEqual({ box: MAX_BOX, due: 10 + INTERVALS[MAX_BOX] });
+    expect(card).toEqual({ box: MAX_BOX, due: 10 + INTERVALS[MAX_BOX], turn: 1 });
   });
 
   it('trả lời sai thì về hộp 1 dù đang ở hộp nào', () => {
-    expect(review({ box: 4, due: 50 }, false, 50)).toEqual({ box: 1, due: 51 });
+    expect(review({ box: 4, due: 50, turn: 6 }, false, 50)).toEqual({ box: 1, due: 51, turn: 7 });
   });
 
   it('liệt kê thẻ đến hạn, quá hạn lâu nhất đứng trước', () => {

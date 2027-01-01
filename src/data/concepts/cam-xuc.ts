@@ -29,14 +29,18 @@ export const camXuc: Concept[] = [
       'Tập dùng từ cụ thể hơn "vui" và "buồn": hụt hẫng, tủi thân, sốt ruột, nhẹ nhõm, biết ơn.',
       'Cuối ngày viết vài dòng về cảm xúc trong ngày, không cần giải thích vì sao.',
     ],
-    scenario: 'Trước giờ thuyết trình, Minh thấy tim đập nhanh. Cậu nói thầm "mình đang hồi hộp vì sợ bị chê", và thấy cơn cuống trong người lắng xuống đôi chút.',
+    scenarios: [
+      'Trước giờ thuyết trình, Minh thấy tim đập nhanh. Cậu nói thầm "mình đang hồi hộp vì sợ bị chê", và thấy cơn cuống trong người lắng xuống đôi chút.',
+      'Cãi nhau với chồng xong, chị Liên ngồi viết: "Mình giận, nhưng hình như tủi thân nhiều hơn". Viết xong dòng ấy, chị thấy ngực đỡ nặng dù hai người chưa nói gì thêm.',
+      'Bé Bo giậm chân vì phải về nhà. Cô giáo đưa bảng hình các khuôn mặt, bé chỉ vào hình "thất vọng" và nói to từ đó. Một lát sau bé bớt giậm chân.',
+    ],
     quiz: {
       q: 'Bạn vừa bị sếp góp ý trước cả nhóm và thấy rất khó chịu. Cách nào đúng với việc gọi tên cảm xúc?',
       options: [
         'Tự nhủ "không sao, chuyện nhỏ" rồi làm việc tiếp',
-        'Nhắn ngay cho bạn thân để kể tội sếp',
+        'Nhắn ngay cho bạn thân để kể tội sếp cho hả giận',
         'Tự nói với mình "mình đang xấu hổ và hơi tức"',
-        'Lướt điện thoại cho quên đi',
+        'Lướt điện thoại một lúc cho quên đi',
       ],
       answer: 2,
       why: 'Gọi tên là nhận ra và nói rõ cảm xúc đang có, không phủ nhận, không né tránh. Chỉ riêng việc này đã giúp cảm xúc bớt dữ dội để bạn nghĩ tiếp nên làm gì.',
@@ -70,14 +74,18 @@ export const camXuc: Concept[] = [
       'Thử nhìn bằng mắt người ngoài: nếu bạn thân gặp chuyện này, bạn sẽ nói gì với họ?',
       'Hỏi: "Một năm nữa, chuyện này còn quan trọng với mình chừng nào?".',
     ],
-    scenario: 'Trượt vòng phỏng vấn, Hà buồn mất một buổi rồi nghĩ: "Ít ra mình đã biết họ hỏi kiểu gì, lần sau chuẩn bị sẽ sát hơn". Cô thấy nhẹ lòng và mở máy sửa lại hồ sơ.',
+    scenarios: [
+      'Trượt vòng phỏng vấn, Hà buồn mất một buổi rồi nghĩ: "Ít ra mình đã biết họ hỏi kiểu gì, lần sau chuẩn bị sẽ sát hơn". Cô thấy nhẹ lòng và mở máy sửa lại hồ sơ.',
+      'Sếp giao thêm một việc khó, ban đầu Phong thấy mình bị ép. Rồi anh nghĩ "sếp tin mình làm được nên mới giao", và cơn bực nhẹ đi hẳn.',
+      'Em bé hàng ghế sau khóc suốt chuyến xe. Chị Hương đang cáu thì nghĩ "chắc bé đau tai, mẹ nó còn mệt hơn mình". Tiếng khóc vẫn thế, nhưng chị không còn bực như trước.',
+    ],
     quiz: {
       q: 'Bị kẹt xe 30 phút trên đường về nhà, phản ứng nào là đánh giá lại tình huống?',
       options: [
-        'Nghĩ "đằng nào cũng không đi nhanh hơn được, coi như có nửa tiếng nghe nốt cuốn sách nói"',
-        'Cắn răng chịu, cố không để lộ vẻ bực bội',
-        'Bấm còi liên tục cho đỡ tức',
-        'Tự nhủ "mình không hề bực" dù đang rất bực',
+        'Nghĩ "coi như có nửa tiếng để nghe nốt cuốn sách nói"',
+        'Cắn răng chịu, cố không để lộ vẻ bực bội ra ngoài',
+        'Bấm còi liên tục cho đỡ tức, dù xe phía trước cũng đang kẹt',
+        'Tự nhủ "mình không hề bực" dù trong lòng đang rất bực',
       ],
       answer: 0,
       why: 'Đánh giá lại là tìm một cách hiểu khác mà mình tin được về cùng tình huống. Cắn răng chịu là kìm nén, còn tự nhủ "mình không bực" là phủ nhận cảm xúc.',
@@ -111,7 +119,11 @@ export const camXuc: Concept[] = [
       'Kẻ hai cột: bằng chứng ủng hộ và bằng chứng phản bác ý nghĩ đó.',
       'Viết lại thành một câu cân bằng hơn, ví dụ "Sếp trả lời ngắn, mình chưa biết sếp nghĩ gì".',
     ],
-    scenario: 'Làm sai một câu trong bài kiểm tra, Nam nghĩ ngay: "Thế là hỏng cả bài, mình đúng là đồ bỏ đi", dù các câu còn lại cậu đều làm được.',
+    scenarios: [
+      'Làm sai một câu trong bài kiểm tra, Nam nghĩ ngay: "Thế là hỏng cả bài, mình đúng là đồ bỏ đi", dù các câu còn lại cậu đều làm được.',
+      'Người yêu trả lời tin nhắn chậm một tiếng, Ngọc đã hình dung ra cảnh chia tay, rồi cảnh mình cô đơn cả đời. Thật ra anh ấy đang họp.',
+      'Được mười lời khen và một lời góp ý, Duy về nhà chỉ nghĩ tới lời góp ý, rồi kết luận "mình chẳng làm được gì ra hồn".',
+    ],
     quiz: {
       q: 'Bạn thân đi ngang qua mà không chào, bạn nghĩ "chắc nó ghét mình rồi". Đây là kiểu méo mó nào?',
       options: ['Thảm họa hóa', 'Suy nghĩ trắng đen', 'Tự dán nhãn bản thân', 'Đọc suy nghĩ'],
@@ -147,13 +159,17 @@ export const camXuc: Concept[] = [
       'Thỉnh thoảng tạm ngưng một thứ quen thuộc (ly trà sữa, bộ phim đang xem dở) để thấy nó ngon lại.',
       'Mỗi tối nhớ lại một điều tốt trong ngày mà bạn suýt coi là hiển nhiên.',
     ],
-    scenario: 'Tháng đầu chuyển về căn hộ rộng hơn, Thu vui mỗi lần mở cửa. Nửa năm sau cô thấy nó bình thường và bắt đầu chê ban công hơi nhỏ.',
+    scenarios: [
+      'Tháng đầu chuyển về căn hộ rộng hơn, Thu vui mỗi lần mở cửa. Nửa năm sau cô thấy nó bình thường và bắt đầu chê ban công hơi nhỏ.',
+      'Năm đầu chuyển tới thành phố biển, chiều nào anh Kiên cũng ra ngắm sóng và thấy mình thật may mắn. Năm thứ ba, anh chạy xe qua bãi biển mà không buồn ngoái nhìn.',
+      'Trúng giải thưởng lớn, bác Năm vui như mở hội. Một năm sau có người hỏi lại, bác bảo cuộc sống "cũng bình thường như hồi trước thôi".',
+    ],
     quiz: {
       q: 'Theo hiểu biết về thích nghi khoái lạc, cách tiêu 3 triệu nào có khả năng giữ niềm vui lâu hơn?',
       options: [
-        'Mua một món đồ đắt tiền rồi dùng hằng ngày',
-        'Chia ra vài buổi đi chơi, ăn uống với người thân trong mấy tháng',
-        'Để dành tất cả, chờ mua thứ lớn hơn nữa',
+        'Mua một món đồ đắt tiền mình thích rồi dùng hằng ngày',
+        'Chia ra vài buổi đi chơi với người thân trong mấy tháng',
+        'Để dành tất cả, chờ tới khi mua được một thứ lớn hơn nữa',
         'Mua đúng món mà bạn bè đều đang có',
       ],
       answer: 1,
@@ -188,14 +204,18 @@ export const camXuc: Concept[] = [
       'Thấy quá run trước việc khó: thở chậm vài nhịp, chia việc thành bước nhỏ và bắt đầu từ bước dễ nhất.',
       'Việc cần sáng tạo hay suy nghĩ sâu thì đừng để tới sát giờ mới làm.',
     ],
-    scenario: 'Ở nhà, Quân đàn bản nhạc khó rất trôi chảy. Trong buổi thi lấy chứng chỉ, tay cậu run và đánh sai liên tục, trong khi bài khởi động đơn giản cậu vẫn chơi ngon lành.',
+    scenarios: [
+      'Ở nhà, Quân đàn bản nhạc khó rất trôi chảy. Trong buổi thi lấy chứng chỉ, tay cậu run và đánh sai liên tục, trong khi bài khởi động đơn giản cậu vẫn chơi ngon lành.',
+      'Trận giao hữu chẳng ai xem, cả đội đá uể oải. Trận vòng loại có khán giả nhà, đội chơi hay nhất mùa. Tới chung kết, ai cũng căng cứng và chuyền hỏng liên tục.',
+      'Lúc tổng đài vắng khách, chị Nhàn gà gật và trả lời sót ý. Khách gọi đều tay thì chị làm rất nhạy. Đến khi hai mươi cuộc cùng chờ, chị bấm nhầm máy và quên cả lời chào.',
+    ],
     quiz: {
       q: 'Việc nào sau đây dễ hỏng nhất khi bạn đang chịu áp lực rất cao?',
       options: [
-        'Gấp quần áo',
-        'Chép lại một trang tài liệu',
+        'Gấp một chồng quần áo vừa phơi khô',
+        'Chép lại nguyên văn một trang tài liệu',
         'Viết một bài luận cần lập luận chặt chẽ',
-        'Rửa bát',
+        'Rửa chồng bát đĩa sau bữa cơm của cả nhà',
       ],
       answer: 2,
       why: 'Việc khó và cần suy nghĩ tinh tế đạt hiệu suất cao nhất ở mức căng thẳng thấp hơn so với việc đơn giản, quen tay.',
@@ -229,7 +249,11 @@ export const camXuc: Concept[] = [
       'Tự nhắc: "Ai cũng có lúc như thế này, không riêng gì mình".',
       'Viết cho mình một lá thư ngắn bằng giọng của một người thương mình.',
     ],
-    scenario: 'Làm hỏng một dự án nhỏ, Vy định mắng mình "đồ vô dụng" rồi dừng lại, đặt tay lên ngực và nói thầm như nói với một người bạn: "Không sao đâu. Ai mới làm cũng có lúc sai thôi, mai mình sửa".',
+    scenarios: [
+      'Làm hỏng một dự án nhỏ, Vy định mắng mình "đồ vô dụng" rồi dừng lại, đặt tay lên ngực và nói thầm như nói với một người bạn: "Không sao đâu. Ai mới làm cũng có lúc sai thôi, mai mình sửa".',
+      'Nộp hồ sơ trễ hạn, Thành thấy tệ. Anh tự hỏi "nếu em mình bị thế này, mình sẽ nói gì với nó?", rồi nói đúng câu ấy với bản thân và ngồi tìm đợt nộp kế tiếp.',
+      'Mới sinh con, chị Thảo quên mất lịch khám của bé. Chị không mắng mình mà tự nhủ "làm mẹ lần đầu ai cũng có lúc rối, mình mệt thật rồi", rồi gọi điện đặt lại lịch.',
+    ],
     quiz: {
       q: 'Điều nào KHÔNG thuộc về tự trắc ẩn?',
       options: [

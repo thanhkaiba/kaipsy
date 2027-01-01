@@ -3,6 +3,7 @@ import { concepts, getConcept, labs, topics } from '../data';
 import { currentStep, href, onwardLink, pushStep, upLink } from '../lib/router';
 import { actions, getProgress, useProgress } from '../lib/store';
 import { dayNumber } from '../lib/days';
+import { ReminderOffer } from '../components/Reminder';
 import { Icon } from '../components/Icon';
 import { Choices } from '../components/Choices';
 import { announce } from '../components/Announcer';
@@ -104,6 +105,8 @@ export function Lesson({ id }: { id: string }) {
             </p>
           </div>
         )}
+        {/* Mời đúng một lần, ngay sau bài đầu tiên. Về sau lời mời chỉ còn ở trang Ôn tập. */}
+        {Object.keys(done).length === 1 && <ReminderOffer />}
         {nextConcept && (
           <p className="note">
             Bài tiếp theo: <b>{nextConcept.name}</b>

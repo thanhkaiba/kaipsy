@@ -11,9 +11,12 @@ import '@fontsource/be-vietnam-pro/latin-600.css';
 import '@fontsource/be-vietnam-pro/latin-700.css';
 import './styles/app.css';
 import { App } from './App';
+import { startReminders } from './lib/reminder';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <App />
   </StrictMode>,
 );
+
+startReminders();
