@@ -1368,6 +1368,8 @@ svg {
 }
 
 .bar-row header b {
+  flex: none;
+  white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
 
@@ -1580,6 +1582,178 @@ svg {
   border-color: var(--c-green);
   color: var(--c-green);
   font-weight: 600;
+}
+
+/* Bao nhiêu chấm? */
+.dot-field {
+  width: 100%;
+  max-width: 440px;
+  fill: var(--s-yellow);
+}
+
+.guess-form,
+.rate {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.guess-input {
+  width: 5em;
+  min-height: 60px;
+  border-radius: var(--r-md);
+  border: 1.5px solid color-mix(in srgb, var(--stage-ink) 35%, transparent);
+  background: color-mix(in srgb, var(--stage-ink) 6%, transparent);
+  color: var(--stage-ink);
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 700;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.crowd {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.crowd span {
+  min-width: 46px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--stage-ink) 14%, transparent);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.lab-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.lab-table th,
+.lab-table td {
+  padding: 8px 4px;
+  text-align: center;
+  border-bottom: 1px solid var(--line);
+}
+
+.lab-table th {
+  font-size: var(--t-xs);
+  font-weight: 600;
+  color: var(--muted);
+}
+
+/* Cùng một chuyện, hai cách nghĩ */
+.lab-stage > .story {
+  font-size: var(--t-lg);
+  line-height: 1.45;
+}
+
+.lab-stage > .story.thought {
+  border-left: 3px solid var(--s-yellow);
+  padding-left: 14px;
+  text-align: left;
+  font-size: var(--t-md);
+}
+
+.rate-ends {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 420px;
+  margin-top: -14px;
+  font-size: var(--t-xs);
+  color: var(--stage-muted);
+}
+
+/* Hai chiếc máy nhả xu */
+.coins {
+  font-size: var(--t-lg);
+}
+
+.coins b {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.machine {
+  --machine: var(--s-blue);
+  width: 176px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-lg);
+  background: transparent;
+  cursor: pointer;
+  /* Bấm nhanh liên tiếp không bị hiểu là chạm đúp để phóng to. */
+  touch-action: manipulation;
+}
+
+.machine.second {
+  --machine: var(--s-violet);
+}
+
+.machine svg {
+  width: 100%;
+  overflow: visible;
+}
+
+.machine:active:not(:disabled) .machine-knob {
+  transform: translateY(3px);
+}
+
+.machine:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.machine-body {
+  fill: color-mix(in srgb, var(--machine) 30%, var(--stage));
+  stroke: var(--machine);
+  stroke-width: 3;
+}
+
+.machine-slot {
+  fill: var(--stage-ink);
+  opacity: 0.75;
+}
+
+.machine-knob {
+  fill: var(--stage-ink);
+  transition: transform 0.08s ease;
+}
+
+.machine-coin circle {
+  fill: var(--s-yellow);
+}
+
+.machine-coin path {
+  stroke: var(--stage);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.machine-coin {
+  animation: coin-out 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+
+@keyframes coin-out {
+  from {
+    transform: translateY(28px);
+    opacity: 0;
+  }
+}
+
+.machine-note {
+  min-height: 1.5em;
+  color: var(--stage-muted);
 }
 
 /* --- Lầm tưởng ----------------------------------------------------------- */

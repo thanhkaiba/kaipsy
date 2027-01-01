@@ -5,7 +5,7 @@
 ## Trong ứng dụng có gì
 
 - **30 bài học ngắn** thuộc 5 chủ đề: bẫy tư duy, trí nhớ và học tập, cảm xúc và tinh thần, con người và đám đông, động lực và thói quen. Mỗi bài gồm 6 bước: tình huống đời thường, hình minh họa động kèm lời giải thích, ví dụ trong đời sống, nghiên cứu đứng sau (có ghi rõ giới hạn của bằng chứng), cách áp dụng, và một câu hỏi kiểm tra.
-- **6 thí nghiệm tương tác** mà người học là người tham gia: Stroop, ảo ảnh Müller-Lyer, dãy số (trí nhớ làm việc), danh sách 15 từ (hiệu ứng vị trí), bốn lá bài của Wason, và hiệu ứng khung trình bày.
+- **9 thí nghiệm tương tác** mà người học là người tham gia, chủ đề nào cũng có: Stroop, ảo ảnh Müller-Lyer, dãy số (trí nhớ làm việc), danh sách 15 từ (hiệu ứng vị trí), bốn lá bài của Wason, hiệu ứng khung trình bày, đếm chấm theo đám đông (tuân thủ), hai cách nghĩ về một chuyện (đánh giá lại), và hai chiếc máy (phần thưởng bất định).
 - **Lầm tưởng hay có cơ sở**: 16 câu nói phổ biến về tâm trí, mỗi câu kèm giải thích và nguồn.
 - **Ôn tập ngắt quãng** theo hộp Leitner: bài đã học quay lại sau 1, 3, 7, 14 rồi 30 ngày, dưới dạng tình huống để người học tự gọi tên hiện tượng.
 - Giao diện sáng và tối. Chạy hoàn toàn ngoại tuyến. Tiến độ lưu ngay trên máy, không gửi đi đâu.
@@ -50,7 +50,7 @@ File APK nằm ở `android/app/build/outputs/apk/debug/app-debug.apk`.
 | --- | --- |
 | `src/data/` | Toàn bộ nội dung: chủ đề, bài học (`concepts/`), thí nghiệm, lầm tưởng. Kiểu dữ liệu ở `types.ts`. |
 | `src/illustrations/` | 30 hình minh họa động bằng SVG, mỗi chủ đề một file. `parts.tsx` và `illus.css` chứa các mảnh ghép và chuyển động dùng chung. |
-| `src/experiments/` | Sáu thí nghiệm tương tác. |
+| `src/experiments/` | Chín thí nghiệm tương tác. |
 | `src/pages/`, `src/components/` | Các màn hình và thành phần giao diện. |
 | `src/lib/` | Logic thuần, có kiểm thử: lịch ôn tập (`srs.ts`), lưu tiến độ (`store.ts`), tạo câu hỏi (`quiz.ts`), nhắc ôn (`reminder.ts`), dữ liệu thí nghiệm (`experiments.ts`). |
 | `android/` | Dự án Android tạo bằng Capacitor: icon, màn hình khởi động, xử lý nút Back. |

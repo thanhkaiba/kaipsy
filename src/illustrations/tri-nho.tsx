@@ -68,7 +68,7 @@ function TuKiemTra() {
     { label: 'sau 1 tuần', x: 190, reread: 42, recall: 56, t: 2.6 },
   ];
   return (
-    <Scene title="Hai cụm cột so sánh lượng kiến thức còn nhớ. Sau 5 phút, nhóm đọc lại nhớ 81 phần trăm, nhóm tự nhớ lại 75 phần trăm. Sau một tuần, nhóm đọc lại còn 42 phần trăm, nhóm tự nhớ lại còn 56 phần trăm.">
+    <Scene title="Hai cụm cột so sánh lượng kiến thức còn nhớ. Sau 5 phút, phần đọc lại còn 81 phần trăm, phần tự nhớ lại 75 phần trăm. Sau một tuần, phần đọc lại còn 42 phần trăm, phần tự nhớ lại còn 56 phần trăm.">
       <g className="a-fade" style={at(0)}>
         <rect className="fill c-blue" x="58" y="12" width="13" height="13" rx="3" />
         <text x="77" y="23">

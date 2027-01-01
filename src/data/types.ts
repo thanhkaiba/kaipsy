@@ -6,7 +6,10 @@ export type LabId =
   | 'muller-lyer'
   | 'wason'
   | 'khung-trinh-bay'
-  | 'danh-sach-tu';
+  | 'danh-sach-tu'
+  | 'bao-nhieu-cham'
+  | 'hai-cach-nghi'
+  | 'hai-chiec-may';
 
 export interface Topic {
   id: TopicId;

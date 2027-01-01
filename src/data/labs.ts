@@ -52,6 +52,27 @@ export const labs: LabMeta[] = [
     minutes: 2,
     concept: 'so-mat-mat',
   },
+  {
+    id: 'bao-nhieu-cham',
+    name: 'Bao nhiêu chấm?',
+    question: 'Thấy người khác đoán khác mình, bạn có giữ con số của mình không?',
+    minutes: 2,
+    concept: 'tuan-thu',
+  },
+  {
+    id: 'hai-cach-nghi',
+    name: 'Cùng một chuyện, hai cách nghĩ',
+    question: 'Đổi cách hiểu một chuyện bực mình có làm bạn bớt bực không?',
+    minutes: 3,
+    concept: 'danh-gia-lai',
+  },
+  {
+    id: 'hai-chiec-may',
+    name: 'Hai chiếc máy nhả xu',
+    question: 'Khi máy không nhả xu nữa, bạn bỏ máy nào sớm hơn?',
+    minutes: 2,
+    concept: 'phan-thuong-bat-dinh',
+  },
 ];
 
 export function getLab(id: string): LabMeta | undefined {

@@ -26,9 +26,9 @@ export function About() {
       <h2>Trong ứng dụng có gì</h2>
       <ul>
         <li>{concepts.length} bài học ngắn, mỗi bài bắt đầu từ một tình huống đời thường.</li>
-        <li>{labs.length} thí nghiệm kinh điển mà bạn là người tham gia.</li>
+        <li>{labs.length} thí nghiệm ngắn mà bạn là người tham gia.</li>
         <li>{myths.length} câu nói phổ biến về tâm trí để bạn thử phân biệt lầm tưởng với điều có cơ sở.</li>
-        <li>Phần ôn tập ngắt quãng, tự nhắc lại bài cũ đúng lúc bạn sắp quên.</li>
+        <li>Phần ôn tập ngắt quãng, tự nhắc lại bài cũ sau những khoảng nghỉ dài dần.</li>
       </ul>
 
       <h2>Về độ tin cậy</h2>
@@ -45,7 +45,7 @@ export function About() {
         <p>
           Kaipsy là tài liệu học, không thay thế cho bác sĩ hay nhà tâm lý. Nếu bạn buồn bã, lo âu hay kiệt sức kéo dài,
           hãy tìm gặp chuyên gia sức khỏe tinh thần. Nếu bạn đang nghĩ tới việc làm hại bản thân, đừng ở một mình: hãy
-          nói ngay với một người bạn tin cậy và tới bệnh viện gần nhất, hoặc gọi cấp cứu 115. Trẻ em và người lo cho trẻ
+          nói ngay với một người bạn tin cậy và tới bệnh viện gần nhất, hoặc gọi cấp cứu 115 hay 113. Trẻ em và người lo cho trẻ
           có thể gọi Tổng đài quốc gia bảo vệ trẻ em 111, miễn phí, suốt ngày đêm.
         </p>
       </div>

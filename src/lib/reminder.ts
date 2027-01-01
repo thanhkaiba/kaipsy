@@ -56,7 +56,7 @@ async function sync() {
     notifications: plan.map(({ id, at, count }) => ({
       id,
       title: 'Đến lúc ôn lại rồi',
-      body: `${count} tình huống đang chờ bạn. Ôn đúng lúc sắp quên thì nhớ lâu nhất.`,
+      body: `${count} tình huống đang chờ bạn. Ôn cách quãng giúp bạn nhớ lâu hơn.`,
       // Lệch vài phút cũng không sao, nên không cần quyền báo thức chính xác.
       isExactNotification: false,
       schedule: { at, allowWhileIdle: true },

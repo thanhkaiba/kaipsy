@@ -142,8 +142,8 @@ export function Stroop({ onDone }: ExperimentProps) {
             : effect > 20
               ? 'Bạn chậm hơn khi chữ và màu mâu thuẫn. '
               : 'Lần này bạn gần như không chậm đi, điều khá hiếm. Với hầu hết mọi người, lượt lệch màu chậm hơn rõ rệt. '}
-          Đọc là việc bạn đã luyện hàng chục nghìn giờ nên nó tự chạy, kể cả khi bạn không muốn. Nghĩa của chữ ập đến
-          trước, và não phải mất thêm thời gian để gạt nó đi rồi mới gọi được tên màu.
+          Đọc là việc bạn đã luyện suốt nhiều năm nên nó tự chạy, kể cả khi bạn không muốn. Một cách giải thích là nghĩa
+          của chữ chen vào, nên não cần thêm thời gian để gọi đúng tên màu.
         </p>
       </div>
       <p className="note">

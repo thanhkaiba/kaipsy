@@ -184,7 +184,7 @@ export function DigitSpan({ onDone }: ExperimentProps) {
         </div>
         <div className="bar-row tone-green">
           <header>
-            <span>Phần lớn người trưởng thành</span>
+            <span>Ước lượng thường gặp ở người lớn</span>
             <b>5 đến 9</b>
           </header>
           <div className="bar">

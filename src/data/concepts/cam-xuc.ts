@@ -9,7 +9,7 @@ export const camXuc: Concept[] = [
     tagline: 'Nói được thành lời mình đang cảm thấy gì thì cảm xúc ấy dịu đi một chút.',
     hook: 'Sau cuộc họp, bạn thấy người bứt rứt, chẳng làm được việc gì. Bạn bè hỏi thì bạn chỉ nói "chán quá". Nhưng "chán" ở đây là tức giận, tủi thân hay lo bị đánh giá? Liệu gọi đúng tên có làm bạn thấy khác đi không?',
     explain: [
-      'Gọi tên cảm xúc là dùng một từ cụ thể để mô tả điều mình đang cảm thấy, ví dụ "mình đang thất vọng" thay vì "mình thấy tệ". Việc nhỏ này kéo phần não lo suy nghĩ và ngôn ngữ vào cuộc, còn phản ứng báo động của cảm xúc thì hạ bớt.',
+      'Gọi tên cảm xúc là dùng một từ cụ thể cho điều mình đang cảm thấy. Ví dụ, nói "mình đang thất vọng" thay vì "mình thấy tệ". Việc nhỏ này kéo phần não lo suy nghĩ và ngôn ngữ vào cuộc, còn phản ứng báo động của cảm xúc thì hạ bớt.',
       'Bạn không cần phân tích hay sửa chữa gì cả. Chỉ cần nhận ra và nói đúng tên. Từ càng cụ thể càng tốt: "bực", "ghen tị", "hụt hẫng", "ngại" là những trạng thái rất khác nhau và cần những cách chăm sóc khác nhau.',
     ],
     analogy: 'Giống như bật đèn trong căn phòng tối: đồ đạc vẫn ở đó, nhưng bạn thôi vấp vào chúng vì đã thấy rõ chúng là gì.',
@@ -21,8 +21,8 @@ export const camXuc: Concept[] = [
     ],
     study: {
       title: 'Lieberman và cộng sự, 2007',
-      text: 'Người tham gia nằm trong máy chụp cộng hưởng từ và xem ảnh những gương mặt giận dữ, sợ hãi. Khi họ chọn một từ để gọi tên cảm xúc trên gương mặt, hạch hạnh nhân (vùng não phản ứng mạnh với mối đe dọa) hoạt động yếu hơn so với khi họ chỉ ghép ảnh với ảnh hoặc gọi tên giới tính của người trong ảnh.',
-      caveat: 'Nghiên cứu đo phản ứng với ảnh trong phòng thí nghiệm, trên một nhóm nhỏ. Ngoài đời, gọi tên giúp cảm xúc dịu bớt chứ không xóa được nó, và hiệu quả khác nhau ở mỗi người.',
+      text: 'Người tham gia nằm trong máy chụp cộng hưởng từ và xem ảnh những gương mặt giận dữ, sợ hãi. Các nhà nghiên cứu theo dõi hạch hạnh nhân, vùng não phản ứng mạnh với mối đe dọa. Vùng này hoạt động yếu hơn khi người tham gia chọn từ gọi tên cảm xúc trên gương mặt. Chỉ ghép ảnh với ảnh hay gọi tên giới tính thì không có tác dụng như vậy.',
+      caveat: 'Nghiên cứu đo phản ứng với ảnh trong phòng thí nghiệm, trên một nhóm nhỏ. Ngoài đời, hiệu quả khác nhau ở mỗi người. Một số nghiên cứu thấy gọi tên không giúp, thậm chí làm khó chịu hơn. Nếu càng gọi tên càng nặng lòng, hãy dừng lại và làm việc khác.',
     },
     apply: [
       'Khi thấy khó chịu, dừng vài giây và hoàn thành câu: "Lúc này mình đang cảm thấy...".',
@@ -43,7 +43,7 @@ export const camXuc: Concept[] = [
         'Lướt điện thoại một lúc cho quên đi',
       ],
       answer: 2,
-      why: 'Gọi tên là nhận ra và nói rõ cảm xúc đang có, không phủ nhận, không né tránh. Chỉ riêng việc này đã giúp cảm xúc bớt dữ dội để bạn nghĩ tiếp nên làm gì.',
+      why: 'Gọi tên là nhận ra và nói rõ cảm xúc đang có, không phủ nhận, không né tránh. Chỉ riêng việc này có thể giúp cảm xúc bớt dữ dội để bạn nghĩ tiếp nên làm gì.',
     },
   },
   {
@@ -67,7 +67,7 @@ export const camXuc: Concept[] = [
     study: {
       title: 'James Gross, 1998',
       text: 'Người tham gia xem một đoạn phim gây ghê sợ. Một nhóm được dặn nhìn nó bằng con mắt khách quan, như người làm chuyên môn đang quan sát. Nhóm khác được dặn giấu cảm xúc, không để lộ ra mặt. Nhóm đổi cách nhìn thấy bớt ghê sợ thật sự. Nhóm kìm nén chỉ bớt biểu hiện ra ngoài, cảm giác bên trong vẫn nguyên và cơ thể có dấu hiệu căng thẳng nhiều hơn.',
-      caveat: 'Đánh giá lại hợp nhất với chuyện ta không thay đổi được hoặc đang hiểu quá tiêu cực. Với tình huống có thể sửa, hoặc khi bạn đang bị đối xử tệ, hành động để thay đổi tình huống thường quan trọng hơn là đổi cách nhìn.',
+      caveat: 'Đánh giá lại hợp nhất với chuyện ta không thay đổi được hoặc đang hiểu quá tiêu cực. Nếu tình huống có thể sửa, hoặc bạn đang bị đối xử tệ, hãy ưu tiên hành động để thay đổi tình huống.',
     },
     apply: [
       'Khi một ý nghĩ làm bạn khổ sở, hỏi: "Còn cách giải thích nào khác cũng hợp lý không?".',
@@ -90,6 +90,7 @@ export const camXuc: Concept[] = [
       answer: 0,
       why: 'Đánh giá lại là tìm một cách hiểu khác mà mình tin được về cùng tình huống. Cắn răng chịu là kìm nén, còn tự nhủ "mình không bực" là phủ nhận cảm xúc.',
     },
+    lab: 'hai-cach-nghi',
   },
   {
     id: 'meo-mo-nhan-thuc',
@@ -99,7 +100,7 @@ export const camXuc: Concept[] = [
     tagline: 'Lúc buồn hay lo, suy nghĩ thường lệch theo vài kiểu quen thuộc mà ta nhận diện được.',
     hook: 'Bạn gửi báo cáo, sếp chỉ trả lời đúng một chữ "Ok". Trong đầu bạn bật lên: "Sếp không hài lòng rồi. Mình làm dở quá. Kiểu này sớm muộn cũng bị cho nghỉ". Từ một chữ "Ok" tới chuyện mất việc, suy nghĩ của bạn đã đi đường nào?',
     explain: [
-      'Méo mó nhận thức là những kiểu suy nghĩ tự động khiến ta nhìn sự việc tệ hơn thực tế. Vài kiểu hay gặp: thảm họa hóa (nghĩ ngay tới kết cục xấu nhất), trắng đen (không hoàn hảo thì coi như thất bại), và đọc suy nghĩ (đinh ninh mình biết người khác đang nghĩ xấu về mình).',
+      'Méo mó nhận thức là những kiểu suy nghĩ tự động khiến ta nhìn sự việc tệ hơn thực tế. Có ba kiểu hay gặp. Thảm họa hóa là nghĩ ngay tới kết cục xấu nhất. Trắng đen là không hoàn hảo thì coi như thất bại. Đọc suy nghĩ là đinh ninh mình biết người khác đang nghĩ gì.',
       'Ai cũng có những ý nghĩ như vậy, nhất là lúc mệt, lo hay buồn. Chúng đến nhanh và nghe rất giống sự thật. Khi gọi được tên kiểu lệch, bạn có một khoảng lùi để hỏi lại: bằng chứng cho ý nghĩ này là gì, và có bằng chứng nào ngược lại không?',
     ],
     analogy: 'Giống như đeo một cặp kính bị xước: bạn nhìn đâu cũng thấy vết xước, và dễ tưởng vết xước nằm trên mọi vật.',
@@ -111,7 +112,7 @@ export const camXuc: Concept[] = [
     ],
     study: {
       title: 'Aaron Beck, thập niên 1960',
-      text: 'Khi làm việc với những người trầm cảm, bác sĩ tâm thần Aaron Beck nhận thấy họ có những dòng ý nghĩ tiêu cực tự động về bản thân, thế giới và tương lai, lặp lại theo vài khuôn mẫu. Từ đó ông xây dựng liệu pháp nhận thức, nền móng của liệu pháp nhận thức hành vi (CBT), ngày nay là một trong những liệu pháp tâm lý được nghiên cứu nhiều nhất.',
+      text: 'Aaron Beck là bác sĩ tâm thần làm việc với những người trầm cảm. Ông nhận thấy họ có những ý nghĩ tiêu cực tự bật ra về bản thân, thế giới và tương lai. Các ý nghĩ ấy lặp lại theo vài khuôn mẫu. Từ đó ông xây dựng liệu pháp nhận thức, nền móng của liệu pháp nhận thức hành vi (CBT). Đây là một trong những liệu pháp tâm lý được nghiên cứu nhiều nhất ngày nay.',
       caveat: 'Nhận diện kiểu suy nghĩ lệch là một kỹ năng tự chăm sóc, không thay thế được trị liệu. Nếu những ý nghĩ nặng nề kéo dài và ảnh hưởng tới sinh hoạt, hãy tìm gặp chuyên gia tâm lý hoặc bác sĩ.',
     },
     apply: [
@@ -122,7 +123,7 @@ export const camXuc: Concept[] = [
     scenarios: [
       'Làm sai một câu trong bài kiểm tra, Nam nghĩ ngay: "Thế là hỏng cả bài, mình đúng là đồ bỏ đi", dù các câu còn lại cậu đều làm được.',
       'Người yêu trả lời tin nhắn chậm một tiếng, Ngọc đã hình dung ra cảnh chia tay, rồi cảnh mình cô đơn cả đời. Thật ra anh ấy đang họp.',
-      'Được mười lời khen và một lời góp ý, Duy về nhà chỉ nghĩ tới lời góp ý, rồi kết luận "mình chẳng làm được gì ra hồn".',
+      'Được mười lời khen và một lời góp ý, Duy về nhà chỉ nghĩ tới lời góp ý. Cậu kết luận: "Mình chẳng làm được gì ra hồn".',
     ],
     quiz: {
       q: 'Bạn thân đi ngang qua mà không chào, bạn nghĩ "chắc nó ghét mình rồi". Đây là kiểu méo mó nào?',
@@ -139,7 +140,7 @@ export const camXuc: Concept[] = [
     tagline: 'Niềm vui từ thứ mới có được sẽ nhạt dần khi ta quen với nó.',
     hook: 'Ngày đầu cầm chiếc điện thoại mới, bạn nâng niu từng chút, mở ra ngắm suốt. Ba tháng sau nó chỉ còn là "cái điện thoại", và bạn bắt đầu để ý mẫu sắp ra mắt. Niềm vui ngày đầu đi đâu mất rồi?',
     explain: [
-      'Con người quen rất nhanh với hoàn cảnh mới, cả tốt lẫn xấu. Lương tăng, nhà mới, xe mới làm ta vui lên một thời gian, rồi chúng trở thành chuyện bình thường và mức hài lòng trôi dần về gần chỗ cũ. Hiện tượng này gọi là thích nghi khoái lạc.',
+      'Con người quen rất nhanh với hoàn cảnh mới, cả tốt lẫn xấu. Lương tăng, nhà mới, xe mới làm ta vui lên một thời gian. Rồi chúng thành chuyện bình thường, và mức hài lòng trôi dần về gần chỗ cũ. Hiện tượng này gọi là thích nghi khoái lạc.',
       'Nó có mặt tốt: nhờ biết thích nghi mà ta gượng dậy được sau nhiều mất mát. Mặt trái là nếu chỉ trông vào việc "có thêm" để hạnh phúc, ta sẽ phải chạy mãi. Những niềm vui đa dạng, có người cùng chia sẻ và được ta chú tâm tận hưởng thường nhạt chậm hơn.',
     ],
     analogy: 'Giống như bước vào lò bánh mì mới ra mẻ: phút đầu thơm nức mũi, vài phút sau bạn chẳng còn ngửi thấy gì dù mùi thơm vẫn ở đó.',
@@ -151,8 +152,8 @@ export const camXuc: Concept[] = [
     ],
     study: {
       title: 'Brickman, Coates & Janoff-Bulman, 1978',
-      text: 'Các nhà nghiên cứu phỏng vấn 22 người trúng xổ số lớn, 22 người bình thường và 29 người bị liệt sau tai nạn. Người trúng số không hạnh phúc hơn nhóm bình thường một cách rõ rệt, và họ thấy những niềm vui nhỏ hằng ngày kém thú vị hơn. Nhóm bị liệt kém hạnh phúc hơn nhóm bình thường, nhưng không nhiều như người ta vẫn tưởng.',
-      caveat: 'Mẫu nghiên cứu rất nhỏ và chỉ hỏi một lần. Một nghiên cứu lớn trên người chơi xổ số ở Thụy Điển (Lindqvist và cộng sự, 2020) thấy người trúng giải lớn hài lòng với cuộc sống hơn và giữ được mức đó hơn mười năm, dù cảm giác vui buồn hằng ngày thay đổi ít hơn nhiều. Các nghiên cứu theo dõi dài hạn (Lucas, 2007) cũng cho thấy sự thích nghi thường không trọn vẹn: sau thất nghiệp kéo dài hay khuyết tật nặng, nhiều người không trở lại hẳn mức hài lòng trước đó.',
+      text: 'Các nhà nghiên cứu phỏng vấn 22 người trúng xổ số lớn, 22 người bình thường và 29 người bị liệt sau tai nạn. Người trúng số không hạnh phúc hơn nhóm bình thường một cách rõ rệt. Họ còn thấy những niềm vui nhỏ hằng ngày kém thú vị hơn. Nhóm bị liệt kém hạnh phúc hơn nhóm bình thường, nhưng không nhiều như người ta vẫn tưởng.',
+      caveat: 'Mẫu nghiên cứu rất nhỏ và chỉ hỏi một lần. Một nghiên cứu lớn ở Thụy Điển (Lindqvist và cộng sự, 2020) cho kết quả khác: người trúng giải lớn hài lòng với cuộc sống hơn suốt hơn mười năm. Cảm giác vui buồn hằng ngày của họ thì thay đổi ít hơn nhiều. Sự thích nghi cũng thường không trọn vẹn (Lucas, 2007). Sau thất nghiệp kéo dài hay khuyết tật nặng, nhiều người không trở lại hẳn mức hài lòng trước đó.',
     },
     apply: [
       'Thay vì dồn tiền cho một món lớn, thử chia thành nhiều niềm vui nhỏ rải đều.',
@@ -173,7 +174,7 @@ export const camXuc: Concept[] = [
         'Mua đúng món mà bạn bè đều đang có',
       ],
       answer: 1,
-      why: 'Trải nghiệm đa dạng, rải ra theo thời gian và có người cùng chia sẻ khiến ta khó "quen" hơn một món đồ ngày nào cũng thấy.',
+      why: 'Trải nghiệm đa dạng, rải ra theo thời gian và có người cùng chia sẻ thì khó "quen" hơn. Món đồ ngày nào cũng thấy thì nhanh quen.',
     },
   },
   {
@@ -184,7 +185,7 @@ export const camXuc: Concept[] = [
     tagline: 'Một chút hồi hộp giúp ta làm tốt hơn, quá nhiều thì làm ta rối.',
     hook: 'Còn hai tuần nữa mới thi, bạn mở sách ra rồi lại gấp vào. Đêm trước ngày thi, bạn học như bay. Nhưng vào phòng thi, có người run tới mức quên sạch những gì đã thuộc. Vậy áp lực là bạn hay thù?',
     explain: [
-      'Mức căng thẳng, hay độ "tỉnh" của cơ thể và đầu óc, liên quan tới hiệu suất theo hình chữ U ngược. Quá thấp thì ta uể oải, thiếu tập trung. Tăng dần lên thì ta tỉnh táo và làm tốt hơn. Vượt quá một ngưỡng nào đó thì ta rối, hay sai và dễ "đứng hình".',
+      'Theo một mô hình phổ biến, mức căng thẳng liên quan tới hiệu suất theo hình chữ U ngược. Quá thấp thì ta uể oải, thiếu tập trung. Tăng dần lên thì ta tỉnh táo và làm tốt hơn. Vượt quá một ngưỡng nào đó thì ta rối, hay sai và dễ "đứng hình".',
       'Ngưỡng tốt nhất tùy vào việc. Việc đơn giản, quen tay chịu được áp lực cao. Việc khó, mới, cần suy nghĩ tinh tế thì cần đầu óc bình tĩnh hơn. Ngưỡng này cũng khác nhau ở mỗi người.',
     ],
     analogy: 'Giống như lên dây đàn: chùng quá thì đàn không kêu, căng quá thì đứt dây, tiếng hay nằm ở khoảng giữa.',
@@ -218,7 +219,7 @@ export const camXuc: Concept[] = [
         'Rửa chồng bát đĩa sau bữa cơm của cả nhà',
       ],
       answer: 2,
-      why: 'Việc khó và cần suy nghĩ tinh tế đạt hiệu suất cao nhất ở mức căng thẳng thấp hơn so với việc đơn giản, quen tay.',
+      why: 'Việc khó, cần suy nghĩ kỹ thường làm tốt nhất khi căng thẳng ở mức thấp hơn. Việc đơn giản, quen tay thì chịu được áp lực cao hơn.',
     },
   },
   {
@@ -229,8 +230,8 @@ export const camXuc: Concept[] = [
     tagline: 'Đối xử với chính mình lúc vấp ngã như cách bạn đối xử với một người bạn thân.',
     hook: 'Bạn thân của bạn làm hỏng một việc quan trọng và đang rất buồn. Bạn sẽ nói gì với họ? Giờ nhớ lại lần gần nhất chính bạn làm hỏng việc. Bạn đã nói gì với mình? Hai câu đó có giống nhau không?',
     explain: [
-      'Tự trắc ẩn là thái độ ấm áp, thấu hiểu với chính mình khi thất bại hay đau khổ. Theo nhà tâm lý học Kristin Neff, nó gồm ba phần: tử tế với bản thân thay vì trách mắng nặng lời, nhớ rằng ai cũng có lúc sai và khổ chứ không riêng gì mình, và nhìn nhận nỗi đau một cách tỉnh táo, không lờ đi mà cũng không chìm vào nó.',
-      'Nhiều người sợ rằng nhẹ nhàng với mình thì sẽ sinh lười. Một số nghiên cứu lại gợi ý hướng ngược lại: người biết tự trắc ẩn thường dám nhìn thẳng vào lỗi của mình và thử lại, vì họ không phải tốn sức chống đỡ cảm giác xấu hổ.',
+      'Tự trắc ẩn là thái độ ấm áp, thấu hiểu với chính mình khi thất bại hay đau khổ. Theo nhà tâm lý học Kristin Neff, nó gồm ba phần. Một là tử tế với bản thân thay vì trách mắng nặng lời. Hai là nhớ rằng ai cũng có lúc sai và khổ. Ba là nhìn nhận nỗi đau một cách tỉnh táo, không lờ đi mà cũng không chìm vào nó.',
+      'Nhiều người sợ rằng nhẹ nhàng với mình thì sẽ sinh lười. Một số nghiên cứu lại gợi ý hướng ngược lại: người biết tự trắc ẩn thường dám nhìn thẳng vào lỗi của mình và thử lại.',
     ],
     analogy: 'Giống một huấn luyện viên tốt: thấy học trò ngã thì đỡ dậy, chỉ ra chỗ sai rồi động viên tập tiếp, không đứng đó quát cho học trò sợ.',
     illus: 'Cùng một lần vấp ngã: lời tự trách làm ta chùn lại, lời tử tế giúp ta nhìn lỗi và thử lại.',
@@ -241,17 +242,17 @@ export const camXuc: Concept[] = [
     ],
     study: {
       title: 'Kristin Neff, 2003',
-      text: 'Neff đưa ra định nghĩa ba thành phần và xây dựng thang đo tự trắc ẩn. Trong khảo sát trên sinh viên, những người có điểm tự trắc ẩn cao hơn cho biết họ ít lo âu, ít trầm buồn hơn và hài lòng với cuộc sống hơn.',
-      caveat: 'Phần lớn bằng chứng là tương quan và dựa trên bảng hỏi tự trả lời, nên chưa thể nói chắc tự trắc ẩn là nguyên nhân. Một số thử nghiệm luyện tập cho kết quả khả quan, nhưng vẫn cần thêm nghiên cứu chặt chẽ.',
+      text: 'Neff đưa ra định nghĩa ba thành phần và xây dựng thang đo tự trắc ẩn. Bà khảo sát sinh viên và so sánh điểm số. Những người tự trắc ẩn nhiều hơn cho biết họ ít lo âu, ít trầm buồn và hài lòng với cuộc sống hơn.',
+      caveat: 'Phần lớn bằng chứng là tương quan và dựa trên bảng hỏi. Vì vậy chưa thể nói chắc tự trắc ẩn là nguyên nhân. Một số thử nghiệm luyện tập cho kết quả khả quan, nhưng vẫn cần thêm nghiên cứu chặt chẽ.',
     },
     apply: [
-      'Khi tự trách, hỏi: "Nếu bạn thân mình ở trong hoàn cảnh này, mình sẽ nói gì với bạn ấy?" rồi nói câu đó với chính mình.',
+      'Khi tự trách, hỏi: "Nếu bạn thân gặp chuyện này, mình sẽ nói gì?". Rồi nói câu đó với chính mình.',
       'Tự nhắc: "Ai cũng có lúc như thế này, không riêng gì mình".',
       'Viết cho mình một lá thư ngắn bằng giọng của một người thương mình.',
     ],
     scenarios: [
-      'Làm hỏng một dự án nhỏ, Vy định mắng mình "đồ vô dụng" rồi dừng lại, đặt tay lên ngực và nói thầm như nói với một người bạn: "Không sao đâu. Ai mới làm cũng có lúc sai thôi, mai mình sửa".',
-      'Nộp hồ sơ trễ hạn, Thành thấy tệ. Anh tự hỏi "nếu em mình bị thế này, mình sẽ nói gì với nó?", rồi nói đúng câu ấy với bản thân và ngồi tìm đợt nộp kế tiếp.',
+      'Làm hỏng một dự án nhỏ, Vy định mắng mình "đồ vô dụng" rồi dừng lại. Cô đặt tay lên ngực và nói thầm như nói với một người bạn: "Không sao đâu. Ai mới làm cũng có lúc sai thôi, mai mình sửa".',
+      'Nộp hồ sơ trễ hạn, Thành thấy tệ. Anh tự hỏi: "Nếu em mình bị thế này, mình sẽ nói gì với nó?". Anh nói đúng câu ấy với bản thân rồi ngồi tìm đợt nộp kế tiếp.',
       'Mới sinh con, chị Thảo quên mất lịch khám của bé. Chị không mắng mình mà tự nhủ "làm mẹ lần đầu ai cũng có lúc rối, mình mệt thật rồi", rồi gọi điện đặt lại lịch.',
     ],
     quiz: {

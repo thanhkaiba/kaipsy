@@ -10,7 +10,7 @@ export function Labs() {
       <header className="page-head">
         <h1>Thí nghiệm</h1>
         <p className="lede">
-          Sáu thí nghiệm kinh điển, lần này bạn là người tham gia. Làm trước, đọc lời giải thích sau.
+          Chín thí nghiệm ngắn, phần lớn phỏng theo các nghiên cứu kinh điển, và bạn là người tham gia. Làm trước, đọc lời giải thích sau.
         </p>
       </header>
       <div className="lab-grid">

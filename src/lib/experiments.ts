@@ -101,3 +101,80 @@ export function byThirds(hits: readonly boolean[]): [number, number, number] {
   const count = (from: number, to: number) => hits.slice(from, to).filter(Boolean).length;
   return [count(0, size), count(size, hits.length - size), count(hits.length - size, hits.length)];
 }
+
+// --- Bao nhiêu chấm ----------------------------------------------------------
+
+export interface Dot {
+  x: number;
+  y: number;
+}
+
+/** Rải các chấm trong khung w × h sao cho không chấm nào chồng lên nhau. */
+export function scatterDots(count: number, w: number, h: number, gap: number, rng: Rng = Math.random): Dot[] {
+  const dots: Dot[] = [];
+  for (let tries = 0; dots.length < count && tries < count * 400; tries++) {
+    const d = { x: gap + rng() * (w - 2 * gap), y: gap + rng() * (h - 2 * gap) };
+    if (dots.every((o) => Math.hypot(o.x - d.x, o.y - d.y) >= gap)) dots.push(d);
+  }
+  return dots;
+}
+
+/**
+ * Năm con số gọi là "người khác đoán", thật ra do máy bịa ra quanh một mức lệch hẳn so với lần đoán đầu của người học:
+ * cao hơn khoảng một nửa hoặc thấp hơn khoảng một phần ba.
+ */
+export function crowdGuesses(first: number, direction: 'up' | 'down', rng: Rng = Math.random): number[] {
+  // Đoán quá nhỏ thì không còn chỗ để kéo xuống.
+  const up = direction === 'up' || first < 20;
+  const target = up ? Math.max(first * 1.5, first + 10) : first * 0.65;
+  return shuffle([-0.08, -0.04, 0, 0.04, 0.08], rng).map((j) => Math.round(target * (1 + j + (rng() - 0.5) * 0.02)));
+}
+
+export function average(values: readonly number[]): number {
+  return values.reduce((a, b) => a + b, 0) / values.length;
+}
+
+/** Phần quãng đường đã dịch về phía nhóm: 0 là giữ nguyên ý mình, 1 là theo hẳn nhóm. */
+export function pullToCrowd(first: number, crowd: readonly number[], final: number): number {
+  const distance = average(crowd) - first;
+  return distance === 0 ? 0 : Math.min(1, Math.max(0, (final - first) / distance));
+}
+
+// --- Hai cách nghĩ -------------------------------------------------------------
+
+export interface FeelingAnswer {
+  /** true = đổi cách nghĩ, false = chỉ đọc lại. */
+  rethink: boolean;
+  before: number;
+  after: number;
+}
+
+export interface FeelingSummary {
+  before: number;
+  after: number;
+  /** Mức bực giảm đi trung bình. Số âm là bực thêm. */
+  drop: number;
+}
+
+export function summarizeFeelings(answers: readonly FeelingAnswer[], rethink: boolean): FeelingSummary {
+  const rows = answers.filter((a) => a.rethink === rethink);
+  const before = average(rows.map((a) => a.before));
+  const after = average(rows.map((a) => a.after));
+  return { before, after, drop: before - after };
+}
+
+// --- Hai chiếc máy ---------------------------------------------------------------
+
+/** Mỗi máy nhả đúng chừng này xu rồi hết hẳn, để hai máy chỉ khác nhau ở nhịp trả. */
+export const MACHINE_COINS = 6;
+
+/** Những lần bấm có xu (đếm từ 1) của máy trả đều đặn: lần nào cũng có. */
+export function steadyPayouts(): number[] {
+  return Array.from({ length: MACHINE_COINS }, (_, i) => i + 1);
+}
+
+/** Những lần bấm có xu của máy trả thất thường: trung bình 3 lần bấm được một xu, cách nhau 1 đến 5 lần. */
+export function erraticPayouts(rng: Rng = Math.random): number[] {
+  let press = 0;
+  return shuffle([1, 2, 2, 3, 5, 5], rng).map((gap) => (press += gap));
+}

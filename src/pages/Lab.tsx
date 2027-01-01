@@ -11,6 +11,9 @@ import { MullerLyer } from '../experiments/MullerLyer';
 import { Wason } from '../experiments/Wason';
 import { Framing } from '../experiments/Framing';
 import { WordList } from '../experiments/WordList';
+import { DotCrowd } from '../experiments/DotCrowd';
+import { Rethink } from '../experiments/Rethink';
+import { TwoMachines } from '../experiments/TwoMachines';
 
 export interface ExperimentProps {
   /** Gọi một lần khi người học làm xong và kết quả đã hiện ra. */
@@ -24,6 +27,9 @@ const experiments: Record<LabId, ComponentType<ExperimentProps>> = {
   wason: Wason,
   'khung-trinh-bay': Framing,
   'danh-sach-tu': WordList,
+  'bao-nhieu-cham': DotCrowd,
+  'hai-cach-nghi': Rethink,
+  'hai-chiec-may': TwoMachines,
 };
 
 export function Lab({ id }: { id: string }) {

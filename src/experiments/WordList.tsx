@@ -120,9 +120,10 @@ export function WordList({ onDone }: ExperimentProps) {
         <p>
           {curve
             ? 'Bạn nhớ phần đầu và phần cuối tốt hơn phần giữa, đúng như mẫu hình kinh điển. '
-            : 'Khi gộp kết quả của nhiều người, phần đầu và phần cuối danh sách luôn được nhớ tốt hơn phần giữa. Một lần làm của một người thì có thể lệch khỏi mẫu hình đó. '}
-          Những từ đầu tiên có nhiều thời gian được nhẩm lại nên kịp đi vào trí nhớ dài hạn. Những từ cuối cùng thì vẫn
-          còn nằm trong trí nhớ ngắn hạn lúc bạn bắt đầu gõ. Các từ ở giữa không có lợi thế nào.
+            : 'Khi gộp kết quả của nhiều người, phần đầu và phần cuối danh sách thường được nhớ tốt hơn phần giữa. Một lần làm của một người thì có thể lệch khỏi mẫu hình đó. '}
+          Những từ đầu tiên có nhiều thời gian được nhẩm lại nên kịp đi vào trí nhớ dài hạn. Những từ cuối cùng có lẽ
+          vẫn còn nằm trong trí nhớ ngắn hạn lúc bạn bắt đầu gõ, dù cách giải thích này còn được tranh luận. Các từ ở
+          giữa không có lợi thế nào.
         </p>
       </div>
       <p>

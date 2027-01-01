@@ -77,17 +77,18 @@ export function Wason({ onDone }: ExperimentProps) {
           <span className="label">Điều gì vừa xảy ra</span>
           <p>
             Hai câu đố có cùng một cấu trúc logic và cùng một đáp án: lật lá thứ nhất và lá thứ tư. Vậy mà câu đầu khó
-            hơn hẳn. Ở câu chữ và số, lựa chọn phổ biến nhất là E và 4, hoặc chỉ riêng E, tức là đi tìm những lá có thể xác nhận quy tắc. Muốn kiểm tra
-            một quy tắc thì phải tìm trường hợp có thể bác bỏ nó.
+            hơn hẳn. Ở câu chữ và số, lựa chọn phổ biến nhất là E và 4, hoặc chỉ riêng
+            E. Có thể người ta tìm những lá xác nhận quy tắc. Cũng có thể họ chỉ chọn lá được nhắc tới trong câu. Muốn
+            kiểm tra một quy tắc thì phải tìm trường hợp có thể bác bỏ nó.
           </p>
         </div>
         <p>
           Khi câu đố khoác lên một tình huống quen thuộc về luật lệ và người vi phạm, ta lập tức biết phải soi vào ai.
-          Con người suy luận giỏi hơn nhiều khi vấn đề gắn với đời sống so với khi nó trừu tượng.
+          Ta thường suy luận tốt hơn với những luật lệ quen thuộc. Chỉ thêm bối cảnh đời thường thôi thì chưa chắc đủ.
         </p>
         <p className="note">
-          Câu đố do Peter Wason đưa ra năm 1966. Phiên bản quán nước là của Griggs và Cox, 1982, trong đó 29 trên 40
-          sinh viên trả lời đúng.
+          Câu đố do Peter Wason đưa ra năm 1966. Phiên bản quán nước phỏng theo Griggs và Cox, 1982, trong đó khoảng
+          73% sinh viên trả lời đúng.
         </p>
       </div>
     );

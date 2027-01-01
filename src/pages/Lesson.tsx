@@ -100,8 +100,8 @@ export function Lesson({ id }: { id: string }) {
           <div className="callout">
             <span className="label">{wait === 1 ? 'Hẹn gặp lại ngày mai' : `Hẹn gặp lại sau ${wait} ngày`}</span>
             <p>
-              Bài này nằm trong danh sách ôn tập. Kaipsy sẽ hỏi lại bạn sau {wait} ngày, rồi thưa dần, vì nhớ lại đúng
-              lúc sắp quên là cách giữ kiến thức lâu nhất.
+              Bài này nằm trong danh sách ôn tập. Kaipsy sẽ hỏi lại bạn sau {wait} ngày, rồi thưa dần. Nhớ lại sau
+              một khoảng nghỉ giúp giữ kiến thức lâu hơn học dồn.
             </p>
           </div>
         )}

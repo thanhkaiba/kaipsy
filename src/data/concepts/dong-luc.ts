@@ -10,7 +10,7 @@ export const dongLuc: Concept[] = [
     hook: 'Con bạn mê vẽ, ngày nào cũng tự ngồi tô màu. Bạn muốn khuyến khích nên hứa mỗi bức tranh thưởng 10.000đ. Vài tuần sau bạn ngừng thưởng, và bé cũng ngừng vẽ. Chuyện gì đã xảy ra với niềm vui ban đầu?',
     explain: [
       'Động lực bên trong là khi bạn làm một việc vì bản thân việc đó thú vị hoặc có ý nghĩa. Động lực bên ngoài là khi bạn làm để nhận thưởng, lấy điểm hay tránh bị phạt. Cả hai đều đẩy ta hành động, nhưng động lực bên trong thường bền hơn và đi kèm cảm giác dễ chịu hơn.',
-      'Theo thuyết tự quyết của Deci và Ryan, động lực bên trong lớn lên khi ba nhu cầu được đáp ứng: được tự chọn (tự chủ), thấy mình làm được (năng lực) và thấy mình gắn bó với người khác (kết nối). Phần thưởng mang tính kiểm soát kiểu "làm đi rồi cho" dễ khiến ta nghĩ mình làm vì thưởng, và niềm thích ban đầu nhạt dần.',
+      'Theo thuyết tự quyết của Deci và Ryan, động lực bên trong lớn lên khi ba nhu cầu được đáp ứng: được tự chọn (tự chủ), thấy mình làm được (năng lực) và thấy mình gắn bó với người khác (kết nối). Phần thưởng mang tính kiểm soát kiểu "làm đi rồi cho" dễ khiến ta nghĩ mình làm vì thưởng. Niềm thích ban đầu có thể nhạt dần.',
     ],
     analogy: 'Giống cái cây đang tự lớn. Cho nó đất tốt, nước và nắng thì nó lớn tiếp. Nắm ngọn kéo lên cho mau cao thì nó bật gốc.',
     illus: 'Hai nhóm bé thích vẽ như nhau. Sau khi được hứa giấy khen, nhóm bên phải tự vẽ chỉ còn một nửa.',
@@ -21,13 +21,13 @@ export const dongLuc: Concept[] = [
     ],
     study: {
       title: 'Lepper, Greene & Nisbett, 1973',
-      text: 'Các nhà nghiên cứu chọn những bé mẫu giáo vốn thích vẽ bằng bút dạ rồi chia ba nhóm: một nhóm được hứa trước sẽ có giấy khen nếu vẽ, một nhóm được tặng giấy khen bất ngờ sau khi vẽ, một nhóm không được gì. Một đến hai tuần sau, trong giờ chơi tự do, nhóm được hứa thưởng chỉ dành cho việc vẽ khoảng một nửa thời gian so với hai nhóm kia.',
-      caveat: 'Phần thưởng bất ngờ và lời khen chân thành, cụ thể không gây tác hại như vậy. Với những việc vốn nhàm chán, phần thưởng vẫn có ích để giúp ta bắt đầu.',
+      text: 'Các nhà nghiên cứu chọn những bé mẫu giáo vốn thích vẽ bằng bút dạ rồi chia ba nhóm. Nhóm một được hứa trước sẽ có giấy khen nếu vẽ. Nhóm hai được tặng giấy khen bất ngờ sau khi vẽ. Nhóm ba không được gì. Một đến hai tuần sau, các bé được chơi tự do. Nhóm được hứa thưởng chỉ dành cho việc vẽ khoảng một nửa thời gian so với hai nhóm kia.',
+      caveat: 'Các nhà nghiên cứu vẫn tranh luận tác hại này lớn và phổ biến đến đâu. Phần thưởng bất ngờ thì không gây tác hại như vậy. Với những việc vốn nhàm chán, phần thưởng vẫn có ích để giúp ta bắt đầu.',
     },
     apply: [
       'Muốn con hay đồng nghiệp gắn bó với một việc, hãy cho họ được chọn: chọn cách làm, chọn thứ tự, chọn đề tài.',
       'Khen sự cố gắng và tiến bộ cụ thể thay vì treo thưởng kiểu "làm xong thì được".',
-      'Với việc của chính mình, hãy tự hỏi phần nào trong đó mình thấy thú vị hoặc có ý nghĩa, rồi bắt đầu từ phần đó.',
+      'Với việc của chính mình, hãy tìm phần mình thấy thú vị hoặc có ý nghĩa, rồi bắt đầu từ phần đó.',
     ],
     scenarios: [
       'Bé Na vốn thích đọc truyện. Từ khi mẹ trả 10.000đ cho mỗi cuốn đọc xong, Na đọc nhiều hẳn. Đến lúc mẹ thôi trả tiền, Na không còn tự cầm sách lên nữa.',
@@ -66,8 +66,8 @@ export const dongLuc: Concept[] = [
     ],
     study: {
       title: 'Lally và cộng sự, 2010',
-      text: '96 tình nguyện viên chọn một hành vi mới về ăn, uống hoặc vận động, chẳng hạn uống một cốc nước sau bữa sáng, rồi cố làm mỗi ngày trong cùng bối cảnh suốt 12 tuần. Mức độ tự động tăng nhanh lúc đầu rồi chững lại. Trung vị là 66 ngày để gần chạm mức ổn định, nhưng dao động từ 18 đến 254 ngày tùy người và tùy việc. Lỡ một ngày không làm hỏng tiến trình.',
-      caveat: 'Con số "21 ngày" hay được nhắc không đến từ nghiên cứu này. Mẫu nghiên cứu nhỏ, và mốc 254 ngày là ước tính ngoại suy vì thời gian theo dõi chỉ có 12 tuần.',
+      text: '96 tình nguyện viên chọn một hành vi mới, chẳng hạn uống một cốc nước sau bữa sáng. Họ cố làm mỗi ngày trong cùng bối cảnh suốt 12 tuần. Mức độ tự động tăng nhanh lúc đầu rồi chững lại. Ước tính trung vị là 66 ngày để gần chạm mức ổn định, nhưng dao động từ 18 đến 254 ngày tùy người và tùy việc. Lỡ một ngày không làm hỏng tiến trình.',
+      caveat: 'Con số "21 ngày" hay được nhắc không đến từ nghiên cứu này. Các con số chỉ tính trên 39 người có dữ liệu khớp mô hình. Mốc 254 ngày là ước tính ngoại suy, vì thời gian theo dõi chỉ có 12 tuần.',
     },
     apply: [
       'Gắn việc mới vào một việc bạn đã làm mỗi ngày: "pha cà phê xong thì viết ba dòng nhật ký".',
@@ -88,7 +88,7 @@ export const dongLuc: Concept[] = [
         'Việc càng khó thì thói quen hình thành càng nhanh',
       ],
       answer: 0,
-      why: 'Người tham gia cần từ 18 đến 254 ngày, trung vị là 66. Lỡ một ngày không ảnh hưởng đáng kể, và việc càng phức tạp thì thường càng lâu thành nếp.',
+      why: 'Ước tính dao động từ 18 đến 254 ngày, trung vị là 66. Lỡ một ngày không ảnh hưởng đáng kể, và việc càng phức tạp thì thường càng lâu thành nếp.',
     },
   },
   {
@@ -99,7 +99,7 @@ export const dongLuc: Concept[] = [
     tagline: 'Quyết trước "khi nào, ở đâu, làm gì" giúp ý định biến thành hành động.',
     hook: 'Đầu năm bạn tự hứa "năm nay sẽ đọc sách nhiều hơn". Đến tháng Ba, cuốn sách vẫn nằm nguyên trên kệ. Bạn thật lòng muốn đọc cơ mà. Lời hứa ấy thiếu cái gì?',
     explain: [
-      'Mục tiêu kiểu "mình sẽ tập thể dục" chỉ nói bạn muốn gì. Nó không nói bạn sẽ làm lúc nào, ở đâu, nên đến lúc cần làm bạn lại phải nghĩ, phải cân nhắc, và thường là để mai. Kế hoạch "nếu-thì" lấp chỗ trống đó: "Nếu gặp tình huống X thì mình làm Y".',
+      'Mục tiêu kiểu "mình sẽ tập thể dục" chỉ nói bạn muốn gì. Nó không nói bạn sẽ làm lúc nào, ở đâu. Đến lúc cần làm, bạn lại phải cân nhắc, và thường là để mai. Kế hoạch "nếu-thì" lấp chỗ trống đó: "Nếu gặp tình huống X thì mình làm Y".',
       'Khi đã nối sẵn một tình huống cụ thể với một hành động cụ thể, tình huống ấy trở thành lời nhắc. Bạn không phải ra quyết định lúc đang mệt hay đang lười, vì quyết định đã có từ trước. Cách này cũng dùng được để đối phó trở ngại: "Nếu bạn bè rủ đi nhậu hôm có lịch học thì mình hẹn sang cuối tuần".',
     ],
     analogy: 'Giống đặt sẵn chuông báo thức: bạn không cần canh giờ để dậy, chuông reo thì dậy.',
@@ -111,7 +111,7 @@ export const dongLuc: Concept[] = [
     ],
     study: {
       title: 'Gollwitzer, 1999; Gollwitzer & Sheeran, 2006',
-      text: 'Peter Gollwitzer đề xuất khái niệm này và cho thấy những kế hoạch đơn giản dạng "nếu-thì" giúp người ta bắt tay vào việc đúng lúc hơn. Năm 2006, ông và Paschal Sheeran tổng hợp 94 nghiên cứu độc lập, từ tập thể dục, uống thuốc đúng giờ đến nộp bài đúng hạn. Người lập kế hoạch "nếu-thì" đạt mục tiêu tốt hơn rõ rệt, với mức ảnh hưởng từ trung bình đến lớn.',
+      text: 'Peter Gollwitzer đề xuất khái niệm này. Ông cho thấy những kế hoạch đơn giản dạng "nếu-thì" giúp người ta bắt tay vào việc đúng lúc hơn. Năm 2006, ông và Paschal Sheeran tổng hợp 94 phép kiểm định độc lập về nhiều loại mục tiêu. Người lập kế hoạch "nếu-thì" đạt mục tiêu tốt hơn rõ rệt, với mức ảnh hưởng từ trung bình đến lớn.',
       caveat: 'Cách này chỉ giúp khi bạn thật sự muốn đạt mục tiêu đó. Một số tổng hợp về sau trong các lĩnh vực cụ thể như vận động thể chất ghi nhận hiệu quả nhỏ hơn.',
     },
     apply: [
@@ -156,13 +156,13 @@ export const dongLuc: Concept[] = [
     ],
     study: {
       title: 'Sirois & Pychyl, 2013; Wohl, Pychyl & Bennett, 2010',
-      text: 'Sirois và Pychyl lập luận rằng trì hoãn là cách sửa tâm trạng ngắn hạn: ta ưu tiên thấy dễ chịu lúc này và đẩy cái giá cho bản thân trong tương lai. Trước đó, bản tổng hợp lớn của Piers Steel (2007) cũng cho thấy việc càng gây khó chịu và phần thưởng càng xa thì người ta càng dễ hoãn. Trong một nghiên cứu trên sinh viên năm nhất, những bạn tự tha thứ cho mình vì đã trì hoãn ôn bài trước kỳ kiểm tra đầu tiên thì trì hoãn ít hơn ở kỳ kiểm tra kế tiếp.',
-      caveat: 'Phần lớn bằng chứng là tương quan và dựa trên lời tự thuật. Nếu việc trì hoãn kéo dài và ảnh hưởng nặng đến học tập hay công việc, nó có thể đi kèm những khó khăn khác như lo âu, trầm cảm hay ADHD, và đáng để trao đổi với chuyên gia.',
+      text: 'Sirois và Pychyl lập luận rằng trì hoãn là cách sửa tâm trạng ngắn hạn: ta ưu tiên thấy dễ chịu lúc này và đẩy cái giá cho bản thân trong tương lai. Bản tổng hợp của Piers Steel (2007) cũng thấy việc càng khó chịu và phần thưởng càng xa thì người ta càng dễ hoãn. Một nghiên cứu khác theo dõi sinh viên năm nhất qua hai kỳ kiểm tra. Trong số những bạn trì hoãn nhiều ở kỳ đầu, ai tự tha thứ cho mình thì kỳ sau trì hoãn ít hơn.',
+      caveat: 'Phần lớn bằng chứng là tương quan và dựa trên lời tự thuật. Trì hoãn kéo dài và ảnh hưởng nặng đến cuộc sống có thể đi kèm lo âu, trầm cảm hay ADHD. Khi đó, bạn nên trao đổi với chuyên gia.',
     },
     apply: [
       'Thu nhỏ bước đầu tiên đến mức không còn đáng sợ: "mở file và viết một câu". Làm 5 phút rồi mới quyết định có làm tiếp không.',
       'Gọi tên cảm xúc đang khiến bạn né việc: chán, sợ làm dở, hay không biết bắt đầu từ đâu.',
-      'Lỡ trì hoãn rồi thì nói với mình như nói với một người bạn, rồi quay lại việc. Tự trách thêm chỉ khiến lần sau khó bắt đầu hơn.',
+      'Lỡ trì hoãn rồi thì nói với mình như nói với một người bạn, rồi quay lại việc. Tự trách thêm có thể khiến lần sau khó bắt đầu hơn.',
     ],
     scenarios: [
       'Còn ba ngày nữa phải nộp báo cáo. Huy mở máy, thấy ngợp, rồi quay sang dọn bàn và lướt điện thoại "cho đỡ căng". Cậu nhẹ đầu được một lúc, đến tối lại lo hơn hôm qua.',
@@ -190,7 +190,7 @@ export const dongLuc: Concept[] = [
     hook: 'Có lần bạn ngồi chơi game, đan len, viết code hay đá bóng, và khi ngẩng lên thì ba tiếng đã trôi qua. Bạn quên đói, quên điện thoại, xong việc lại thấy khoan khoái. Vì sao có những việc cuốn ta đến vậy, còn những việc khác mới năm phút đã thấy dài?',
     explain: [
       'Dòng chảy là trạng thái tập trung trọn vẹn vào việc đang làm: hành động và ý thức như hòa vào nhau, nỗi lo về bản thân lắng xuống, thời gian trôi nhanh hoặc chậm lạ thường. Nhà tâm lý học Mihaly Csikszentmihalyi đặt tên này vì nhiều người ông phỏng vấn tả rằng họ như được một dòng nước cuốn đi.',
-      'Trạng thái này dễ xuất hiện khi có ba điều kiện: mục tiêu rõ ràng, phản hồi tức thì để biết mình đang làm đúng hay sai, và độ khó vừa tầm với kỹ năng. Dễ quá thì chán, khó quá thì lo. Thông báo điện thoại reo liên tục là thứ phá nó nhanh nhất.',
+      'Trạng thái này dễ xuất hiện khi có ba điều kiện: mục tiêu rõ ràng, phản hồi tức thì để biết mình đang làm đúng hay sai, và độ khó vừa tầm với kỹ năng. Dễ quá thì chán, khó quá thì lo. Thông báo điện thoại reo liên tục dễ phá vỡ nó.',
     ],
     analogy: 'Giống lướt ván trên sóng: sóng quá nhỏ thì ván đứng yên, sóng quá lớn thì ngã, sóng vừa tầm thì nó đưa bạn đi.',
     illus: 'Kỹ năng tăng mà việc vẫn dễ thì rơi vào vùng chán. Nâng thử thách lên, bạn trở lại dải dòng chảy.',
@@ -201,7 +201,7 @@ export const dongLuc: Concept[] = [
     ],
     study: {
       title: 'Csikszentmihalyi, 1975 và 1990',
-      text: 'Csikszentmihalyi phỏng vấn những người dồn rất nhiều thời gian cho việc họ thích dù ít được thưởng công, như người leo núi, kỳ thủ cờ vua, vũ công, và cả những người làm nghề như bác sĩ phẫu thuật. Họ tả trải nghiệm đỉnh cao của mình bằng những lời giống nhau đến bất ngờ. Về sau ông cho người tham gia đeo máy nhắn tin: máy kêu vào những lúc ngẫu nhiên trong ngày, và họ ghi lại mình đang làm gì, cảm thấy thế nào.',
+      text: 'Csikszentmihalyi phỏng vấn những người say mê việc mình làm: người leo núi, kỳ thủ cờ vua, vũ công, bác sĩ phẫu thuật. Họ tả trải nghiệm đỉnh cao của mình bằng những lời giống nhau đến bất ngờ. Về sau ông cho người tham gia đeo máy nhắn tin, kêu vào những lúc ngẫu nhiên trong ngày. Mỗi lần máy kêu, họ ghi lại mình đang làm gì và cảm thấy thế nào.',
       caveat: 'Bằng chứng chủ yếu dựa trên lời tự thuật, nên khó đo dòng chảy một cách khách quan. Cân bằng giữa thử thách và kỹ năng có liên quan đến dòng chảy nhưng không bảo đảm nó xuất hiện.',
     },
     apply: [
@@ -235,7 +235,7 @@ export const dongLuc: Concept[] = [
     hook: 'Bạn định lướt mạng năm phút trước khi ngủ. Kéo xuống, chẳng có gì hay. Kéo nữa, vẫn nhạt. Kéo lần nữa thì gặp một video cười chảy nước mắt. Bốn mươi phút sau bạn vẫn đang kéo. Sao thứ phần lớn thời gian nhạt nhẽo lại khó buông đến vậy?',
     explain: [
       'Theo B. F. Skinner, hành vi nào được nối tiếp bằng kết quả dễ chịu thì sẽ lặp lại nhiều hơn. Kết quả dễ chịu ấy gọi là sự củng cố. Điều thú vị nằm ở lịch thưởng: thưởng đều đặn sau mỗi lần làm thì học nhanh, nhưng ngừng thưởng là hành vi cũng tắt nhanh.',
-      'Còn khi phần thưởng đến sau một số lần không đoán trước được, lúc hai lần, lúc hai mươi lần, hành vi diễn ra dày đặc và rất khó tắt. Lần nào cũng có thể là lần trúng, nên chẳng có lúc nào là lúc hợp lý để dừng. Máy đánh bạc, hộp quà may rủi trong game và bảng tin kéo mãi không hết đều chạy trên lịch thưởng kiểu này.',
+      'Cũng có khi phần thưởng đến sau một số lần không đoán trước được, lúc hai lần, lúc hai mươi lần. Khi đó hành vi diễn ra dày đặc và rất khó tắt. Lần nào cũng có thể là lần trúng, nên chẳng có lúc nào là lúc hợp lý để dừng. Máy đánh bạc và hộp quà may rủi trong game dùng lịch thưởng gần giống vậy. Bảng tin kéo mãi không hết cũng có nét tương tự.',
     ],
     analogy: 'Giống đi câu cá: không biết lần quăng cần nào cá sẽ cắn, nên bạn cứ quăng thêm một lần nữa.',
     illus: 'Mỗi vạch là một lần làm, mỗi chấm vàng là một lần thưởng. Thưởng thất thường thì làm dày và khó dừng hơn.',
@@ -246,8 +246,8 @@ export const dongLuc: Concept[] = [
     ],
     study: {
       title: 'Ferster & Skinner, 1957',
-      text: 'Trong cuốn "Schedules of Reinforcement", Ferster và Skinner ghi lại hàng loạt thí nghiệm, phần lớn trên chim bồ câu mổ vào một cái đĩa để nhận thức ăn. Họ thay đổi quy tắc thưởng và đo nhịp mổ. Khi thức ăn rơi ra sau một số lần mổ thay đổi không đoán trước được, chim mổ nhanh, đều, gần như không nghỉ, và vẫn mổ rất lâu sau khi thức ăn đã ngừng hẳn.',
-      caveat: 'Con người phức tạp hơn chim bồ câu: ta còn có mục tiêu, giá trị và các mối quan hệ. So sánh mạng xã hội với máy đánh bạc là một phép ví von hữu ích, nhưng mức độ "gây nghiện" của điện thoại vẫn đang được tranh luận.',
+      text: 'Ferster và Skinner ghi lại hàng loạt thí nghiệm, phần lớn trên chim bồ câu mổ vào một cái đĩa để nhận thức ăn. Họ thay đổi quy tắc thưởng và đo nhịp mổ. Khi thức ăn rơi ra sau một số lần mổ không đoán trước được, chim mổ nhanh, đều, gần như không nghỉ. Chúng vẫn mổ rất lâu sau khi thức ăn đã ngừng hẳn.',
+      caveat: 'Con người phức tạp hơn chim bồ câu: ta còn có mục tiêu, giá trị và các mối quan hệ. So sánh mạng xã hội với máy đánh bạc chỉ là một phép ví von. Mức độ "gây nghiện" của điện thoại vẫn đang được tranh luận.',
     },
     apply: [
       'Nhận diện những thứ thưởng bạn theo kiểu may rủi: bảng tin, hộp thư, game mở rương. Biết cơ chế thì dễ đặt giới hạn hơn.',
@@ -268,7 +268,8 @@ export const dongLuc: Concept[] = [
         'Thưởng thật lớn ở lần đầu rồi thôi hẳn',
       ],
       answer: 0,
-      why: 'Khi không đoán được lần nào sẽ trúng, mỗi lần thử đều có thể là lần được thưởng, nên hành vi kéo dài rất lâu kể cả khi phần thưởng đã hết. Thưởng đều đặn thì ngừng thưởng là nhận ra ngay.',
+      why: 'Khi không đoán được lần nào sẽ trúng, lần thử nào cũng có thể được thưởng. Vì vậy hành vi kéo dài rất lâu kể cả khi phần thưởng đã hết. Thưởng đều đặn thì ngừng thưởng là nhận ra ngay.',
     },
+    lab: 'hai-chiec-may',
   },
 ];

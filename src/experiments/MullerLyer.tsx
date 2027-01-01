@@ -84,7 +84,8 @@ export function MullerLyer({ onDone }: ExperimentProps) {
           </p>
           <p className="note">
             Vì sao ảo ảnh này xảy ra vẫn còn được tranh luận. Một giả thuyết nổi tiếng cho rằng não đọc các nét xiên
-            như góc tường gần và xa. Mức độ bị lừa cũng khác nhau giữa các nền văn hóa (Segall và cộng sự, 1966).
+            như góc tường gần và xa. Một nghiên cứu năm 1966 báo cáo mức độ bị lừa khác nhau giữa các
+            nền văn hóa, nhưng bằng chứng này còn gây tranh cãi.
           </p>
         </div>
       )}

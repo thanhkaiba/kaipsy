@@ -1,5 +1,20 @@
 import { describe, expect, it } from 'vitest';
-import { STROOP_COLORS, WORD_POOL, byThirds, makeDigits, makeStroopTrials, pickWords, summarizeStroop } from './experiments';
+import {
+  MACHINE_COINS,
+  STROOP_COLORS,
+  WORD_POOL,
+  byThirds,
+  crowdGuesses,
+  erraticPayouts,
+  makeDigits,
+  makeStroopTrials,
+  pickWords,
+  pullToCrowd,
+  scatterDots,
+  steadyPayouts,
+  summarizeFeelings,
+  summarizeStroop,
+} from './experiments';
 import { seeded } from './random';
 import { normalize, recalled } from './text';
 
@@ -109,5 +124,62 @@ describe('danh sách từ', () => {
   it('đếm theo ba phần đầu, giữa, cuối', () => {
     const hits = [true, true, true, false, false, false, false, true, false, false, false, false, true, true, true];
     expect(byThirds(hits)).toEqual([3, 1, 3]);
+  });
+});
+
+describe('bao nhiêu chấm', () => {
+  it('rải đủ số chấm, nằm trong khung và không chồng lên nhau', () => {
+    for (let seed = 0; seed < 30; seed++) {
+      const dots = scatterDots(77, 300, 210, 12, seeded(seed));
+      expect(dots).toHaveLength(77);
+      dots.forEach((a, i) => {
+        expect(a.x).toBeGreaterThanOrEqual(12);
+        expect(a.y).toBeLessThanOrEqual(198);
+        dots.slice(i + 1).forEach((b) => expect(Math.hypot(a.x - b.x, a.y - b.y)).toBeGreaterThanOrEqual(12));
+      });
+    }
+  });
+
+  it('con số của nhóm lệch hẳn về đúng một phía và luôn là số dương', () => {
+    for (const first of [1, 5, 19, 20, 50, 300, 999]) {
+      const up = crowdGuesses(first, 'up', seeded(first));
+      expect(Math.min(...up)).toBeGreaterThan(first);
+      const down = crowdGuesses(first, 'down', seeded(first));
+      if (first >= 20) expect(Math.max(...down)).toBeLessThan(first);
+      expect(Math.min(...down)).toBeGreaterThan(0);
+    }
+  });
+
+  it('đo phần đã dịch về phía nhóm, theo cả hai hướng', () => {
+    expect(pullToCrowd(50, [70, 90], 50)).toBe(0);
+    expect(pullToCrowd(50, [70, 90], 65)).toBe(0.5);
+    expect(pullToCrowd(50, [20, 40], 40)).toBe(0.5);
+    expect(pullToCrowd(50, [70, 90], 200)).toBe(1);
+    expect(pullToCrowd(50, [70, 90], 40)).toBe(0);
+  });
+});
+
+describe('hai cách nghĩ', () => {
+  it('tách riêng phần đổi cách nghĩ và phần chỉ đọc lại', () => {
+    const answers = [
+      { rethink: true, before: 8, after: 4 },
+      { rethink: false, before: 6, after: 6 },
+      { rethink: true, before: 6, after: 5 },
+      { rethink: false, before: 5, after: 6 },
+    ];
+    expect(summarizeFeelings(answers, true)).toEqual({ before: 7, after: 4.5, drop: 2.5 });
+    expect(summarizeFeelings(answers, false)).toEqual({ before: 5.5, after: 6, drop: -0.5 });
+  });
+});
+
+describe('hai chiếc máy', () => {
+  it('hai máy nhả cùng số xu, chỉ khác nhịp trả', () => {
+    expect(steadyPayouts()).toEqual([1, 2, 3, 4, 5, 6]);
+    for (let seed = 0; seed < 30; seed++) {
+      const p = erraticPayouts(seeded(seed));
+      expect(p).toHaveLength(MACHINE_COINS);
+      expect(p[p.length - 1]).toBe(18);
+      p.slice(1).forEach((n, i) => expect(n).toBeGreaterThan(p[i]));
+    }
   });
 });

@@ -9,8 +9,8 @@ export const tuDuy: Concept[] = [
     tagline: 'Con số đầu tiên bạn nghe sẽ kéo mọi ước lượng sau đó về phía nó.',
     hook: 'Chiếc áo treo bảng "Giá gốc 1.200.000đ, nay chỉ còn 590.000đ". Bạn thấy hời và mua ngay. Nhưng nếu ngay từ đầu bảng giá chỉ ghi 590.000đ, bạn có còn thấy rẻ không?',
     explain: [
-      'Khi phải ước lượng một điều chưa chắc chắn, não bám vào con số đầu tiên nó gặp rồi chỉ điều chỉnh quanh đó một chút. Con số ấy gọi là mỏ neo.',
-      'Mỏ neo có tác dụng ngay cả khi nó vô lý hoặc chẳng liên quan gì. Biết trước về hiệu ứng này cũng chỉ làm nó yếu đi chứ không biến mất.',
+      'Khi phải ước lượng một điều chưa chắc chắn, não bám vào con số đầu tiên nó gặp. Sau đó nó chỉ điều chỉnh quanh đó một chút. Con số ấy gọi là mỏ neo.',
+      'Mỏ neo có tác dụng ngay cả khi nó vô lý hoặc chẳng liên quan gì. Chỉ biết trước về hiệu ứng này thường chưa đủ để tránh nó.',
     ],
     analogy: 'Giống con thuyền đã thả neo: nó vẫn trôi được, nhưng chỉ quanh quẩn trong tầm sợi dây.',
     illus: 'Mỏ neo rơi ở số 10 thì ước lượng dừng quanh 25%. Mỏ neo rơi ở số 65 thì ước lượng chỉ lùi về 45%.',
@@ -21,7 +21,7 @@ export const tuDuy: Concept[] = [
     ],
     study: {
       title: 'Tversky & Kahneman, 1974',
-      text: 'Người tham gia quay một vòng quay số đã bị chỉnh để chỉ dừng ở 10 hoặc 65, rồi ước lượng tỷ lệ các nước châu Phi trong Liên Hợp Quốc. Nhóm quay ra 10 đoán quanh mức 25%, nhóm quay ra 65 đoán quanh mức 45% (số trung vị).',
+      text: 'Người tham gia quay một vòng quay số đã bị chỉnh để chỉ dừng ở 10 hoặc 65. Sau đó họ ước lượng tỷ lệ các nước châu Phi trong Liên Hợp Quốc. Nhóm quay ra 10 đoán quanh mức 25%, nhóm quay ra 65 đoán quanh mức 45% (số trung vị).',
       caveat: 'Hiệu ứng đã được lặp lại nhiều lần, nhưng độ mạnh thay đổi theo hoàn cảnh và theo mức hiểu biết của người ước lượng.',
     },
     apply: [
@@ -55,9 +55,9 @@ export const tuDuy: Concept[] = [
     hook: 'Bạn tin rằng người tuổi Dần thì nóng tính. Mỗi lần gặp một người tuổi Dần hay cáu, bạn gật gù "đấy, thấy chưa". Còn những người tuổi Dần hiền khô thì sao, bạn có nhớ ra được ai không?',
     explain: [
       'Khi đã tin một điều, não tự động đi tìm, ghi nhớ và diễn giải thông tin theo hướng ủng hộ niềm tin ấy. Thông tin trái chiều thì bị soi kỹ hơn, bị nghi ngờ nhiều hơn, hoặc đơn giản là bị lướt qua.',
-      'Mạng xã hội khiến chuyện này mạnh thêm. Bạn bấm thích những gì hợp ý, thuật toán đưa thêm những thứ tương tự, và dần dần bạn có cảm giác ai cũng nghĩ giống mình.',
+      'Trên mạng cũng vậy, ta hay chọn đọc và theo dõi những gì hợp ý mình. Dần dần ta có cảm giác ai cũng nghĩ giống mình. Thuật toán góp phần đến đâu thì giới nghiên cứu còn tranh luận.',
     ],
-    analogy: 'Giống một luật sư chỉ gom chứng cứ có lợi cho thân chủ, trong khi việc bạn cần làm là ngồi ghế thẩm phán và nghe cả hai bên.',
+    analogy: 'Giống một luật sư chỉ gom chứng cứ có lợi cho thân chủ. Việc bạn cần làm là ngồi ghế thẩm phán và nghe cả hai bên.',
     illus: 'Bằng chứng ủng hộ lọt qua bộ lọc niềm tin và được ghi nhớ. Bằng chứng trái chiều bị lướt qua.',
     examples: [
       'Đã tin một quán ăn "chặt chém", bạn đọc kỹ từng bài chê và coi mọi bài khen là quảng cáo.',
@@ -66,7 +66,7 @@ export const tuDuy: Concept[] = [
     ],
     study: {
       title: 'Wason, 1960',
-      text: 'Người tham gia được cho bộ ba số 2, 4, 6 và phải tìm ra quy luật đằng sau bằng cách tự đưa ra các bộ ba khác để hỏi "có đúng luật không". Đa số chỉ thử những bộ khớp với giả thuyết của mình, như 8, 10, 12, rồi nhanh chóng tin chắc quy luật là "số chẵn tăng dần hai đơn vị". Quy luật thật đơn giản hơn nhiều: ba số bất kỳ tăng dần. Chỉ khoảng một phần năm số người đoán đúng ngay lần đầu.',
+      text: 'Người tham gia được cho bộ ba số 2, 4, 6 và phải tìm ra quy luật đằng sau. Họ tự đưa ra các bộ ba khác để hỏi "có đúng luật không". Đa số chỉ thử những bộ khớp với giả thuyết của mình, như 8, 10, 12. Họ nhanh chóng tin chắc quy luật là "số chẵn tăng dần hai đơn vị". Quy luật thật đơn giản hơn nhiều: ba số bất kỳ tăng dần. Chỉ khoảng một phần năm số người đoán đúng ngay lần đầu.',
       caveat: 'Thiên kiến xác nhận là tên gọi chung cho nhiều hiện tượng gần nhau: cách ta tìm, cách ta nhớ và cách ta diễn giải thông tin. Độ mạnh của từng hiện tượng khác nhau tùy tình huống.',
     },
     apply: [
@@ -101,7 +101,7 @@ export const tuDuy: Concept[] = [
     hook: 'Sau khi xem tin về một vụ rơi máy bay, nhiều người thấy sợ bay và chọn đi xe khách đường dài cho "an toàn". Thực tế, tính trên mỗi cây số, đi đường bộ nguy hiểm hơn đi máy bay rất nhiều. Vì sao cảm giác của ta lại ngược với con số?',
     explain: [
       'Để ước lượng một việc có hay xảy ra không, não dùng một lối tắt: thử nhớ lại ví dụ. Ví dụ hiện ra càng nhanh, càng sống động thì ta càng tin việc đó phổ biến.',
-      'Lối tắt này thường dùng được, nhưng nó lệch khi có những thứ dễ nhớ vì lý do khác: vừa xảy ra, gây sốc, hoặc được báo chí và mạng xã hội nhắc đi nhắc lại. Tai nạn thảm khốc lên trang nhất, còn bệnh tim mạch hay tiểu đường lấy đi nhiều mạng người hơn thì hiếm khi thành tin nóng.',
+      'Lối tắt này thường dùng được, nhưng nó lệch khi có những thứ dễ nhớ vì lý do khác: vừa xảy ra, gây sốc, hoặc được báo chí và mạng xã hội nhắc đi nhắc lại. Tai nạn thảm khốc lên trang nhất. Bệnh tim mạch hay tiểu đường lấy đi nhiều mạng người hơn nhưng hiếm khi thành tin nóng.',
     ],
     analogy: 'Giống đánh giá cả thư viện qua mấy cuốn sách bày ngay ở quầy ngoài cửa: chúng dễ thấy nhất chứ chưa chắc có nhiều nhất.',
     illus: 'Máy bay rơi lên tin liên tục nên ta sợ nhiều. Tai nạn đường bộ ít lên tin dù nguy cơ thật cao hơn hẳn.',
@@ -112,8 +112,8 @@ export const tuDuy: Concept[] = [
     ],
     study: {
       title: 'Tversky & Kahneman, 1973',
-      text: 'Người tham gia được hỏi: trong tiếng Anh, chữ K đứng ở đầu từ nhiều hơn hay đứng ở vị trí thứ ba nhiều hơn? Phần lớn chọn "ở đầu từ" vì dễ nghĩ ra các từ bắt đầu bằng K. Trên thực tế, số từ có K ở vị trí thứ ba nhiều hơn hẳn. Thứ dễ nhớ ra đã bị nhầm thành thứ có nhiều.',
-      caveat: 'Các nghiên cứu sau cho thấy yếu tố quyết định là cảm giác dễ hay khó khi nhớ lại, chứ không chỉ là số ví dụ nhớ được (Schwarz và cộng sự, 1991).',
+      text: 'Người tham gia được hỏi: trong tiếng Anh, chữ K đứng ở đầu từ nhiều hơn hay đứng ở vị trí thứ ba nhiều hơn? Phần lớn chọn "ở đầu từ" vì dễ nghĩ ra các từ bắt đầu bằng K. Trên thực tế, trong một văn bản thông thường, từ có K ở vị trí thứ ba nhiều gấp khoảng hai lần. Thứ dễ nhớ ra đã bị nhầm thành thứ có nhiều.',
+      caveat: 'Theo Schwarz và cộng sự (1991), điều quan trọng là cảm giác dễ hay khó khi nhớ lại, không chỉ là số ví dụ nhớ được. Riêng thí nghiệm chữ cái còn gây tranh cãi: một nghiên cứu năm 1998 thấy người ta ước lượng vị trí chữ cái khá sát thực tế.',
     },
     apply: [
       'Khi thấy sợ một rủi ro, tìm con số thống kê thật thay vì dựa vào những vụ bạn nhớ được.',
@@ -134,7 +134,7 @@ export const tuDuy: Concept[] = [
         'Bạn chỉ đọc những bài báo hợp với quan điểm sẵn có của mình',
       ],
       answer: 0,
-      why: 'Một sự kiện gây sốc và vừa được nhắc tới rất dễ hiện lên trong đầu, nên ta ước lượng nó phổ biến hơn thực tế. Ba tình huống còn lại lần lượt là mỏ neo, chi phí chìm và thiên kiến xác nhận.',
+      why: 'Sự kiện gây sốc và vừa được nhắc tới rất dễ hiện lên trong đầu. Vì vậy ta ước lượng nó phổ biến hơn thực tế. Ba tình huống còn lại lần lượt là mỏ neo, chi phí chìm và thiên kiến xác nhận.',
     },
   },
   {
@@ -143,7 +143,7 @@ export const tuDuy: Concept[] = [
     name: 'Sợ mất mát',
     en: 'Loss aversion and framing',
     tagline: 'Mất 100 nghìn làm ta đau hơn nhiều so với niềm vui khi được 100 nghìn.',
-    hook: 'Có người rủ bạn tung đồng xu: ra sấp bạn mất 500.000đ, ra ngửa bạn được 600.000đ. Tính ra kèo này có lợi cho bạn, nhưng phần lớn mọi người từ chối. Bạn có chơi không?',
+    hook: 'Có người rủ bạn tung đồng xu: ra sấp bạn mất 500.000đ, ra ngửa bạn được 600.000đ. Tính ra kèo này có lợi cho bạn, nhưng nhiều người vẫn từ chối. Bạn có chơi không?',
     explain: [
       'Với não, mất và được không nặng như nhau. Nỗi đau khi mất một khoản thường lớn hơn hẳn niềm vui khi được đúng khoản đó. Vì thế ta hay chọn giữ nguyên hiện trạng và ngại những thay đổi có lợi nhưng kèm chút rủi ro.',
       'Cách trình bày cũng có thể đổi quyết định của ta. "Thịt 90% nạc" nghe ngon hơn "thịt 10% mỡ" dù là một. Khi một lựa chọn được tả bằng thứ ta nhận được, ta thích sự chắc chắn. Khi nó được tả bằng thứ ta mất, ta sẵn sàng liều để tránh mất.',
@@ -158,7 +158,7 @@ export const tuDuy: Concept[] = [
     study: {
       title: 'Kahneman & Tversky, 1979',
       text: 'Khi chọn giữa "chắc chắn được 3.000" và "80% cơ hội được 4.000", 80% người tham gia chọn phương án chắc chắn. Nhưng khi đổi thành "chắc chắn mất 3.000" và "80% khả năng mất 4.000", 92% lại chọn đánh cược. Cùng những con số, chỉ đổi từ được sang mất là thái độ với rủi ro đảo ngược.',
-      caveat: 'Thí nghiệm trên cho thấy thái độ với rủi ro đảo chiều giữa được và mất. Con số "mất đau gấp khoảng hai lần được" đến từ các ước lượng về sau (Tversky & Kahneman, 1992) và chỉ là mức trung bình. Mức sợ mất thay đổi theo số tiền, hoàn cảnh và từng người, và giới nghiên cứu vẫn tranh luận nó mạnh đến đâu.',
+      caveat: 'Thí nghiệm trên cho thấy thái độ với rủi ro đảo chiều giữa được và mất. Con số "mất đau gấp khoảng hai lần được" đến từ các ước lượng về sau và chỉ là mức trung bình. Mức sợ mất thay đổi theo số tiền, hoàn cảnh và từng người, và giới nghiên cứu vẫn tranh luận nó mạnh đến đâu.',
     },
     apply: [
       'Trước một quyết định, thử diễn đạt lại theo cả hai chiều: "mình được gì nếu làm" và "mình mất gì nếu không làm".',
@@ -176,10 +176,10 @@ export const tuDuy: Concept[] = [
         'Mọi người đánh giá hai tờ như nhau, vì hai con số nói cùng một điều',
         'Nhiều người sợ tờ A hơn, vì con số 90% trông lớn hơn con số 10%',
         'Chỉ những người không quen tính toán mới thấy hai tờ khác nhau',
-        'Nhiều người đồng ý mổ hơn khi đọc tờ A, kể cả bác sĩ',
+        'Nhiều người đồng ý mổ hơn khi đọc tờ A, có khi cả bác sĩ',
       ],
       answer: 3,
-      why: 'Cùng một sự thật, nhưng khung "sống sót" hướng sự chú ý vào thứ được, còn khung "tử vong" hướng vào thứ mất. Nghiên cứu cho thấy cả bác sĩ cũng bị cách trình bày ảnh hưởng (McNeil và cộng sự, 1982).',
+      why: 'Cùng một sự thật, nhưng khung "sống sót" hướng sự chú ý vào thứ được, còn khung "tử vong" hướng vào thứ mất. Trong một nghiên cứu, cả bác sĩ cũng bị cách trình bày ảnh hưởng (McNeil và cộng sự, 1982).',
     },
     lab: 'khung-trinh-bay',
   },
@@ -257,7 +257,7 @@ export const tuDuy: Concept[] = [
       'Đừng dùng hiệu ứng này để chê người khác. Ai cũng là người mới ở một lĩnh vực nào đó.',
     ],
     scenarios: [
-      'Đọc xong vài bài viết về dinh dưỡng trên mạng, Quân tự tin lên thực đơn giảm cân cho cả phòng và cãi lại cả chuyên gia dinh dưỡng của công ty.',
+      'Đọc xong vài bài viết về dinh dưỡng trên mạng, Quân tự tin lên thực đơn giảm cân cho cả phòng. Chuyên gia dinh dưỡng của công ty góp ý, cậu cãi lại.',
       'Sau buổi thi nói tiếng Anh, bạn điểm thấp nhất lớp đoán mình nằm trong nhóm khá. Nghe giám khảo chỉ từng lỗi, bạn ấy ngạc nhiên vì trước đó không hề biết đó là lỗi.',
       'Mới học nấu được ba món, Phúc chê đầu bếp nhà hàng nêm nếm "không đúng bài". Học thêm một năm, anh mới thấy ngày ấy mình chưa biết gì mấy.',
     ],

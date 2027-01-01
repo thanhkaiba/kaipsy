@@ -6,6 +6,15 @@ import { illustrations } from '../illustrations/registry';
 
 const SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 
+const MAX_WORDS = 27;
+
+/** Các câu dài hơn mức cho phép. Dấu hai chấm và chấm phẩy cũng tính là chỗ nghỉ. */
+function longSentences(texts: string[]): string[] {
+  return texts
+    .flatMap((t) => t.split(/(?<=[.?!:;]["”)]?)\s+/))
+    .filter((s) => s.split(/\s+/).length > MAX_WORDS);
+}
+
 describe('nội dung bài học', () => {
   it('có 30 khái niệm, mỗi chủ đề 6 bài, id không trùng và đúng dạng slug', () => {
     expect(concepts).toHaveLength(30);
@@ -38,6 +47,14 @@ describe('nội dung bài học', () => {
       expect(s.length, 'tình huống quá dài').toBeLessThanOrEqual(240);
     }
     if (c.lab) expect(labs.some((l) => l.id === c.lab)).toBe(true);
+  });
+
+  it('không có câu quá dài', () => {
+    const texts = concepts.flatMap((c) => [
+      c.hook, ...c.explain, c.analogy, c.illus, ...c.examples, c.study.text, c.study.caveat ?? '',
+      ...c.apply, ...c.scenarios, c.quiz.q, c.quiz.why,
+    ]);
+    expect(longSentences([...texts, ...myths.map((m) => m.explain)])).toEqual([]);
   });
 
   it('đáp án đúng không dồn vào một vị trí', () => {

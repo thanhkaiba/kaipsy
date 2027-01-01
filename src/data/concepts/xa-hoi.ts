@@ -21,8 +21,8 @@ export const xaHoi: Concept[] = [
     ],
     study: {
       title: 'Solomon Asch, 1951',
-      text: 'Người tham gia ngồi cùng một nhóm và lần lượt nói xem đoạn thẳng nào dài bằng đoạn mẫu, một câu hỏi nhìn là thấy đáp án. Họ không biết những người còn lại là diễn viên được dặn cùng trả lời sai. Khoảng ba phần tư số người tham gia đã theo câu trả lời sai ít nhất một lần, và tính chung họ theo nhóm ở khoảng một phần ba số lượt. Khi có một diễn viên trả lời đúng, tỷ lệ hùa theo giảm mạnh.',
-      caveat: 'Nhìn từ phía kia, phần lớn các câu trả lời vẫn là độc lập, và khoảng một phần tư số người không theo nhóm lần nào. Mức độ hùa theo cũng thay đổi theo thời kỳ và nền văn hóa.',
+      text: 'Người tham gia ngồi cùng một nhóm và lần lượt nói xem đoạn thẳng nào dài bằng đoạn mẫu. Câu hỏi nhìn là thấy đáp án. Họ không biết những người còn lại là diễn viên được dặn cùng trả lời sai. Khoảng ba phần tư số người tham gia đã theo câu trả lời sai ít nhất một lần. Tính chung, họ theo nhóm ở khoảng một phần ba số lượt. Khi có một diễn viên trả lời đúng, tỷ lệ hùa theo giảm mạnh.',
+      caveat: 'Nhìn từ phía kia, phần lớn các câu trả lời vẫn là độc lập. Khoảng một phần tư số người không theo nhóm lần nào. Mức độ hùa theo cũng thay đổi theo thời kỳ và nền văn hóa.',
     },
     apply: [
       'Trong cuộc họp, viết ý kiến của mình ra giấy trước khi nghe người khác nói.',
@@ -43,8 +43,9 @@ export const xaHoi: Concept[] = [
         'Cho người tham gia ngồi ở vị trí trả lời cuối cùng',
       ],
       answer: 1,
-      why: 'Chỉ cần một "đồng minh" phá vỡ sự nhất trí của nhóm, người tham gia đã thấy dễ nói ra điều mắt mình thấy hơn nhiều.',
+      why: 'Chỉ cần một "đồng minh" phá vỡ sự nhất trí của nhóm. Khi đó, nói ra điều mắt mình thấy dễ hơn nhiều.',
     },
+    lab: 'bao-nhieu-cham',
   },
   {
     id: 'vang-loi',
@@ -54,8 +55,8 @@ export const xaHoi: Concept[] = [
     tagline: 'Người bình thường có thể làm điều họ thấy sai khi một người có thẩm quyền yêu cầu.',
     hook: 'Trưởng phòng bảo bạn sửa một con số trong báo cáo "cho đẹp". Bạn thấy không ổn, nhưng anh ấy nói "cứ làm đi, anh chịu trách nhiệm". Bạn sẽ làm gì? Và bạn có chắc về câu trả lời của mình không?',
     explain: [
-      'Từ nhỏ ta đã được dạy nghe lời cha mẹ, thầy cô, cấp trên, và phần lớn thời gian điều đó có ích. Mặt trái là khi một người có vẻ có thẩm quyền ra lệnh, ta dễ chuyển trách nhiệm sang họ và coi mình chỉ là người thừa hành.',
-      'Sức ép này mạnh nhất khi mệnh lệnh tăng dần từng bước nhỏ, khi người ra lệnh đứng ngay cạnh, và khi không ai xung quanh phản đối. Ngược lại, chỉ cần thấy một người khác từ chối, ta dễ từ chối theo hơn nhiều.',
+      'Từ nhỏ ta đã được dạy nghe lời cha mẹ, thầy cô, cấp trên, và phần lớn thời gian điều đó có ích. Mặt trái là khi người có vẻ có thẩm quyền ra lệnh, ta dễ đẩy trách nhiệm sang họ. Ta coi mình chỉ là người thừa hành.',
+      'Sức ép này mạnh hơn khi người ra lệnh đứng ngay cạnh và không ai xung quanh phản đối. Mệnh lệnh tăng dần từng bước nhỏ cũng khiến ta khó dừng. Ngược lại, trong một biến thể của Milgram, khi hai người cùng vai từ chối, chỉ còn khoảng 10% người tham gia đi tới cùng.',
     ],
     analogy: 'Giống như ngồi sau xe người khác lái: bạn thấy mình không cần nhìn đường nữa, dù xe chạy về đâu thì bạn vẫn đang ở trên xe.',
     illus: 'Mỗi lần người điều khiển thí nghiệm nói "xin hãy tiếp tục", mức điện lại tăng. 26 trên 40 người đi tới cuối thang.',
@@ -66,8 +67,8 @@ export const xaHoi: Concept[] = [
     ],
     study: {
       title: 'Stanley Milgram, 1963',
-      text: 'Người tham gia được giao vai "giáo viên", phải bấm nút giật điện một "học viên" ở phòng bên mỗi khi người này trả lời sai, mức điện tăng dần tới 450 vôn. Thật ra không có dòng điện nào, học viên là diễn viên. Khi người tham gia ngần ngừ, nhà nghiên cứu mặc áo khoác kỹ thuật viên màu xám nói "xin hãy tiếp tục". Kết quả: 26 trong 40 người (65%) đã bấm tới mức cao nhất.',
-      caveat: 'Thí nghiệm bị chỉ trích nặng về đạo đức vì gây căng thẳng cho người tham gia. Tư liệu lưu trữ do Gina Perry khảo cứu cho thấy quy trình thiếu nhất quán hơn mô tả, và nhiều người tham gia đã ngờ rằng cú giật điện không có thật. Vì thế không nên hiểu con số 65% quá cứng.',
+      text: 'Người tham gia được giao vai "giáo viên". Mỗi khi một "học viên" ở phòng bên trả lời sai, họ phải bấm nút giật điện người đó. Mức điện tăng dần tới 450 vôn. Thật ra không có dòng điện nào, học viên là diễn viên. Khi người tham gia ngần ngừ, nhà nghiên cứu mặc áo khoác kỹ thuật viên màu xám nói "xin hãy tiếp tục". Kết quả: 26 trong 40 người (65%) đã bấm tới mức cao nhất.',
+      caveat: 'Thí nghiệm bị chỉ trích nặng về đạo đức vì gây căng thẳng cho người tham gia. Tư liệu lưu trữ do Gina Perry khảo cứu cho thấy quy trình thiếu nhất quán hơn mô tả. Nhiều người tham gia cũng đã ngờ rằng cú giật điện không có thật. Vì thế không nên hiểu con số 65% quá cứng. Một nghiên cứu lặp lại một phần năm 2009 chỉ cho một người từ chối trước, và tỷ lệ vâng lời không giảm rõ rệt.',
     },
     apply: [
       'Khi được yêu cầu làm điều thấy sai, hãy xin thời gian: "Cho em suy nghĩ thêm rồi trả lời anh sau".',
@@ -85,10 +86,10 @@ export const xaHoi: Concept[] = [
         'Người ra lệnh mặc đồng phục chỉnh tề',
         'Mệnh lệnh được tăng lên từng chút một',
         'Người ra lệnh đứng ngay bên cạnh suốt buổi',
-        'Nhìn thấy một người khác từ chối làm theo',
+        'Thấy hai người cùng vai từ chối làm theo',
       ],
       answer: 3,
-      why: 'Trong biến thể có "đồng nghiệp" đứng lên phản đối, tỷ lệ vâng lời giảm rất mạnh. Thấy người khác từ chối cho ta biết mình cũng được phép từ chối.',
+      why: 'Trong biến thể có hai "đồng nghiệp" đứng lên phản đối, tỷ lệ vâng lời giảm rất mạnh. Thấy người khác từ chối cho ta biết mình cũng được phép từ chối.',
     },
   },
   {
@@ -100,7 +101,7 @@ export const xaHoi: Concept[] = [
     hook: 'Một người đi xe máy ngã giữa ngã tư đông đúc. Hàng chục người dừng lại nhìn, vài người giơ điện thoại lên quay. Mãi một lúc sau mới có người chạy ra đỡ. Mọi người vô cảm, hay có điều gì khác đang diễn ra?',
     explain: [
       'Khi có nhiều người cùng chứng kiến một việc cần giúp đỡ, trách nhiệm bị chia nhỏ ra trong đầu mỗi người: "đông thế này, chắc có người gọi cấp cứu rồi". Hiện tượng này gọi là khuếch tán trách nhiệm.',
-      'Thêm vào đó, ta nhìn người khác để đoán tình hình. Thấy ai cũng đứng yên, ta kết luận "chắc không nghiêm trọng", trong khi những người kia cũng đang nhìn ta và nghĩ y như vậy.',
+      'Thêm vào đó, ta nhìn người khác để đoán tình hình. Thấy ai cũng đứng yên, ta kết luận "chắc không nghiêm trọng". Những người kia cũng đang nhìn ta và nghĩ y như vậy.',
     ],
     analogy: 'Giống tin nhắn "ai rảnh giúp mình với" gửi vào nhóm chat 50 người: ai cũng đọc, ai cũng nghĩ sẽ có người khác trả lời.',
     illus: 'Nghe tiếng kêu cứu một mình, 85% đi tìm trợ giúp. Tin rằng còn bốn người khác cùng nghe, chỉ 31% làm vậy.',
@@ -112,10 +113,10 @@ export const xaHoi: Concept[] = [
     study: {
       title: 'Darley & Latané, 1968',
       text: 'Sinh viên ngồi riêng từng phòng, trò chuyện với nhau qua bộ đàm. Giữa chừng, một người (thật ra là băng ghi âm) lên cơn co giật và kêu cứu. Khi tin rằng chỉ có mình mình nghe thấy, 85% đi tìm trợ giúp trong lúc người kia còn đang kêu. Khi tin rằng còn bốn người khác cùng nghe, chỉ 31% làm vậy.',
-      caveat: 'Vụ Kitty Genovese năm 1964, với câu chuyện "38 nhân chứng đứng nhìn" thường được kể kèm hiệu ứng này, đã bị báo chí thổi phồng. Nghiên cứu băng ghi hình camera công cộng (Philpot và cộng sự, 2019) thấy rằng trong khoảng 9 trên 10 vụ xô xát nơi công cộng, có ít nhất một người đứng ra can thiệp.',
+      caveat: 'Chuyện "38 nhân chứng đứng nhìn" vụ Kitty Genovese năm 1964 đã bị báo chí thổi phồng. Một nghiên cứu xem băng ghi hình các vụ xô xát nơi công cộng (Philpot và cộng sự, 2019). Khoảng 9 trên 10 vụ có ít nhất một người can thiệp, và càng đông người thì khả năng đó càng cao. Hiệu ứng này cũng yếu đi khi tình huống rõ ràng nguy hiểm.',
     },
     apply: [
-      'Khi cần giúp, hãy chỉ đích danh: "Anh áo xanh ơi, gọi 115 giúp tôi!".',
+      'Khi cần giúp, hãy chỉ đích danh: "Anh áo xanh ơi, gọi cấp cứu giúp tôi!".',
       'Khi chứng kiến, hãy coi như mình là người duy nhất ở đó và làm ngay một việc nhỏ: hỏi han, gọi điện, gọi thêm người.',
       'Trong nhóm chat hay cuộc họp, giao việc cho một người cụ thể thay vì hỏi "ai làm được không?".',
     ],
@@ -156,8 +157,8 @@ export const xaHoi: Concept[] = [
     ],
     study: {
       title: 'Jones & Harris, 1967',
-      text: 'Người tham gia đọc những bài luận ủng hộ hoặc phản đối Fidel Castro. Dù được báo rõ rằng người viết bị phân công quan điểm chứ không được chọn, họ vẫn đánh giá người viết bài ủng hộ là thật lòng có thiện cảm với Castro hơn người viết bài phản đối.',
-      caveat: 'Xu hướng này yếu hơn ở các nền văn hóa đề cao tập thể, nơi người ta quen chú ý tới bối cảnh hơn, và một số nhà nghiên cứu cho rằng gọi nó là "cơ bản" là hơi quá. Còn vế "việc của mình thì đổ cho hoàn cảnh" yếu hơn lời kể quen thuộc: một bản tổng hợp 173 nghiên cứu (Malle, 2006) thấy khác biệt này gần như bằng không khi tính chung, và chỉ hiện rõ với những chuyện không hay như đi trễ hay mắc lỗi.',
+      text: 'Người tham gia đọc những bài luận ủng hộ hoặc phản đối Fidel Castro. Họ được báo rõ rằng người viết bị phân công quan điểm chứ không được chọn. Vậy mà họ vẫn cho rằng người viết bài ủng hộ thật lòng có thiện cảm với Castro hơn.',
+      caveat: 'Xu hướng này có khác nhau giữa các nền văn hóa hay không thì còn tranh luận: có nghiên cứu thấy khác, có nghiên cứu không. Vế "việc của mình thì đổ cho hoàn cảnh" cũng yếu hơn lời kể quen thuộc. Một bản tổng hợp 173 nghiên cứu (Malle, 2006) thấy tính chung nó gần như bằng không. Nó hiện ra với chuyện không hay như đi trễ hay mắc lỗi, còn với chuyện tốt thì đảo chiều.',
     },
     apply: [
       'Trước khi kết luận về ai đó, tự nghĩ ra ít nhất hai lý do thuộc về hoàn cảnh cho hành vi của họ.',
@@ -178,7 +179,7 @@ export const xaHoi: Concept[] = [
         'Hôm nay cô ấy ít nói, không biết có chuyện gì không',
       ],
       answer: 2,
-      why: 'Câu này giải thích hành vi của người khác hoàn toàn bằng tính cách và bỏ qua mọi khả năng thuộc về hoàn cảnh, như bận việc hay hết pin điện thoại.',
+      why: 'Câu này giải thích hành vi của người khác hoàn toàn bằng tính cách. Nó bỏ qua mọi khả năng thuộc về hoàn cảnh, như bận việc hay hết pin điện thoại.',
     },
   },
   {
@@ -189,8 +190,8 @@ export const xaHoi: Concept[] = [
     tagline: 'Khi việc làm trái với niềm tin, ta thường sửa niềm tin cho khớp với việc làm.',
     hook: 'Bạn xếp hàng một tiếng dưới nắng để mua ly trà sữa đang "hot". Uống thử thì thấy cũng thường. Vậy mà khi bạn bè hỏi, bạn nói: "Cũng đáng công đấy". Bạn đang nói thật, hay đang thuyết phục chính mình?',
     explain: [
-      'Con người khó chịu khi trong đầu có hai điều chọi nhau, ví dụ "mình là người biết tính toán" và "mình vừa phí một tiếng cho ly trà sữa bình thường". Cảm giác khó chịu ấy gọi là bất hòa nhận thức.',
-      'Để hết khó chịu, ta phải đổi một trong hai. Việc đã làm thì không rút lại được, nên thứ dễ đổi nhất là suy nghĩ: "thật ra nó cũng ngon mà". Đây là lý do ta hay bào chữa cho quyết định của mình, và càng bỏ nhiều công sức vào thứ gì, ta càng dễ tin là nó xứng đáng.',
+      'Con người khó chịu khi trong đầu có hai điều chọi nhau. Ví dụ: "mình là người biết tính toán" và "mình vừa phí một tiếng cho ly trà sữa bình thường". Cảm giác khó chịu ấy gọi là bất hòa nhận thức.',
+      'Để hết khó chịu, ta phải đổi một trong hai. Việc đã làm thì không rút lại được, nên thứ dễ đổi nhất là suy nghĩ: "thật ra nó cũng ngon mà". Đây là lý do ta hay bào chữa cho quyết định của mình. Càng bỏ nhiều công sức vào thứ gì, ta càng dễ tin là nó xứng đáng.',
     ],
     analogy: 'Giống hai chiếc đài mở hai bài hát cùng lúc: bạn khó chịu tới mức phải vặn nhỏ một chiếc, và thường đó là chiếc dễ với tay tới hơn.',
     illus: 'Cùng nói dối rằng việc chán là vui. Người chỉ nhận 1 đô la thiếu lý do để nói dối, nên quay sang tin rằng việc ấy vui thật.',
@@ -201,8 +202,8 @@ export const xaHoi: Concept[] = [
     ],
     study: {
       title: 'Festinger & Carlsmith, 1959',
-      text: 'Sinh viên làm một việc cực kỳ nhàm chán suốt một giờ, rồi được nhờ nói với người đến sau rằng việc đó rất thú vị. Một nhóm được trả 1 đô la, nhóm kia 20 đô la. Sau đó, nhóm nhận 1 đô la đánh giá công việc thú vị hơn nhóm nhận 20 đô la. Có 20 đô la thì đã đủ lý do để nói dối. Chỉ có 1 đô la thì cách dễ chịu nhất là tin rằng mình không nói dối.',
-      caveat: 'Hiện tượng đã được ghi nhận trong rất nhiều nghiên cứu, nhưng các nhà tâm lý học vẫn tranh luận về cơ chế đằng sau, và một số lần lặp lại quy mô lớn gần đây cho kết quả không rõ ràng bằng mô tả kinh điển.',
+      text: 'Sinh viên làm một việc cực kỳ nhàm chán suốt một giờ. Sau đó họ được nhờ nói với người đến sau rằng việc đó rất thú vị. Một nhóm được trả 1 đô la, nhóm kia 20 đô la. Sau đó, nhóm nhận 1 đô la đánh giá công việc thú vị hơn nhóm nhận 20 đô la. Có 20 đô la thì đã đủ lý do để nói dối. Chỉ có 1 đô la thì cách dễ chịu nhất là tin rằng mình không nói dối.',
+      caveat: 'Các nhà tâm lý học vẫn tranh luận về cơ chế đằng sau. Năm 2024, 39 phòng thí nghiệm thử lại một kiểu thí nghiệm gần giống với gần 4.900 người. Viết trái ý mình đúng là làm thái độ thay đổi. Nhưng được tự chọn hay bị yêu cầu viết thì không khác nhau rõ, trái với dự đoán của thuyết này.',
     },
     apply: [
       'Khi thấy mình đang hăng hái bào chữa cho một quyết định, hãy hỏi: "Nếu chưa lỡ làm, giờ mình có chọn như vậy không?".',
@@ -235,9 +236,9 @@ export const xaHoi: Concept[] = [
     hook: 'Tới công ty rồi bạn mới phát hiện một vết cà phê trên áo. Cả ngày bạn khép nép, tin chắc ai cũng nhìn vào nó. Cuối ngày bạn hỏi cô bạn ngồi cạnh, và cô ấy ngạc nhiên: "Vết nào cơ?". Sao lại có thể như vậy?',
     explain: [
       'Ta sống ở trung tâm thế giới của chính mình, nên dễ tưởng người khác cũng đang chăm chú nhìn mình như thế. Thực tế, ai cũng bận với câu chuyện của riêng họ: vết bẩn trên áo họ, câu nói hớ của họ, cuộc họp sắp tới của họ.',
-      'Vì vậy ta thường đoán quá cao số người nhận ra lỗi nhỏ, kiểu tóc mới hay phút lúng túng của mình. Hiểu điều này rất có ích khi bạn ngại phát biểu, ngại đi tập thể dục hay ngại thử điều mới vì sợ bị để ý.',
+      'Vì vậy ta thường đoán quá cao số người nhận ra lỗi nhỏ, kiểu tóc mới hay phút lúng túng của mình. Hiểu điều này rất có ích khi bạn ngại phát biểu hay ngại thử điều mới vì sợ bị để ý.',
     ],
-    analogy: 'Giống như bạn tưởng có một luồng đèn sân khấu đang rọi theo mình, trong khi mỗi khán giả đều đang bận soi đèn vào chính họ.',
+    analogy: 'Giống như bạn tưởng có một luồng đèn sân khấu đang rọi theo mình. Thật ra mỗi khán giả đều đang bận soi đèn vào chính họ.',
     illus: 'Bạn tưởng một nửa căn phòng để ý tới mình. Thực tế chỉ khoảng một phần tư nhận ra.',
     examples: [
       'Mọc một cái mụn trên trán, bạn tin ai gặp cũng nhìn vào nó, trong khi hầu hết không hề nhận ra.',
@@ -246,13 +247,13 @@ export const xaHoi: Concept[] = [
     ],
     study: {
       title: 'Gilovich, Medvec & Savitsky, 2000',
-      text: 'Sinh viên được yêu cầu mặc áo phông in hình ca sĩ Barry Manilow, một kiểu áo họ thấy khá ngượng, rồi bước vào căn phòng có các bạn khác đang ngồi. Người mặc áo đoán khoảng một nửa số người trong phòng sẽ nhớ hình trên áo. Thực tế chỉ khoảng một phần tư nhớ.',
+      text: 'Sinh viên được yêu cầu mặc áo phông in hình ca sĩ Barry Manilow, một kiểu áo họ thấy khá ngượng. Sau đó họ bước vào căn phòng có các bạn khác đang ngồi. Người mặc áo đoán khoảng một nửa số người trong phòng sẽ nhớ hình trên áo. Thực tế chỉ khoảng một phần tư nhớ.',
       caveat: 'Nghiên cứu làm trên sinh viên Mỹ, trong một tình huống ngắn. Hiệu ứng nói về những chi tiết nhỏ thường ngày. Với hành vi thật sự nổi bật thì người khác vẫn chú ý.',
     },
     apply: [
       'Khi ngại vì một lỗi nhỏ, tự hỏi: "Tuần trước, mình nhớ được lỗi nhỏ nào của người khác?".',
       'Trước khi phát biểu, nhớ rằng người nghe đang bận nghĩ về phần của họ.',
-      'Thử một lần cố ý làm điều hơi ngượng (mặc chiếc áo lạ, hỏi một câu "ngớ ngẩn") và đếm xem thật ra có mấy người để ý.',
+      'Thử một lần cố ý làm điều hơi ngượng, như mặc chiếc áo lạ. Rồi đếm xem thật ra có mấy người để ý.',
     ],
     scenarios: [
       'Nói vấp một từ trong buổi thuyết trình, Linh mất ngủ cả đêm vì nghĩ cả lớp sẽ nhớ mãi. Hôm sau hỏi lại, không ai nhớ cô đã vấp ở đâu.',

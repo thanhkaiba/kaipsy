@@ -10,24 +10,24 @@ export const triNho: Concept[] = [
     hook: 'Đêm trước ngày thi, bạn thức tới 2 giờ sáng nhồi hết sáu chương. Hôm sau làm bài tạm ổn. Hai tuần sau, có người hỏi lại một ý trong chương ba và bạn không nhớ nổi mình từng học nó. Kiến thức đi đâu nhanh vậy?',
     explain: [
       'Trí nhớ về thứ vừa học rơi rụng rất nhanh trong vài giờ và vài ngày đầu, sau đó chậm dần. Vẽ ra thì thành một đường cong dốc xuống rồi thoải dần, gọi là đường cong quên lãng.',
-      'Tin tốt là mỗi lần bạn ôn lại đúng lúc sắp quên, đường cong thoải hơn một chút và lần quên kế tiếp đến chậm hơn. Vì thế chia thời gian học thành nhiều buổi cách nhau giúp nhớ lâu hơn hẳn so với dồn vào một buổi. Đây gọi là hiệu ứng ngắt quãng, và phần Ôn tập của Kaipsy hoạt động theo đúng nguyên tắc này.',
+      'Tin tốt là mỗi lần bạn ôn lại sau một khoảng nghỉ, đường cong thoải hơn một chút. Lần quên kế tiếp đến chậm hơn. Vì thế chia thời gian học thành nhiều buổi cách nhau giúp nhớ lâu hơn hẳn so với dồn vào một buổi. Đây gọi là hiệu ứng ngắt quãng, và phần Ôn tập của Kaipsy hoạt động theo đúng nguyên tắc này.',
     ],
     analogy: 'Giống tưới cây: mỗi ngày một ca nước thì cây sống khỏe, còn dồn cả bảy ca vào chủ nhật thì phần lớn nước chảy đi mất.',
     illus: 'Không ôn thì trí nhớ tụt dốc. Mỗi lần ôn cách quãng kéo nó lên lại, và lần quên sau đến chậm hơn.',
     examples: [
       'Học xong khóa tiếng Anh giao tiếp rồi ba tháng không dùng tới, bạn chỉ còn nhớ vài câu chào hỏi.',
       'Mật khẩu vừa đổi chiều thứ Sáu, qua hai ngày nghỉ là sáng thứ Hai bạn ngồi đoán mãi không ra.',
-      'Tên đồng nghiệp mới mà vài ngày bạn lại gặp một lần thì nhớ luôn, còn tên người chỉ gặp một buổi ở hội thảo thì quên sạch.',
+      'Tên đồng nghiệp mới, vài ngày gặp lại một lần, thì bạn nhớ luôn. Tên người chỉ gặp một buổi ở hội thảo thì quên sạch.',
     ],
     study: {
       title: 'Ebbinghaus, 1885; Cepeda và cộng sự, 2006',
-      text: 'Hermann Ebbinghaus tự học thuộc hàng loạt âm tiết vô nghĩa, rồi đo xem mình mất bao lâu để học lại sau những khoảng thời gian khác nhau. Ông thấy phần lớn sự quên xảy ra trong ngày đầu tiên, sau đó chậm hẳn lại. Hơn một thế kỷ sau, nhóm Cepeda tổng hợp hàng trăm thí nghiệm và kết luận: học giãn cách cho kết quả nhớ lâu dài tốt hơn học dồn.',
-      caveat: 'Ebbinghaus chỉ thí nghiệm trên chính mình với những âm tiết vô nghĩa. Kiến thức có ý nghĩa và gắn với điều bạn đã biết thì quên chậm hơn, nên các con số phần trăm cụ thể hay gặp trên mạng không áp dụng cho mọi trường hợp.',
+      text: 'Hermann Ebbinghaus tự học thuộc hàng loạt âm tiết vô nghĩa. Ông đo xem mình mất bao lâu để học lại sau những khoảng nghỉ khác nhau. Ông thấy phần lớn sự quên xảy ra trong ngày đầu tiên, sau đó chậm hẳn lại. Hơn một thế kỷ sau, nhóm Cepeda tổng hợp hàng trăm thí nghiệm và kết luận: học giãn cách cho kết quả nhớ lâu dài tốt hơn học dồn.',
+      caveat: 'Ebbinghaus chỉ thí nghiệm trên chính mình với những âm tiết vô nghĩa. Kiến thức có ý nghĩa và gắn với điều bạn đã biết thường quên chậm hơn. Vì vậy các con số phần trăm hay gặp trên mạng không áp dụng cho mọi trường hợp.',
     },
     apply: [
-      'Ôn lần đầu trong vòng một ngày sau khi học, rồi giãn dần: 2 ngày, 1 tuần, 2 tuần.',
+      'Ôn lần đầu trong vòng một ngày sau khi học, rồi ôn tiếp sau 3 ngày, 1 tuần, 2 tuần. Giãn dần hay cách đều đều được, miễn là các buổi cách nhau.',
       'Chia 3 tiếng học thành 6 buổi 30 phút ở các ngày khác nhau thay vì ngồi một mạch.',
-      'Dùng thẻ ghi nhớ hoặc phần Ôn tập của Kaipsy để được nhắc đúng lúc sắp quên.',
+      'Dùng thẻ ghi nhớ hoặc phần Ôn tập của Kaipsy để được nhắc ôn cách quãng.',
     ],
     scenarios: [
       'Thay vì học 60 từ vựng trong một tối, Hà học 10 từ mỗi ngày và xem lại từ cũ sau 1, 3 và 7 ngày. Cuối tháng cô nhớ được nhiều hơn hẳn đứa bạn học dồn.',
@@ -43,7 +43,7 @@ export const triNho: Concept[] = [
         'Mỗi ngày đọc lướt vài phút, không cần tập trung',
       ],
       answer: 1,
-      why: 'Cùng tổng thời gian, các buổi học cách nhau buộc não phải nhớ lại thứ đã bắt đầu phai, và chính việc đó làm ký ức bền hơn. Học dồn đêm trước có thể đủ cho bài thi nhưng quên rất nhanh sau đó.',
+      why: 'Cùng tổng thời gian, các buổi học cách nhau buộc não nhớ lại thứ đã bắt đầu phai. Chính việc đó làm ký ức bền hơn. Học dồn đêm trước có thể đủ cho bài thi nhưng quên rất nhanh sau đó.',
     },
   },
   {
@@ -58,15 +58,15 @@ export const triNho: Concept[] = [
       'Ngược lại, mỗi lần bạn gấp sách và cố lôi thông tin ra khỏi đầu, đường dẫn tới ký ức đó được gia cố. Việc này khó chịu hơn đọc lại, và chính sự vất vả ấy tạo ra hiệu quả. Kể cả khi nhớ sai, bạn cũng biết chính xác chỗ nào cần học lại.',
     ],
     analogy: 'Giống tập tạ: xem người khác nâng tạ không làm cơ bạn to lên. Bạn phải tự nâng, và phải thấy nặng.',
-    illus: 'Sau 5 phút, nhóm đọc lại nhỉnh hơn. Sau một tuần, nhóm tự nhớ lại giữ được 56%, nhóm đọc lại còn 42%.',
+    illus: 'Sau 5 phút, phần đọc lại nhỉnh hơn. Sau một tuần, phần tự nhớ lại còn 56%, phần đọc lại còn 42%.',
     examples: [
       'Đường tới nhà bạn: tự cầm lái vài lần là thuộc, còn ngồi sau xe người khác chở mười lần vẫn không nhớ lối rẽ.',
       'Tập một bài hát bằng cách tắt nhạc và tự hát thì thuộc lời nhanh hơn hẳn so với vừa nghe vừa nhìn lời.',
-      'Cuối buổi họp, ai tự kể lại ba việc cần làm mà không nhìn ghi chú thì tuần sau vẫn nhớ, người chỉ đọc lại biên bản thì hay quên.',
+      'Cuối buổi họp, ai tự kể lại ba việc cần làm mà không nhìn ghi chú thì tuần sau vẫn nhớ. Người chỉ đọc lại biên bản thì hay quên.',
     ],
     study: {
       title: 'Roediger & Karpicke, 2006',
-      text: 'Sinh viên đọc một đoạn văn khoa học. Một nhóm được đọc lại lần nữa, nhóm kia gấp tài liệu và viết ra mọi thứ mình nhớ. Kiểm tra sau 5 phút, nhóm đọc lại nhỉnh hơn một chút. Kiểm tra sau một tuần, nhóm tự nhớ lại còn giữ được khoảng 56% nội dung, nhóm đọc lại chỉ còn khoảng 42%.',
+      text: 'Mỗi sinh viên học hai đoạn văn khoa học. Một đoạn được đọc lại lần nữa. Với đoạn kia, họ gấp tài liệu và viết ra mọi thứ mình nhớ. Kiểm tra sau 5 phút, đoạn đọc lại nhỉnh hơn một chút. Kiểm tra sau một tuần, đoạn tự nhớ lại còn giữ được khoảng 56% nội dung, đoạn đọc lại chỉ còn khoảng 42%.',
       caveat: 'Hiệu ứng này đã được lặp lại rất nhiều lần, cả trong lớp học thật. Lợi ích lớn nhất khi bạn được xem đáp án đúng sau khi tự kiểm tra.',
     },
     apply: [
@@ -100,7 +100,7 @@ export const triNho: Concept[] = [
     hook: 'Có người đọc cho bạn một số điện thoại lạ. Bạn lẩm nhẩm trong đầu, đi tìm cây bút, có ai đó hỏi "mấy giờ rồi?", và thế là mất luôn ba số cuối. Vì sao mười con số lại khó giữ đến vậy?',
     explain: [
       'Trí nhớ làm việc là nơi bạn tạm giữ và xử lý thông tin ngay lúc này: nhẩm tính, nghe hết một câu dài, nhớ số để bấm máy. Sức chứa của nó rất hạn chế, và thông tin trong đó biến mất sau vài chục giây nếu không được nhắc lại.',
-      'Mẹo để chứa được nhiều hơn là gom nhóm. Dãy 0912345678 có mười chữ số rời, nhưng đọc thành 0912 345 678 thì chỉ còn ba cụm. Người có chuyên môn nhớ giỏi trong lĩnh vực của họ chủ yếu vì họ nhìn ra những cụm lớn có ý nghĩa, chứ sức chứa của họ không hơn người thường là bao.',
+      'Mẹo để chứa được nhiều hơn là gom nhóm. Dãy 0912345678 có mười chữ số rời, nhưng đọc thành 0912 345 678 thì chỉ còn ba cụm. Người có chuyên môn nhớ giỏi trong lĩnh vực của họ chủ yếu vì họ nhìn ra những cụm lớn có ý nghĩa. Sức chứa của họ không hơn người thường là bao.',
     ],
     analogy: 'Giống chiếc bàn học nhỏ xíu: chỉ bày được vài món. Muốn để thêm, bạn phải xếp đồ vào từng hộp, mỗi hộp tính là một món.',
     illus: 'Mười số rời làm trí nhớ làm việc quá tải. Gom thành ba cụm thì cả dãy nằm gọn trong vài chỗ trống.',
@@ -111,7 +111,7 @@ export const triNho: Concept[] = [
     ],
     study: {
       title: 'Miller, 1956',
-      text: 'George Miller tổng hợp nhiều thí nghiệm và nhận thấy người ta thường giữ được khoảng 7 đơn vị thông tin cùng lúc, cộng trừ 2. Ông cũng chỉ ra điểm mấu chốt: một "đơn vị" có thể là một chữ số, một từ hay cả một cụm có nghĩa, nên gom nhóm khéo thì nhớ được nhiều hơn.',
+      text: 'George Miller tổng hợp nhiều thí nghiệm. Ông thấy người ta thường giữ được khoảng 7 đơn vị thông tin cùng lúc, cộng trừ 2. Ông cũng chỉ ra điểm mấu chốt: một "đơn vị" có thể là một chữ số, một từ hay cả một cụm có nghĩa. Nhờ vậy, gom nhóm khéo thì nhớ được nhiều hơn.',
       caveat: 'Con số 7 nổi tiếng nhưng có lẽ quá rộng rãi. Khi người tham gia bị ngăn không cho lẩm nhẩm hay gom nhóm, sức chứa thật chỉ khoảng 4 cụm (Cowan, 2001).',
     },
     apply: [
@@ -146,14 +146,14 @@ export const triNho: Concept[] = [
     hook: 'Mẹ dặn mua mười món ở chợ mà bạn quên mang giấy. Tới nơi, bạn nhớ mấy món mẹ nói đầu tiên và mấy món nói sau cùng. Những món ở giữa đã rơi đâu mất?',
     explain: [
       'Khi tiếp nhận một chuỗi thông tin, những món đầu tiên được não nhẩm lại nhiều lần nhất nên kịp vào trí nhớ dài hạn. Đây là hiệu ứng ưu tiên đầu. Những món cuối cùng thì vẫn còn nằm trong trí nhớ ngắn hạn lúc bạn cần nhớ lại. Đây là hiệu ứng gần nhất.',
-      'Khúc giữa chịu thiệt cả hai đường: không được nhẩm đủ nhiều, và đã bị các món sau đẩy ra. Điều này xảy ra với danh sách đi chợ, với một buổi học dài, một bài thuyết trình, và cả thứ tự ứng viên trong một buổi phỏng vấn.',
+      'Khúc giữa chịu thiệt cả hai đường: không được nhẩm đủ nhiều, và đã bị các món sau đẩy ra. Điều này xảy ra với danh sách đi chợ hay một dãy tên vừa nghe. Nhiều người cũng áp dụng nó cho buổi học và bài thuyết trình.',
     ],
     analogy: 'Giống xem một bộ phim dài: bạn nhớ rõ cảnh mở đầu và cái kết, còn nhiều đoạn giữa phim thì chỉ còn lờ mờ.',
     illus: 'Từng từ hiện ra theo thứ tự. Từ ở đầu và ở cuối danh sách được nhớ nhiều, còn khúc giữa trũng xuống.',
     examples: [
       'Xem một loạt quảng cáo giữa hai hiệp bóng đá, bạn nhớ cái đầu tiên và cái ngay trước khi trận đấu trở lại.',
       'Bốn mươi bạn trong lớp lần lượt tự giới thiệu, bạn nhớ tên mấy người nói đầu và mấy người nói cuối.',
-      'Đọc bản tin nội bộ dài của công ty, bạn nhớ mục mở đầu và mục chót, còn các thông báo ở giữa phải mở ra xem lại.',
+      'Đọc bản tin nội bộ dài của công ty, bạn nhớ mục mở đầu và mục chót. Các thông báo ở giữa phải mở ra xem lại.',
     ],
     study: {
       title: 'Murdock, 1962; Glanzer & Cunitz, 1966',
@@ -166,7 +166,7 @@ export const triNho: Concept[] = [
       'Khi ôn bài, đổi thứ tự các phần để không chương nào luôn bị kẹt ở giữa.',
     ],
     scenarios: [
-      'Sau buổi phỏng vấn tám ứng viên liên tiếp, hội đồng nhớ rất rõ người vào đầu tiên và người vừa ra khỏi phòng, còn mấy người ở giữa thì lẫn lộn với nhau.',
+      'Sau buổi phỏng vấn tám ứng viên liên tiếp, hội đồng nhớ rất rõ người vào đầu tiên và người vừa ra khỏi phòng. Mấy người ở giữa thì lẫn lộn với nhau.',
       'Cuộc thi hát có 15 tiết mục. Lúc bình chọn cuối chương trình, khán giả nhắc nhiều nhất tới tiết mục mở màn và tiết mục vừa hát xong.',
       'Trên xe, hướng dẫn viên đọc tên mười hai món đặc sản. Ngay sau đó cô hỏi lại, và cả đoàn chỉ kể được hai món đầu với ba món cuối.',
     ],
@@ -191,8 +191,8 @@ export const triNho: Concept[] = [
     tagline: 'Mỗi lần nhớ lại là một lần não dựng lại ký ức, và chi tiết mới có thể lẫn vào.',
     hook: 'Trong buổi họp lớp, bạn kể chuyện cả nhóm trốn học đi ăn chè năm lớp 11, rõ tới từng chi tiết. Đứa bạn thân cười: "Hôm đó mày ốm ở nhà mà, tụi tao về kể lại cho mày nghe." Vậy hình ảnh trong đầu bạn từ đâu ra?',
     explain: [
-      'Ký ức không được cất nguyên vẹn như một tệp video. Mỗi lần nhớ lại, não ráp ký ức từ các mảnh rời rồi lấp chỗ trống bằng suy đoán, bằng lời người khác kể, bằng những gì bạn biết thêm về sau.',
-      'Vì thế thông tin đến sau sự kiện có thể lẫn vào và sửa ký ức gốc mà bạn không hề hay biết. Một câu hỏi gợi ý, một bài báo, một tấm ảnh cũng đủ. Ký ức bị sửa vẫn cho cảm giác rõ ràng và chắc chắn như ký ức thật, nên mức độ tự tin không bảo đảm cho độ chính xác.',
+      'Ký ức không được cất nguyên vẹn như một tệp video. Mỗi lần nhớ lại, não ráp ký ức từ các mảnh rời. Chỗ trống được lấp bằng suy đoán, lời người khác kể và những gì bạn biết thêm về sau.',
+      'Vì thế thông tin đến sau sự kiện có thể lẫn vào và sửa ký ức gốc mà bạn không hề hay biết. Một câu hỏi gợi ý, một bài báo, một tấm ảnh cũng đủ. Ký ức bị sửa vẫn cho cảm giác rõ ràng và chắc chắn như ký ức thật. Vì vậy, tự tin không bảo đảm là chính xác.',
     ],
     analogy: 'Giống một trang Wikipedia: mỗi lần mở ra đọc cũng là một lần nó có thể bị chỉnh sửa, bởi chính bạn hoặc bởi người khác.',
     illus: 'Cùng một đoạn phim, chỉ đổi một chữ trong câu hỏi là tốc độ "nhớ" được tăng lên và kính vỡ xuất hiện.',
@@ -203,8 +203,8 @@ export const triNho: Concept[] = [
     ],
     study: {
       title: 'Loftus & Palmer, 1974',
-      text: 'Người tham gia xem phim quay các vụ va chạm xe rồi ước lượng tốc độ. Khi câu hỏi dùng chữ "đâm nát vào nhau", họ đoán trung bình khoảng 65 km/h. Khi câu hỏi dùng chữ "chạm vào nhau", con số chỉ còn khoảng 51 km/h. Trong thí nghiệm thứ hai, một tuần sau khi xem phim, 32% người thuộc nhóm "đâm nát" nói mình đã thấy kính vỡ, so với 14% ở nhóm nghe chữ "va vào nhau". Trong phim không hề có kính vỡ.',
-      caveat: 'Điều này không có nghĩa mọi ký ức đều sai. Phần lớn thời gian ta nhớ đúng ý chính của sự việc. Chi tiết mới là thứ dễ bị thay đổi, nhất là khi bị hỏi dồn hoặc hỏi gợi ý. Sự tự tin cũng không vô nghĩa: lời nhận diện đầu tiên, khi chưa bị gợi ý, mà nhân chứng rất chắc chắn thì thường chính xác (Wixted & Wells, 2017). Thứ kém tin cậy là sự chắc chắn lớn dần sau nhiều lần bị hỏi lại.',
+      text: 'Người tham gia xem phim quay các vụ va chạm xe rồi ước lượng tốc độ. Khi câu hỏi dùng chữ "đâm nát vào nhau", họ đoán trung bình khoảng 65 km/h. Khi câu hỏi dùng chữ "chạm vào nhau", con số chỉ còn khoảng 51 km/h. Ở thí nghiệm thứ hai, họ được hỏi lại sau một tuần. Trong nhóm "đâm nát", 32% nói mình đã thấy kính vỡ. Nhóm nghe chữ "va vào nhau" chỉ có 14%. Trong phim không hề có kính vỡ.',
+      caveat: 'Điều này không có nghĩa mọi ký ức đều sai. Phần lớn thời gian ta nhớ đúng ý chính của sự việc. Chi tiết mới là thứ dễ bị thay đổi, nhất là khi bị hỏi gợi ý. Riêng phần ước lượng tốc độ không phải lúc nào cũng lặp lại được ở các nghiên cứu sau. Sự tự tin cũng không vô nghĩa. Khi quy trình nhận diện làm đúng cách, lời nhận diện đầu tiên rất chắc chắn thường chính xác (Wixted & Wells, 2017). Thứ kém tin cậy là sự chắc chắn lớn dần sau nhiều lần bị hỏi lại.',
     },
     apply: [
       'Việc quan trọng (va chạm xe, thỏa thuận miệng, lời dặn của bác sĩ) thì ghi lại hoặc chụp ảnh ngay khi còn mới.',
@@ -212,7 +212,7 @@ export const triNho: Concept[] = [
       'Khi hai người nhớ khác nhau về chuyện cũ, đừng vội cho là người kia nói dối. Có thể cả hai đều đang nhớ thật lòng.',
     ],
     scenarios: [
-      'Sau khi nghe hàng xóm kể đi kể lại rằng tên trộm mặc áo đỏ, bà Sáu cũng "thấy rõ" trong đầu hình ảnh chiếc áo đỏ, dù lúc đó trời tối và bà chỉ thoáng thấy một bóng người.',
+      'Đêm đó trời tối, bà Sáu chỉ thoáng thấy một bóng người. Nghe hàng xóm kể đi kể lại rằng tên trộm mặc áo đỏ, giờ bà cũng "thấy rõ" trong đầu chiếc áo đỏ ấy.',
       'Có người hỏi nhân chứng: "Chiếc xe tải chạy qua lúc mấy giờ?". Thật ra không có xe tải nào, nhưng tuần sau nhân chứng tả lại chiếc xe ấy rất tự nhiên, cả màu sơn cũng có.',
       'Cả nhà hay kể chuyện Tí bị lạc ở siêu thị hồi bốn tuổi. Giờ Tí tả được cả chú bảo vệ dắt mình đi, cho tới khi mẹ nhớ ra: người bị lạc hôm đó là anh của Tí.',
     ],
@@ -249,16 +249,16 @@ export const triNho: Concept[] = [
     study: {
       title: 'Simons & Chabris, 1999',
       text: 'Người tham gia xem video hai đội chuyền bóng và được yêu cầu đếm số lần chuyền của một đội. Giữa chừng, một người mặc đồ khỉ đột đi xuyên qua giữa các cầu thủ. Khoảng một nửa số người xem không hề nhận ra con khỉ đột, và nhiều người không tin nổi khi được cho xem lại.',
-      caveat: 'Bỏ sót như vậy không có nghĩa là bạn kém hay cẩu thả. Đó là cái giá của khả năng tập trung, và ai cũng gặp. Tỷ lệ bỏ sót thay đổi theo độ khó của nhiệm vụ và theo mức độ khác biệt giữa vật lạ với thứ bạn đang theo dõi.',
+      caveat: 'Bỏ sót như vậy không có nghĩa là bạn kém hay cẩu thả. Đó là cái giá của khả năng tập trung, và ai cũng gặp. Tỷ lệ bỏ sót thay đổi theo độ khó của nhiệm vụ. Nó cũng tùy vào việc vật lạ giống hay khác thứ bạn đang theo dõi.',
     },
     apply: [
       'Lái xe thì không dùng điện thoại, kể cả đàm thoại rảnh tay. Cuộc trò chuyện chiếm chú ý dù mắt bạn vẫn nhìn đường.',
       'Việc cần soát lỗi thì soát từng loại một: một lượt cho chính tả, một lượt cho số liệu.',
-      'Khi cần tập trung, cất điện thoại khỏi tầm mắt để bộ lọc không phải gồng lên chặn nó.',
+      'Khi cần tập trung, tắt thông báo và cất điện thoại đi để khỏi bị cắt ngang.',
     ],
     scenarios: [
-      'Mải dò từng con số trong bảng lương để tìm lỗi cộng sai, chị Hoa không nhận ra dòng tiêu đề to đùng ở đầu trang ghi nhầm "tháng 13".',
-      'Mải nghe chỉ đường trong điện thoại, người lái xe tuy nhìn thẳng ra đường vẫn không nhận ra chiếc xe đạp vừa băng qua ngay trước mũi xe.',
+      'Chị Hoa mải dò từng con số trong bảng lương để tìm lỗi cộng sai. Dòng tiêu đề to đùng ở đầu trang ghi nhầm "tháng 13" mà chị không hề nhận ra.',
+      'Người lái xe nhìn thẳng ra đường nhưng mải nghe chỉ đường trong điện thoại. Một chiếc xe đạp băng qua ngay trước mũi xe mà người ấy không nhận ra.',
       'Ở quán cà phê ồn ào, bạn mải theo câu chuyện của người ngồi đối diện. Quán vừa mở bài hát gì, bạn không hề biết dù loa khá to.',
     ],
     quiz: {

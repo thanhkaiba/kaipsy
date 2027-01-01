@@ -141,7 +141,7 @@ export function Home() {
             <h3>{due > 0 ? `${due} thẻ đến hạn` : 'Chưa có thẻ nào đến hạn'}</h3>
             <p className="note">
               {due > 0
-                ? 'Ôn đúng lúc sắp quên là cách nhớ lâu ít tốn công nhất.'
+                ? 'Ôn cách quãng giúp bạn nhớ lâu hơn học dồn.'
                 : 'Mỗi bài học xong thành một thẻ ôn, quay lại đây sau 1, 3, 7, 14 rồi 30 ngày.'}
             </p>
             <span className="go">
